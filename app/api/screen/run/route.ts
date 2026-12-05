@@ -56,15 +56,20 @@ export async function POST(req: Request): Promise<Response> {
   const parsedAt = atParam ? new Date(atParam) : new Date();
   const screenerAt = Number.isNaN(parsedAt.getTime()) ? new Date() : parsedAt;
 
+  // The weekly refresh asks for this: a chunk then stops when the data source
+  // refuses a whole wave, and the caller waits before resuming at nextOffset.
+  const stopWhenBlocked = searchParams.get("stopWhenBlocked") === "1";
+
   const total = companies.length;
 
   try {
-    const { processed, errors, lastTicker } = await runScreenChunk({
+    const { processed, errors, lastTicker, blocked } = await runScreenChunk({
       companies,
       offset,
       limit,
       screenerIndex: index,
       screenerAt,
+      stopWhenBlocked,
     });
 
     const nextOffset = offset + processed;
@@ -76,7 +81,8 @@ export async function POST(req: Request): Promise<Response> {
       errors,
       lastTicker,
       nextOffset,
-      done: nextOffset >= total,
+      blocked,
+      done: !blocked && nextOffset >= total,
     });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Unexpected error";

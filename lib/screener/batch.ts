@@ -2,6 +2,8 @@ import { loadChecklistInputs, runChecklist, withTimeout } from "@/lib/checklist/
 import type { ChecklistResult } from "@/lib/checklist/types";
 import { getFinanceProvider } from "@/lib/finance/mock-provider";
 import { normalizeTickerInput } from "@/lib/finance/normalize";
+import { FinanceProviderError } from "@/lib/finance/provider";
+import { classifyYahooError } from "@/lib/finance/yahoo-errors";
 import { calculateValueMetrics } from "@/lib/finance/scoring";
 import { VALUATION_MODEL_VERSION } from "@/lib/finance/model-version";
 import { appendScreenSnapshot, upsertScreenResult, type ChecklistColumns } from "@/lib/db/screen-queries";
@@ -16,7 +18,32 @@ export interface ChunkResult {
   processed: number;
   errors: number;
   lastTicker: string;
+  /**
+   * The chunk stopped early because a whole wave failed with the data source
+   * not answering. `processed` then ends before that wave, so the caller can
+   * wait and resume from `offset + processed`.
+   */
+  blocked: boolean;
 }
+
+/** A company's screening result: `transient` failures may succeed if retried later. */
+type ScreenOutcome = { ok: true } | { ok: false; transient: boolean };
+
+/**
+ * Whether a failure came from the data source not answering (throttled, down,
+ * unreachable) rather than from the company itself (unknown ticker, no price,
+ * unusable figures).
+ */
+function isTransientFailure(err: unknown): boolean {
+  if (err instanceof FinanceProviderError) return err.code === "UPSTREAM_UNAVAILABLE";
+  return classifyYahooError(err).kind === "unavailable";
+}
+
+/**
+ * Fewer failures than this in a row is not read as the source refusing
+ * requests: a short final wave of one or two companies proves nothing.
+ */
+const MIN_BLOCKED_WAVE = 3;
 
 /** How many companies are fetched at once within a chunk. */
 const CONCURRENCY = 6;
@@ -60,12 +87,12 @@ const checklistEnabled = () => process.env.FINANCE_PROVIDER === "yahoo" && proce
  */
 const SEC_WAIT_MS = 8_000;
 
-/** Fetch, score and persist a single company. Returns whether it succeeded. */
+/** Fetch, score and persist a single company. */
 async function screenCompany(
   company: ScreenableCompany,
   screenerIndex: string,
   screenerAt: Date,
-): Promise<boolean> {
+): Promise<ScreenOutcome> {
   const provider = getFinanceProvider();
   const { ticker, sector } = company;
   try {
@@ -147,7 +174,7 @@ async function screenCompany(
         checklistVersion: checklist?.version ?? null,
       }),
     ]);
-    return true;
+    return { ok: true };
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
     await upsertScreenResult({
@@ -176,7 +203,7 @@ async function screenCompany(
     }).catch(() => {
       /* a failed error-row write must not abort the chunk */
     });
-    return false;
+    return { ok: false, transient: isTransientFailure(err) };
   }
 }
 
@@ -184,6 +211,10 @@ async function screenCompany(
  * Screen one bounded slice `[offset, offset + limit)` of a universe, fetching
  * `CONCURRENCY` companies at a time. `screenerAt` is supplied by the caller and
  * shared across every chunk of a run so the rows carry one consistent run time.
+ *
+ * With `stopWhenBlocked`, a wave in which every company failed because the
+ * data source did not answer ends the chunk before that wave: pressing on only
+ * turns the rest of the chunk into errors while the source keeps refusing.
  */
 export async function runScreenChunk(options: {
   companies: ScreenableCompany[];
@@ -191,8 +222,9 @@ export async function runScreenChunk(options: {
   limit: number;
   screenerIndex: string;
   screenerAt: Date;
+  stopWhenBlocked?: boolean;
 }): Promise<ChunkResult> {
-  const { companies, offset, limit, screenerIndex, screenerAt } = options;
+  const { companies, offset, limit, screenerIndex, screenerAt, stopWhenBlocked = false } = options;
   const slice = companies.slice(offset, offset + limit);
 
   let processed = 0;
@@ -202,8 +234,14 @@ export async function runScreenChunk(options: {
   for (let i = 0; i < slice.length; i += CONCURRENCY) {
     const wave = slice.slice(i, i + CONCURRENCY);
     const outcomes = await Promise.all(
-      wave.map(async (company) => ({ ok: await screenCompany(company, screenerIndex, screenerAt), ticker: company.ticker })),
+      wave.map(async (company) => ({ ...(await screenCompany(company, screenerIndex, screenerAt)), ticker: company.ticker })),
     );
+    const blocked =
+      stopWhenBlocked &&
+      outcomes.length >= MIN_BLOCKED_WAVE &&
+      outcomes.every((o) => !o.ok) &&
+      outcomes.some((o) => !o.ok && o.transient);
+    if (blocked) return { processed, errors, lastTicker, blocked: true };
     for (const outcome of outcomes) {
       processed++;
       if (!outcome.ok) errors++;
@@ -212,5 +250,5 @@ export async function runScreenChunk(options: {
     if (i + CONCURRENCY < slice.length) await sleep(WAVE_STAGGER_MS);
   }
 
-  return { processed, errors, lastTicker };
+  return { processed, errors, lastTicker, blocked: false };
 }

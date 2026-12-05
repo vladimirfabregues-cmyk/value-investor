@@ -26,6 +26,17 @@ const ALL_INDICES = [
 const CHUNK_TIMEOUT_MS = 90_000; // a chunk caps at the serverless 60s + slack
 const MAX_ATTEMPTS = 3;
 
+// Yahoo throttles in bursts: for a few minutes every request fails, and a run
+// that presses on turns hundreds of companies into errors. A chunk asked with
+// stopWhenBlocked comes back `blocked` when a whole wave got no answer; we then
+// wait and resume at the same company. Pauses grow while the refusal lasts;
+// after the last one the next chunk is screened without stopping, so a long
+// outage cannot stall the run, and the waiting in one run is capped.
+const BLOCKED_PAUSES_S = [90, 180, 360, 600];
+const MAX_PAUSE_TOTAL_MS = 75 * 60_000;
+let pausedMs = 0;
+let pauses = 0;
+
 if (!BASE || !TOKEN) {
   console.error("Missing SCREEN_RUN_URL or SCREEN_RUN_TOKEN");
   process.exit(1);
@@ -37,8 +48,10 @@ const indices = ONLY
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function postChunk(index, offset, at) {
-  const url = `${BASE}?index=${encodeURIComponent(index)}&offset=${offset}&at=${encodeURIComponent(at)}`;
+async function postChunk(index, offset, at, stopWhenBlocked) {
+  const url =
+    `${BASE}?index=${encodeURIComponent(index)}&offset=${offset}&at=${encodeURIComponent(at)}` +
+    (stopWhenBlocked ? "&stopWhenBlocked=1" : "");
   const res = await fetch(url, {
     method: "POST",
     headers: { "x-screen-token": TOKEN },
@@ -57,12 +70,14 @@ async function runIndex(index) {
   let total = 0;
   let dataErrors = 0;
   let chunks = 0;
+  let blockedInARow = 0;
 
   for (;;) {
+    const mayStop = blockedInARow < BLOCKED_PAUSES_S.length && pausedMs < MAX_PAUSE_TOTAL_MS;
     let data;
     for (let attempt = 1; ; attempt += 1) {
       try {
-        data = await postChunk(index, offset, at);
+        data = await postChunk(index, offset, at, mayStop);
         break;
       } catch (err) {
         if (attempt >= MAX_ATTEMPTS) throw err;
@@ -74,6 +89,17 @@ async function runIndex(index) {
     total = data.total;
     dataErrors += data.errors ?? 0;
     offset = data.nextOffset;
+
+    if (data.blocked) {
+      const pause = Math.min(BLOCKED_PAUSES_S[blockedInARow] * 1000, MAX_PAUSE_TOTAL_MS - pausedMs);
+      blockedInARow += 1;
+      pauses += 1;
+      pausedMs += pause;
+      console.warn(`  ${index} @${offset}/${total}: data source not answering; pausing ${Math.round(pause / 1000)}s, then resuming here`);
+      await sleep(pause);
+      continue;
+    }
+    blockedInARow = 0;
     chunks += 1;
     if (chunks % 10 === 0 || data.done) {
       console.log(`  ${index}: ${offset}/${total} (${dataErrors} data errors)`);
@@ -99,5 +125,8 @@ for (const index of indices) {
 }
 
 const mins = ((Date.now() - startedAt) / 60000).toFixed(1);
+if (pauses > 0) {
+  console.log(`Paused ${pauses} time(s), ${(pausedMs / 60000).toFixed(1)} min in all, while the data source was not answering.`);
+}
 console.log(`Done in ${mins} min. ${failed} index(es) failed.`);
 process.exit(failed > 0 ? 1 : 0);

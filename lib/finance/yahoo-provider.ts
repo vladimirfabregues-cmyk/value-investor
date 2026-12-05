@@ -2,7 +2,8 @@ import YahooFinance from "yahoo-finance2";
 
 import { FinanceProviderError, type FinanceProvider } from "@/lib/finance/provider";
 import { parseLastSplit } from "@/lib/finance/splits";
-import { normalizeTickerInput } from "@/lib/finance/normalize";
+import { normalizeTickerInput, yahooSymbol } from "@/lib/finance/normalize";
+import { classifyYahooError } from "@/lib/finance/yahoo-errors";
 import { fetchEdgarSupplement } from "@/lib/finance/edgar-supplement";
 import { getSectorProfile, isUSTicker, normalizeYahooSector } from "@/lib/finance/sector-profile";
 import type { FinancialHistory5Y, FinancialSnapshot, NormalizedFinancialDataset } from "@/types/finance";
@@ -191,7 +192,18 @@ async function fetchTimeSeries(
       { validateResult: false },
     );
     return Array.isArray(result) ? result : [];
-  } catch {
+  } catch (err) {
+    // A throttled or failed request must not pass for "no statements", or the
+    // company would be rated on an empty history. Anything else (Yahoo keeps
+    // no fundamentals for this listing) still reads as no data.
+    const { kind, detail } = classifyYahooError(err);
+    if (kind === "unavailable") {
+      throw new FinanceProviderError(
+        "UPSTREAM_UNAVAILABLE",
+        `Yahoo Finance could not provide the ${module} for "${ticker}" right now (${detail}). Try again in a few minutes.`,
+        503,
+      );
+    }
     return [];
   }
 }
@@ -201,27 +213,38 @@ async function fetchTimeSeries(
 export class YahooFinanceProvider implements FinanceProvider {
   async getCompanySnapshot(ticker: string): Promise<NormalizedFinancialDataset> {
     const normalizedTicker = normalizeTickerInput(ticker);
+    const symbol = yahooSymbol(normalizedTicker);
 
     // Fetch all data in parallel
     let quoteSummaryRaw: unknown;
     try {
       quoteSummaryRaw = await yf.quoteSummary(
-        normalizedTicker,
+        symbol,
         { modules: ["price", "defaultKeyStatistics", "financialData", "summaryProfile", "summaryDetail", "quoteType"] as never },
         { validateResult: false },
       );
-    } catch {
+    } catch (err) {
+      // Only Yahoo's own "not found" means the symbol is wrong; a refused,
+      // throttled or failed request says nothing about the ticker.
+      const { kind, detail } = classifyYahooError(err);
+      if (kind === "not_found") {
+        throw new FinanceProviderError(
+          "UNSUPPORTED_TICKER",
+          `No data found for "${normalizedTicker}". Verify the ticker symbol and try again.`,
+          404,
+        );
+      }
       throw new FinanceProviderError(
-        "UNSUPPORTED_TICKER",
-        `No data found for "${normalizedTicker}". Verify the ticker symbol and try again.`,
-        404,
+        "UPSTREAM_UNAVAILABLE",
+        `Yahoo Finance could not provide data for "${normalizedTicker}" right now (${detail}). Try again in a few minutes.`,
+        503,
       );
     }
 
     const [financialsRaw, balanceSheetsRaw, cashFlowsRaw] = await Promise.all([
-      fetchTimeSeries(normalizedTicker, "financials"),
-      fetchTimeSeries(normalizedTicker, "balance-sheet"),
-      fetchTimeSeries(normalizedTicker, "cash-flow"),
+      fetchTimeSeries(symbol, "financials"),
+      fetchTimeSeries(symbol, "balance-sheet"),
+      fetchTimeSeries(symbol, "cash-flow"),
     ]);
 
     const qs = quoteSummaryRaw as {
@@ -481,7 +504,7 @@ export class YahooFinanceProvider implements FinanceProvider {
     if (fundish && balanceSheets.length > 0) {
       try {
         const chart = (await yf.chart(
-          normalizedTicker,
+          symbol,
           { period1: fiveYearsAgo(), interval: "1mo" },
           { validateResult: false },
         )) as { quotes?: Array<{ date?: Date | string; close?: number | null }> };
@@ -579,7 +602,7 @@ export async function fetchMonthlyCloses(
   from.setUTCFullYear(from.getUTCFullYear() - years);
   from.setUTCDate(1);
   const chart = (await yf.chart(
-    normalizeTickerInput(ticker),
+    yahooSymbol(normalizeTickerInput(ticker)),
     { period1: from.toISOString().slice(0, 10), interval: "1mo" },
     { validateResult: false },
   )) as { meta?: { currency?: string }; quotes?: Array<{ date?: Date | string; close?: number | null }> };
