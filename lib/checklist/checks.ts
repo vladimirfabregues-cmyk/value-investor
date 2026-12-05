@@ -290,7 +290,7 @@ export function checkStockPay(rows: AnnualRow[], ctx: ChecklistContext): CheckRe
   const ys = rows.filter((r) => r.sbc !== null && base(r) !== null);
   if (ys.length < 3) return result("stock_pay", "insufficient", { note: "not_reported" });
   const sbc = sum(ys.map((r) => r.sbc!));
-  if (sbc === 0) return result("stock_pay", "pass", { value: 0, unit: "pct", ...span(ys) });
+  if (sbc === 0) return result("stock_pay", "pass", { value: 0, unit: "pct", note: onEarnings ? "vs_earnings" : "vs_fcf", ...span(ys) });
   const earned = sum(ys.map((r) => base(r)!));
   if (earned <= 0) return fail("stock_pay", "major", { note: onEarnings ? "no_profit" : "no_fcf", ...span(ys) });
   const ratio = sbc / earned;

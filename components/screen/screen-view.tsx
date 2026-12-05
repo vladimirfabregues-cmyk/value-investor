@@ -5,8 +5,10 @@ import Link from "next/link";
 import { AlertTriangle, Clock, Download, TrendingUp, TrendingDown, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSeparator, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { ChecklistDistribution, ChecklistSummary } from "@/components/screen/checklist";
 import { VerdictModal } from "@/components/screen/verdict-modal";
+import { isChecklistFilter, isProfileFilter, OUTCOME_FILTERS, PROFILE_FILTERS, type ChecklistFilter } from "@/lib/checklist/filters";
 import { describeValuationGap, formatDiscountPremium } from "@/lib/finance/valuation-gap";
 import { formatCurrency } from "@/lib/utils/format";
 import { inferExchangeFromTicker } from "@/lib/finance/exchanges";
@@ -24,6 +26,8 @@ interface ScreenMeta {
   totalErrors: number;
   /** Count per verdict across the whole index, independent of the display filter */
   verdictCounts?: Record<string, number>;
+  /** Count per Buffett-checklist outcome across the whole index ("NONE" = not assessed yet) */
+  checklistCounts?: Record<string, number>;
 }
 
 interface ScreenViewProps {
@@ -327,21 +331,27 @@ export function ScreenView({ initialResults, initialMeta }: ScreenViewProps) {
     if (f.verdicts?.length) params.set("verdicts", f.verdicts.join(","));
     if (f.minCompositeScore !== undefined) params.set("minScore", String(f.minCompositeScore));
     if (f.marketCapTier) params.set("marketCap", f.marketCapTier);
+    if (f.checklist) params.set("checklist", f.checklist);
     if (f.sortBy) params.set("sortBy", f.sortBy);
     if (f.sortDir) params.set("sortDir", f.sortDir);
     const res = await fetch(`/api/screen/results?${params}`);
     const data = await res.json() as { results: ScreenResultRecord[]; meta: ScreenMeta };
     setResults(data.results);
     setMeta(data.meta);
-    const noFilters = !f.sector && !f.verdict && !f.marketCapTier && f.minCompositeScore === undefined;
+    const noFilters = !f.sector && !f.verdict && !f.marketCapTier && !f.checklist && f.minCompositeScore === undefined;
     if (updateBaseline || noFilters) setAllResults(data.results);
     setIsFiltering(false);
   }, []);
 
   const handleFilterChange = useCallback((key: keyof ScreenResultFilters, value: string | undefined) => {
     const next = { ...filters, [key]: value || undefined };
-    // Picking a specific verdict leaves candidate mode.
-    if (key === "verdict" && value) { setCandidatesOnly(false); next.verdicts = undefined; }
+    // Picking a specific verdict leaves candidate mode, and drops a checklist
+    // profile, which carries its own verdicts.
+    if (key === "verdict" && value) {
+      setCandidatesOnly(false);
+      next.verdicts = undefined;
+      if (isProfileFilter(next.checklist)) next.checklist = undefined;
+    }
     setFilters(next);
     void fetchResults(next, activeIndex);
   }, [filters, fetchResults, activeIndex]);
@@ -352,7 +362,22 @@ export function ScreenView({ initialResults, initialMeta }: ScreenViewProps) {
       ...filters,
       verdict: undefined,
       verdicts: on ? ACTIONABLE : undefined,
+      checklist: on && isProfileFilter(filters.checklist) ? undefined : filters.checklist,
     };
+    setFilters(next);
+    void fetchResults(next, activeIndex);
+  }, [filters, fetchResults, activeIndex]);
+
+  // Buffett checklist filter. An outcome (passed, failed…) narrows the current
+  // view, candidates included; a profile (e.g. possible value traps) already
+  // says which conclusions it covers, so it replaces the verdict filters.
+  const handleChecklistChange = useCallback((value: ChecklistFilter | undefined) => {
+    const next: ScreenResultFilters = { ...filters, checklist: value };
+    if (isProfileFilter(value)) {
+      setCandidatesOnly(false);
+      next.verdict = undefined;
+      next.verdicts = undefined;
+    }
     setFilters(next);
     void fetchResults(next, activeIndex);
   }, [filters, fetchResults, activeIndex]);
@@ -415,6 +440,7 @@ export function ScreenView({ initialResults, initialMeta }: ScreenViewProps) {
     if (filters.sector) parts.push(`${t("screen.sector")}: ${filters.sector}`);
     if (filters.verdict) parts.push(`${t("screen.cols.verdict")}: ${verdictLabel(filters.verdict)}`);
     if (filters.marketCapTier) parts.push(`${t("screen.marketCap")}: ${filters.marketCapTier}`);
+    if (filters.checklist) parts.push(t(`screen.checklist.filters.${filters.checklist}`));
     const csv = buildScreenCsv(results, {
       market: activeMarket?.label ?? activeIndex,
       filters: parts.length ? parts.join("; ") : t("screen.filterSummary.none"),
@@ -425,6 +451,8 @@ export function ScreenView({ initialResults, initialMeta }: ScreenViewProps) {
         year: "numeric",
       }),
       verdictDisplay: (label) => verdictLabel(label),
+      checklistDisplay: (outcome) => t(`screen.checklist.outcomes.${outcome}`),
+      checkDisplay: (id) => t(`screen.checklist.checks.${id}.label`),
     });
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob);
@@ -521,6 +549,7 @@ export function ScreenView({ initialResults, initialMeta }: ScreenViewProps) {
                     watch: funnel.onWatch,
                   })
                 : t("screen.allHint", { shown: results.length, total: funnel.screened })}
+              {candidatesOnly && filters.checklist && <> {t("screen.checklist.filteredHint", { n: results.length })}</>}
               {/* Define the term of art at first appearance (P2-3). */}
               {funnel.onWatch > 0 && (
                 <>
@@ -589,6 +618,15 @@ export function ScreenView({ initialResults, initialMeta }: ScreenViewProps) {
         </div>
       )}
 
+      {/* ── Buffett checklist tally: is it a business worth owning? Kept apart from the price verdict ── */}
+      {meta.totalScreened > 0 && (
+        <ChecklistDistribution
+          counts={meta.checklistCounts}
+          active={filters.checklist}
+          onToggle={(f) => handleChecklistChange(filters.checklist === f ? undefined : f)}
+        />
+      )}
+
       {/* ── Filters ── */}
       <div className="flex flex-wrap items-center gap-2.5">
         <Select
@@ -624,6 +662,32 @@ export function ScreenView({ initialResults, initialMeta }: ScreenViewProps) {
         </Select>
 
         <Select
+          value={filters.checklist ?? "all"}
+          onValueChange={(v) => handleChecklistChange(isChecklistFilter(v) ? v : undefined)}
+        >
+          <SelectTrigger className="w-60" title={t("screen.checklist.columnTitle")}>
+            <SelectValue placeholder={t("screen.checklist.name")} />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">{t("screen.checklist.filters.all")}</SelectItem>
+            <SelectSeparator />
+            <SelectGroup>
+              <SelectLabel>{t("screen.checklist.filters.outcomeGroup")}</SelectLabel>
+              {OUTCOME_FILTERS.map((f) => (
+                <SelectItem key={f} value={f}>{t(`screen.checklist.filters.${f}`)}</SelectItem>
+              ))}
+            </SelectGroup>
+            <SelectSeparator />
+            <SelectGroup>
+              <SelectLabel>{t("screen.checklist.filters.profileGroup")}</SelectLabel>
+              {PROFILE_FILTERS.map((f) => (
+                <SelectItem key={f} value={f}>{t(`screen.checklist.filters.${f}`)}</SelectItem>
+              ))}
+            </SelectGroup>
+          </SelectContent>
+        </Select>
+
+        <Select
           value={filters.sortBy ?? "compositeScore"}
           onValueChange={(v) => handleFilterChange("sortBy", v)}
         >
@@ -637,13 +701,14 @@ export function ScreenView({ initialResults, initialMeta }: ScreenViewProps) {
           </SelectContent>
         </Select>
 
-        {(filters.verdict || filters.sector || filters.marketCapTier) && (
+        {(filters.verdict || filters.sector || filters.marketCapTier || filters.checklist) && (
           <Button
             variant="ghost"
             size="sm"
             className="gap-1 text-muted-foreground hover:text-foreground"
             onClick={() => {
-              const cleared = {};
+              // Candidate mode is a view, not a filter: clearing keeps it.
+              const cleared: ScreenResultFilters = candidatesOnly ? { verdicts: ACTIONABLE } : {};
               setFilters(cleared);
               void fetchResults(cleared, activeIndex, true);
             }}
@@ -814,6 +879,11 @@ export function ScreenView({ initialResults, initialMeta }: ScreenViewProps) {
                       </div>
                     </dl>
 
+                    <div className="mt-2.5 flex items-start gap-2">
+                      <span className="pt-0.5 text-[10px] uppercase tracking-wider text-muted-foreground">{t("screen.checklist.name")}</span>
+                      <ChecklistSummary row={row} />
+                    </div>
+
                     {row.verdictCaps && (
                       <p className="mt-2 text-[11px] leading-4 text-amber-300/90">
                         {t("screen.capped", { list: row.verdictCaps.split(",").map((c) => capLabel(c, t)).join(" · ") })}
@@ -845,6 +915,7 @@ export function ScreenView({ initialResults, initialMeta }: ScreenViewProps) {
                     <SortableTh label={t("screen.cols.company")} field="ticker" sortBy={filters.sortBy ?? "compositeScore"} sortDir={filters.sortDir ?? "desc"} onSort={handleSort} />
                     <th scope="col" className="px-4 py-3 font-medium">{t("screen.cols.sector")}</th>
                     <th scope="col" className="px-4 py-3 font-medium">{t("screen.cols.verdict")}</th>
+                    <th scope="col" className="px-3 py-3 font-medium" title={t("screen.checklist.columnTitle")}>{t("screen.checklist.name")}</th>
                     <SortableTh label={t("screen.cols.overallScore")} field="compositeScore" sortBy={filters.sortBy ?? "compositeScore"} sortDir={filters.sortDir ?? "desc"} onSort={handleSort} />
                     <SortableTh label={t("screen.cols.marginOfSafety")} field="marginOfSafety" align="right" title={t("screen.cols.marginOfSafetyTitle")} sortBy={filters.sortBy ?? "compositeScore"} sortDir={filters.sortDir ?? "desc"} onSort={handleSort} />
                     <th className="px-3 py-3 text-right font-medium" title={t("screen.cols.valuationTitle")}>{t("screen.cols.valuation")}</th>
@@ -869,8 +940,9 @@ export function ScreenView({ initialResults, initialMeta }: ScreenViewProps) {
                             </span>
                           </Link>
                         </td>
-                        <td className="whitespace-nowrap px-4 py-2.5 text-xs text-muted-foreground">
-                          {translateSector(row.sector, t)}
+                        <td className="px-4 py-2.5 text-xs text-muted-foreground">
+                          {/* Wraps to two lines at most: rows are two lines tall already, and the width goes to the checklist column. */}
+                          <span className="block min-w-[6.75rem]">{translateSector(row.sector, t)}</span>
                         </td>
                         <td className="whitespace-nowrap px-4 py-2.5">
                           <span className="inline-flex items-center gap-1.5">
@@ -881,6 +953,17 @@ export function ScreenView({ initialResults, initialMeta }: ScreenViewProps) {
                             </VerdictModal>
                             <CapFlags caps={row.verdictCaps} />
                           </span>
+                        </td>
+                        <td className="whitespace-nowrap px-3 py-2.5">
+                          {row.checklistOutcome ? (
+                            <VerdictModal row={row} focus="checklist">
+                              <button type="button" className="cursor-pointer rounded-md text-left transition-opacity hover:opacity-80">
+                                <ChecklistSummary row={row} />
+                              </button>
+                            </VerdictModal>
+                          ) : (
+                            <ChecklistSummary row={row} />
+                          )}
                         </td>
                         <td className="px-4 py-2.5">
                           <ScoreBar value={row.compositeScore} />

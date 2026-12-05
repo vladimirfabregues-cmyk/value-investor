@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { AlertTriangle, ArrowRight, ExternalLink, Loader2 } from "lucide-react";
 
+import { ChecklistChip, ChecklistSection } from "@/components/screen/checklist";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription } from "@/components/ui/dialog";
 import { describeValuationGap } from "@/lib/finance/valuation-gap";
 import { inferExchangeFromTicker } from "@/lib/finance/exchanges";
@@ -16,6 +17,8 @@ import type { NewsArticle } from "@/app/api/screen/news/route";
 interface VerdictModalProps {
   row: ScreenResultRecord;
   children: React.ReactNode;
+  /** Scroll to this section once the dialog opens (e.g. when opened from the checklist column). */
+  focus?: "checklist";
 }
 
 // Verdict styling only; label + summary come from i18n keyed by verdict.
@@ -80,7 +83,7 @@ function timeAgo(iso: string, t: (key: string, vars?: Record<string, string | nu
   return t("screen.modal.daysAgo", { d });
 }
 
-export function VerdictModal({ row, children }: VerdictModalProps) {
+export function VerdictModal({ row, children, focus }: VerdictModalProps) {
   const { t } = useTranslation();
   const style = VERDICT_STYLE[row.verdictLabel] ?? VERDICT_STYLE.AVOID;
   const verdictKey = VERDICT_STYLE[row.verdictLabel] ? row.verdictLabel : "AVOID";
@@ -100,6 +103,14 @@ export function VerdictModal({ row, children }: VerdictModalProps) {
   const [news, setNews] = useState<NewsArticle[] | null>(null);
   const [newsLoading, setNewsLoading] = useState(false);
   const [open, setOpen] = useState(false);
+  const checklistRef = useRef<HTMLDivElement>(null);
+
+  // Opened from the checklist column: bring that section into view.
+  useEffect(() => {
+    if (!open || focus !== "checklist") return;
+    const timer = setTimeout(() => checklistRef.current?.scrollIntoView({ block: "start", behavior: "smooth" }), 80);
+    return () => clearTimeout(timer);
+  }, [open, focus]);
 
   useEffect(() => {
     if (!open || news !== null) return;
@@ -120,12 +131,18 @@ export function VerdictModal({ row, children }: VerdictModalProps) {
           <DialogHeader>
             <div className="flex items-start justify-between gap-4 pr-8">
               <div className="min-w-0">
-                <div className="flex items-center gap-2.5">
+                <div className="flex flex-wrap items-center gap-2.5">
                   <DialogTitle className="font-mono text-2xl tracking-tight text-primary">{row.ticker}</DialogTitle>
                   <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium ${style.chip} ${style.text}`}>
                     <span className={`h-1.5 w-1.5 rounded-full ${style.dot}`} />
                     {t(`verdict.${verdictKey}`)}
                   </span>
+                  {row.checklistOutcome && (
+                    <span className="inline-flex items-center gap-1" title={t("screen.checklist.columnTitle")}>
+                      <span className="text-[10px] uppercase tracking-wider text-muted-foreground">{t("screen.checklist.name")}</span>
+                      <ChecklistChip outcome={row.checklistOutcome} />
+                    </span>
+                  )}
                 </div>
                 <p className="mt-1 truncate text-sm text-foreground/85">{row.companyName}</p>
                 <p className="mt-0.5 text-xs text-muted-foreground">
@@ -193,6 +210,11 @@ export function VerdictModal({ row, children }: VerdictModalProps) {
             <p className="mt-2 text-[10px] leading-4 text-muted-foreground">
               {t("screen.modal.weightsNote")}
             </p>
+          </div>
+
+          {/* ── Buffett-style checklist: is it a business worth owning? Kept apart from the price verdict ── */}
+          <div ref={checklistRef} className="scroll-mt-4">
+            <ChecklistSection row={row} />
           </div>
 
           {/* ── Valuation ratios ── */}

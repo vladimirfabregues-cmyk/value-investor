@@ -69,3 +69,8 @@ export function parseSubmissions(s: Submissions): ParsedSubmissions | null {
 export function filingUrl(cik: string, accession: string): string {
   return `https://www.sec.gov/Archives/edgar/data/${Number(cik)}/${accession.replace(/-/g, "")}/`;
 }
+
+/** The company's page on EDGAR, with its annual and quarterly reports grouped together. */
+export function companyFilingsUrl(cik: string): string {
+  return `https://www.sec.gov/edgar/browse/?CIK=${Number(cik)}`;
+}

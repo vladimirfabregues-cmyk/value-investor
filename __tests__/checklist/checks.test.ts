@@ -143,6 +143,7 @@ describe("alignment and capital allocation", () => {
   it("weighs stock pay against free cash flow and says when it is not reported", () => {
     const at = (sbc: number | null) => checkStockPay([0, 1, 2].map((i) => row(`${2020 + i}-12-31`, { operatingCashFlow: 110, capex: 10, sbc })), context());
     expect(at(10).status).toBe("pass");
+    expect(at(0)).toMatchObject({ status: "pass", value: 0, note: "vs_fcf" });
     expect(at(30)).toMatchObject({ severity: "minor" });
     expect(at(50)).toMatchObject({ severity: "major" });
     expect(at(null)).toMatchObject({ status: "insufficient", note: "not_reported" });

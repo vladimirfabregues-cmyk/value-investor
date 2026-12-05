@@ -1,7 +1,10 @@
 import type { Prisma } from "@prisma/client";
 
-import { profileWhere, type ChecklistProfile } from "@/lib/checklist/profile";
+import type { ChecklistFilter } from "@/lib/checklist/filters";
+import { profileWhere } from "@/lib/checklist/profile";
 import { prisma } from "@/lib/db/client";
+
+export { CHECKLIST_FILTERS, isChecklistFilter, type ChecklistFilter } from "@/lib/checklist/filters";
 
 export interface ScreenResultRecord {
   id: string;
@@ -38,22 +41,15 @@ export interface ScreenResultRecord {
   updatedAt: Date;
 }
 
-/** Screener filter on the Buffett-style checklist: an outcome, or an outcome read against the price verdict. */
-export type ChecklistFilter = "pass" | "pass_mixed" | "fail" | "insufficient" | ChecklistProfile;
-
-export const CHECKLIST_FILTERS: readonly ChecklistFilter[] = [
-  "pass", "pass_mixed", "fail", "insufficient", "quality_value", "quality_wait", "cheap_flagged", "value_trap",
-];
-
-export const isChecklistFilter = (v: string | null | undefined): v is ChecklistFilter =>
-  !!v && (CHECKLIST_FILTERS as readonly string[]).includes(v);
-
+/** The database condition for a checklist filter: an outcome, or an outcome read against the price verdict. */
 function checklistWhere(filter: ChecklistFilter): Prisma.ScreenResultWhereInput {
   switch (filter) {
     case "pass":
       return { checklistOutcome: "PASS" };
     case "pass_mixed":
       return { checklistOutcome: { in: ["PASS", "MIXED"] } };
+    case "mixed":
+      return { checklistOutcome: "MIXED" };
     case "fail":
       return { checklistOutcome: "FAIL" };
     case "insufficient":

@@ -22,6 +22,10 @@ export interface ScreenCsvContext {
   exportedAt: string;
   /** Localised verdict display label for a raw enum value. */
   verdictDisplay: (label: string) => string;
+  /** Localised Buffett-checklist outcome (PASS, MIXED…); the raw value when omitted. */
+  checklistDisplay?: (outcome: string) => string;
+  /** Localised name of a checklist check (debt_load…); the raw id when omitted. */
+  checkDisplay?: (id: string) => string;
 }
 
 const COLUMNS = [
@@ -40,6 +44,13 @@ const COLUMNS = [
   "Price",
   "Market cap",
   "Conclusion caps",
+  // Appended after the original columns so existing spreadsheets keep their layout.
+  "Buffett checklist",
+  "Checks passed",
+  "Checks assessed",
+  "Main checklist flag",
+  "Checklist years",
+  "Checklist source",
 ] as const;
 
 /** RFC-4180 field: quote when it contains a comma, quote or newline. */
@@ -81,6 +92,12 @@ export function buildScreenCsv(rows: ScreenResultRecord[], ctx: ScreenCsvContext
       num(r.price, 2),
       r.marketCap === null ? "" : cell(Math.round(r.marketCap)),
       cell(r.verdictCaps ? r.verdictCaps.split(",").join(" · ") : ""),
+      cell(r.checklistOutcome ? (ctx.checklistDisplay?.(r.checklistOutcome) ?? r.checklistOutcome) : ""),
+      num(r.checklistPassed, 0),
+      num(r.checklistAssessed, 0),
+      cell(r.checklistReason ? (ctx.checkDisplay?.(r.checklistReason) ?? r.checklistReason) : ""),
+      num(r.checklistYears, 0),
+      cell(r.checklistSource),
     ].join(","),
   );
 

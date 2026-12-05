@@ -72,6 +72,26 @@ describe("buildScreenCsv", () => {
     expect(dataLine).toMatch(/,,/);
   });
 
+  it("appends the Buffett checklist after the original columns, localised when asked", () => {
+    const assessed = row({
+      checklistOutcome: "FAIL", checklistPassed: 9, checklistAssessed: 15, checklistReason: "debt_load",
+      checklistYears: 10, checklistSource: "SEC",
+    });
+    const lines = buildScreenCsv([assessed, row({ ticker: "NEW" })], {
+      ...ctx,
+      checklistDisplay: (o: string) => ({ FAIL: "Fail" }[o] ?? o),
+      checkDisplay: (id: string) => ({ debt_load: "Debt load" }[id] ?? id),
+    }).split("\n");
+    const header = lines.find((l) => l.startsWith("Ticker,"))!.split(",");
+    expect(header.indexOf("Conclusion caps")).toBe(14);
+    expect(header.slice(15)).toEqual(["Buffett checklist", "Checks passed", "Checks assessed", "Main checklist flag", "Checklist years", "Checklist source"]);
+    expect(lines.at(-2)!.split(",").slice(15)).toEqual(["Fail", "9", "15", "Debt load", "10", "SEC"]);
+    // Not assessed yet: blank, never a zero.
+    expect(lines.at(-1)!.split(",").slice(15)).toEqual(["", "", "", "", "", ""]);
+    // Without a formatter the raw values are written.
+    expect(buildScreenCsv([assessed], ctx).split("\n").at(-1)).toContain(",FAIL,9,15,debt_load,10,SEC");
+  });
+
   it("escapes commas and quotes per RFC 4180", () => {
     const csv = buildScreenCsv([row({ companyName: 'Acme, "Big" Inc.' })], ctx);
     expect(csv).toContain('"Acme, ""Big"" Inc."');
