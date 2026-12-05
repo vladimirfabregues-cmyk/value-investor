@@ -85,6 +85,20 @@ export interface NormalizedFinancialDataset {
     /** True when SEC EDGAR was consulted to fill gaps Yahoo left */
     edgar_supplemented?: boolean;
   };
+  /**
+   * The annual statement rows exactly as Yahoo returned them (oldest first, in
+   * the statement currency), kept for the Buffett-style checklist, which reads
+   * lines the valuation model does not (stock pay, buybacks, impairments…).
+   */
+  statements?: {
+    financials: unknown[];
+    balanceSheet: unknown[];
+    cashFlow: unknown[];
+    /** Currency the statements are reported in */
+    currency: string;
+    /** Multiply a statement amount by this to express it in the listing currency */
+    fxToListing: number;
+  };
 }
 
 export interface ValueCalculationAssumptions {

@@ -555,6 +555,46 @@ export class YahooFinanceProvider implements FinanceProvider {
         balance_sheet_period: toIsoTimestamp(latestBs?.date)?.slice(0, 10),
         edgar_supplemented: edgarSupplemented,
       },
+      statements: {
+        financials: financialsRaw,
+        balanceSheet: balanceSheetsRaw,
+        cashFlow: cashFlowsRaw,
+        currency: financialCurrency ?? normalizedCurrency,
+        fxToListing: fx,
+      },
     };
   }
+}
+
+/**
+ * Month-end closes for the last `years` years, split-adjusted by Yahoo and in
+ * the same units as the screener's price (pence converted to pounds). One small
+ * request; the checklist caches the result and refetches about once a year.
+ */
+export async function fetchMonthlyCloses(
+  ticker: string,
+  years: number,
+): Promise<{ start: string; closes: Array<number | null> } | null> {
+  const from = new Date();
+  from.setUTCFullYear(from.getUTCFullYear() - years);
+  from.setUTCDate(1);
+  const chart = (await yf.chart(
+    normalizeTickerInput(ticker),
+    { period1: from.toISOString().slice(0, 10), interval: "1mo" },
+    { validateResult: false },
+  )) as { meta?: { currency?: string }; quotes?: Array<{ date?: Date | string; close?: number | null }> };
+  const pence = chart.meta?.currency === "GBp";
+  const quotes = (chart.quotes ?? [])
+    .map((q) => ({ d: q.date ? new Date(q.date) : null, close: safeNum(q.close) }))
+    .filter((q): q is { d: Date; close: number | null } => q.d !== null && !Number.isNaN(q.d.getTime()));
+  if (quotes.length === 0) return null;
+  const first = quotes[0].d;
+  const index = (d: Date) => (d.getUTCFullYear() - first.getUTCFullYear()) * 12 + (d.getUTCMonth() - first.getUTCMonth());
+  const closes: Array<number | null> = new Array(index(quotes[quotes.length - 1].d) + 1).fill(null);
+  for (const q of quotes) {
+    const i = index(q.d);
+    if (i >= 0 && i < closes.length && q.close !== null) closes[i] = pence ? q.close / 100 : q.close;
+  }
+  const start = `${first.getUTCFullYear()}-${String(first.getUTCMonth() + 1).padStart(2, "0")}`;
+  return { start, closes };
 }

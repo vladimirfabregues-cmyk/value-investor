@@ -10,9 +10,9 @@
  * company facts). Results are cached in-process so repeat calls are free.
  */
 
+import { secUserAgent } from "@/lib/checklist/sec-client";
 import type { FinancialSnapshot } from "@/types/finance";
 
-const EDGAR_UA = "ValueDesk research@valuedeskapp.com";
 const TIMEOUT_MS = 6_000;
 
 // ── in-process CIK cache ─────────────────────────────────────────────────────
@@ -49,7 +49,7 @@ async function loadTickerMap(): Promise<Map<string, string> | null> {
       try {
         const res = await race(
           fetch("https://www.sec.gov/files/company_tickers.json", {
-            headers: { "User-Agent": EDGAR_UA },
+            headers: { "User-Agent": secUserAgent() },
           }),
           TIMEOUT_MS,
         );
@@ -152,7 +152,7 @@ export async function fetchEdgarSupplement(ticker: string): Promise<EdgarSupplem
 
     const res = await race(
       fetch(`https://data.sec.gov/api/xbrl/companyfacts/CIK${cik}.json`, {
-        headers: { "User-Agent": EDGAR_UA },
+        headers: { "User-Agent": secUserAgent() },
       }),
       TIMEOUT_MS,
     );

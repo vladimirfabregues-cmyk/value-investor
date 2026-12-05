@@ -1,3 +1,6 @@
+import type { Prisma } from "@prisma/client";
+
+import { profileWhere, type ChecklistProfile } from "@/lib/checklist/profile";
 import { prisma } from "@/lib/db/client";
 
 export interface ScreenResultRecord {
@@ -24,9 +27,50 @@ export interface ScreenResultRecord {
   screenerIndex: string;
   screenerAt: Date;
   verdictCaps: string | null;
+  checklistOutcome: string | null;
+  checklistPassed: number | null;
+  checklistAssessed: number | null;
+  checklistReason: string | null;
+  checklistYears: number | null;
+  checklistSource: string | null;
   errorMessage: string | null;
   createdAt: Date;
   updatedAt: Date;
+}
+
+/** Screener filter on the Buffett-style checklist: an outcome, or an outcome read against the price verdict. */
+export type ChecklistFilter = "pass" | "pass_mixed" | "fail" | "insufficient" | ChecklistProfile;
+
+export const CHECKLIST_FILTERS: readonly ChecklistFilter[] = [
+  "pass", "pass_mixed", "fail", "insufficient", "quality_value", "quality_wait", "cheap_flagged", "value_trap",
+];
+
+export const isChecklistFilter = (v: string | null | undefined): v is ChecklistFilter =>
+  !!v && (CHECKLIST_FILTERS as readonly string[]).includes(v);
+
+function checklistWhere(filter: ChecklistFilter): Prisma.ScreenResultWhereInput {
+  switch (filter) {
+    case "pass":
+      return { checklistOutcome: "PASS" };
+    case "pass_mixed":
+      return { checklistOutcome: { in: ["PASS", "MIXED"] } };
+    case "fail":
+      return { checklistOutcome: "FAIL" };
+    case "insufficient":
+      return { checklistOutcome: "INSUFFICIENT" };
+    default:
+      return profileWhere(filter);
+  }
+}
+
+/** The checklist columns a screened row carries (null when it could not be run). */
+export interface ChecklistColumns {
+  checklistOutcome: string | null;
+  checklistPassed: number | null;
+  checklistAssessed: number | null;
+  checklistReason: string | null;
+  checklistYears: number | null;
+  checklistSource: string | null;
 }
 
 export interface ScreenResultFilters {
@@ -37,6 +81,8 @@ export interface ScreenResultFilters {
   verdicts?: string[];
   minCompositeScore?: number;
   marketCapTier?: "micro" | "small" | "mid" | "large" | "mega";
+  /** Buffett-style checklist outcome or profile */
+  checklist?: ChecklistFilter;
   sortBy?: "compositeScore" | "marginOfSafety" | "ticker";
   sortDir?: "asc" | "desc";
   limit?: number;
@@ -77,7 +123,7 @@ export async function upsertScreenResult(data: {
   screenerAt: Date;
   verdictCaps?: string | null;
   errorMessage: string | null;
-}): Promise<void> {
+} & Partial<ChecklistColumns>): Promise<void> {
   await prisma.screenResult.upsert({
     where: {
       ticker_screenerIndex: { ticker: data.ticker, screenerIndex: data.screenerIndex },
@@ -110,6 +156,10 @@ export async function appendScreenSnapshot(data: {
   dividendYield: number | null;
   lastSplitAt: string | null;
   lastSplitRatio: number | null;
+  checklistOutcome?: string | null;
+  checklistPassed?: number | null;
+  checklistAssessed?: number | null;
+  checklistVersion?: number | null;
 }): Promise<void> {
   await prisma.screenSnapshot.create({ data });
 }
@@ -117,7 +167,7 @@ export async function appendScreenSnapshot(data: {
 export async function getScreenResults(
   filters: ScreenResultFilters = {},
 ): Promise<ScreenResultRecord[]> {
-  const { screenerIndex, sector, verdict, verdicts, minCompositeScore, marketCapTier, sortBy = "compositeScore", sortDir = "desc", limit = 500 } = filters;
+  const { screenerIndex, sector, verdict, verdicts, minCompositeScore, marketCapTier, checklist, sortBy = "compositeScore", sortDir = "desc", limit = 500 } = filters;
 
   const marketCapRange = marketCapTier ? MARKET_CAP_RANGES[marketCapTier] : undefined;
 
@@ -141,6 +191,8 @@ export async function getScreenResults(
           }
         : {}),
       errorMessage: null,
+      // A profile also constrains the verdict, so it joins the verdict filter rather than replacing it.
+      ...(checklist ? { AND: [checklistWhere(checklist)] } : {}),
     },
     // Margin of safety is nullable — pin its nulls last in both directions
     // (Postgres puts nulls first on ascending). The other sort fields are
@@ -166,9 +218,11 @@ export async function getScreenMeta(screenerIndex?: string): Promise<{
   totalErrors: number;
   /** Count per verdict for the whole index, independent of any display filter */
   verdictCounts: Record<string, number>;
+  /** Count per checklist outcome for the whole index ("NONE" = not yet assessed) */
+  checklistCounts: Record<string, number>;
 }> {
   const where = screenerIndex ? { screenerIndex } : {};
-  const [latest, totalScreened, totalErrors, grouped] = await Promise.all([
+  const [latest, totalScreened, totalErrors, grouped, checklistGrouped] = await Promise.all([
     prisma.screenResult.findFirst({ where, orderBy: { screenerAt: "desc" } }),
     prisma.screenResult.count({ where: { ...where, errorMessage: null } }),
     prisma.screenResult.count({ where: { ...where, NOT: { errorMessage: null } } }),
@@ -179,15 +233,23 @@ export async function getScreenMeta(screenerIndex?: string): Promise<{
       where: { ...where, errorMessage: null },
       _count: { _all: true },
     }),
+    prisma.screenResult.groupBy({
+      by: ["checklistOutcome"],
+      where: { ...where, errorMessage: null },
+      _count: { _all: true },
+    }),
   ]);
 
   const verdictCounts: Record<string, number> = {};
   for (const row of grouped) verdictCounts[row.verdictLabel] = row._count._all;
+  const checklistCounts: Record<string, number> = {};
+  for (const row of checklistGrouped) checklistCounts[row.checklistOutcome ?? "NONE"] = row._count._all;
 
   return {
     lastRunAt: latest?.screenerAt ?? null,
     totalScreened,
     totalErrors,
     verdictCounts,
+    checklistCounts,
   };
 }

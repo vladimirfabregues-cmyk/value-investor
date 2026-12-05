@@ -1,7 +1,10 @@
+import { loadChecklistInputs, runChecklist, withTimeout } from "@/lib/checklist/service";
+import type { ChecklistResult } from "@/lib/checklist/types";
 import { getFinanceProvider } from "@/lib/finance/mock-provider";
+import { normalizeTickerInput } from "@/lib/finance/normalize";
 import { calculateValueMetrics } from "@/lib/finance/scoring";
 import { VALUATION_MODEL_VERSION } from "@/lib/finance/model-version";
-import { appendScreenSnapshot, upsertScreenResult } from "@/lib/db/screen-queries";
+import { appendScreenSnapshot, upsertScreenResult, type ChecklistColumns } from "@/lib/db/screen-queries";
 import type { ScreenableCompany } from "@/lib/screener/cac40";
 
 /**
@@ -36,6 +39,27 @@ async function withRetry<T>(fn: () => Promise<T>, retries = 2, delayMs = 1200): 
   throw new Error("unreachable");
 }
 
+/** The checklist's columns for a screened row; all null when it could not be run. */
+function checklistColumns(c: ChecklistResult | null): ChecklistColumns {
+  return {
+    checklistOutcome: c?.outcome ?? null,
+    checklistPassed: c ? c.passed : null,
+    checklistAssessed: c ? c.assessed : null,
+    checklistReason: c?.reason ?? null,
+    checklistYears: c ? c.years : null,
+    checklistSource: c?.source ?? null,
+  };
+}
+
+/** The checklist reads live filings, so it runs with the live (Yahoo) provider only; CHECKLIST_DISABLED=1 turns it off. */
+const checklistEnabled = () => process.env.FINANCE_PROVIDER === "yahoo" && process.env.CHECKLIST_DISABLED !== "1";
+/**
+ * How long a company waits for the SEC once Yahoo is done. A slow SEC must not
+ * push a chunk past the serverless time limit: past this, the checklist uses
+ * the cached SEC copy (or Yahoo alone) and the SEC is asked again next week.
+ */
+const SEC_WAIT_MS = 8_000;
+
 /** Fetch, score and persist a single company. Returns whether it succeeded. */
 async function screenCompany(
   company: ScreenableCompany,
@@ -45,9 +69,21 @@ async function screenCompany(
   const provider = getFinanceProvider();
   const { ticker, sector } = company;
   try {
+    // SEC figures for the checklist download while Yahoo is being read; never throws.
+    const checklistKey = normalizeTickerInput(ticker);
+    const checklistInputs = checklistEnabled() ? loadChecklistInputs(checklistKey).catch(() => null) : null;
     const dataset = await withRetry(() => provider.getCompanySnapshot(ticker));
     const effectiveSector = dataset.sector ?? sector;
     const metrics = calculateValueMetrics(dataset, undefined, effectiveSector);
+    const checklist = checklistInputs
+      ? await runChecklist({
+          ticker: checklistKey,
+          dataset,
+          isFund: metrics.diagnostics.security_type === "closed_end_fund",
+          inputs: await withTimeout(checklistInputs, SEC_WAIT_MS),
+        })
+      : null;
+    const checklistCols = checklistColumns(checklist);
 
     // The two writes are independent, so run them together.
     await Promise.all([
@@ -77,6 +113,7 @@ async function screenCompany(
           metrics.diagnostics.verdict_caps.length > 0
             ? metrics.diagnostics.verdict_caps.join(",")
             : null,
+        ...checklistCols,
         errorMessage: null,
       }),
       appendScreenSnapshot({
@@ -104,6 +141,10 @@ async function screenCompany(
         dividendYield: dataset.dividend_yield ?? null,
         lastSplitAt: dataset.last_split?.at ?? null,
         lastSplitRatio: dataset.last_split?.ratio ?? null,
+        checklistOutcome: checklistCols.checklistOutcome,
+        checklistPassed: checklistCols.checklistPassed,
+        checklistAssessed: checklistCols.checklistAssessed,
+        checklistVersion: checklist?.version ?? null,
       }),
     ]);
     return true;

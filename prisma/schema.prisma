@@ -35,35 +35,45 @@ model Analysis {
 }
 
 model ScreenResult {
-  id             String   @id @default(cuid())
+  id                String   @id @default(cuid())
   /// Unique per (ticker, screenerIndex): the same company may legitimately be a
   /// constituent of several indices (e.g. FTSE 250 ∩ MSCI Europe Small Cap)
-  ticker         String
-  companyName    String
-  currency       String
-  price          Float
-  marketCap      Float?
-  sector         String?
-  verdictLabel   String
-  compositeScore Float
-  valuationScore Float
-  healthScore    Float
-  qualityScore   Float
-  moatScore      Float
-  marginOfSafety Float?
-  pe             Float?
-  pb             Float?
-  ps             Float?
-  evEbitda       Float?
-  priceFcf       Float?
-  grahamNumber   Float?
-  screenerIndex  String   @default("SP500")
-  screenerAt     DateTime
+  ticker            String
+  companyName       String
+  currency          String
+  price             Float
+  marketCap         Float?
+  sector            String?
+  verdictLabel      String
+  compositeScore    Float
+  valuationScore    Float
+  healthScore       Float
+  qualityScore      Float
+  moatScore         Float
+  marginOfSafety    Float?
+  pe                Float?
+  pb                Float?
+  ps                Float?
+  evEbitda          Float?
+  priceFcf          Float?
+  grahamNumber      Float?
+  screenerIndex     String   @default("SP500")
+  screenerAt        DateTime
   /// Comma-separated red flags that capped the verdict (e.g. "peak_earnings,recent_ipo")
-  verdictCaps    String?
-  errorMessage   String?
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
+  verdictCaps       String?
+  /// Buffett-style checklist (lib/checklist): PASS | MIXED | FAIL | INSUFFICIENT | NA.
+  /// Null when it could not be run. The per-check detail is in CompanyChecklist.
+  checklistOutcome  String?
+  checklistPassed   Int?
+  checklistAssessed Int?
+  /// The most severe failed check, e.g. "late_filing"
+  checklistReason   String?
+  /// Fiscal years read, and where from: SEC | YAHOO | SEC+YAHOO
+  checklistYears    Int?
+  checklistSource   String?
+  errorMessage      String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
 
   @@unique([ticker, screenerIndex])
   @@index([verdictLabel])
@@ -76,36 +86,41 @@ model ScreenResult {
 /// holds only the latest state per ticker; this table preserves history so
 /// verdicts can be backtested against subsequent price performance.
 model ScreenSnapshot {
-  id             String   @id @default(cuid())
-  ticker         String
-  screenerIndex  String
-  screenerAt     DateTime
-  verdictLabel   String
-  compositeScore Float
-  marginOfSafety Float?
-  price          Float
-  currency       String
-  sector         String?
-  verdictCaps    String?
+  id                String   @id @default(cuid())
+  ticker            String
+  screenerIndex     String
+  screenerAt        DateTime
+  verdictLabel      String
+  compositeScore    Float
+  marginOfSafety    Float?
+  price             Float
+  currency          String
+  sector            String?
+  verdictCaps       String?
   /// Point-in-time inputs a later review needs and that cannot be rebuilt
   /// afterwards (accounts get restated, the model changes). Null on rows
   /// written before they were captured.
-  valuationScore  Float?
-  healthScore     Float?
-  qualityScore    Float?
-  moatScore       Float?
+  valuationScore    Float?
+  healthScore       Float?
+  qualityScore      Float?
+  moatScore         Float?
   /// Modelled value per share (local currency) the margin of safety is taken against
-  fairValue       Float?
+  fairValue         Float?
   /// dcf | nav | ddm | pbroe
-  valuationMethod String?
-  marketCap       Float?
-  modelVersion    String?
+  valuationMethod   String?
+  marketCap         Float?
+  modelVersion      String?
   /// Forward dividend yield (fraction), so relative returns can include dividends
-  dividendYield   Float?
+  dividendYield     Float?
   /// Most recent share split as Yahoo reported it at rating time (ISO datetime, new per old)
-  lastSplitAt     String?
-  lastSplitRatio  Float?
-  createdAt      DateTime @default(now())
+  lastSplitAt       String?
+  lastSplitRatio    Float?
+  /// Buffett-style checklist at rating time, so it can be tested against later returns
+  checklistOutcome  String?
+  checklistPassed   Int?
+  checklistAssessed Int?
+  checklistVersion  Int?
+  createdAt         DateTime @default(now())
 
   @@index([screenerIndex, screenerAt])
   @@index([ticker, screenerAt])
@@ -186,4 +201,30 @@ model SplitCheck {
   /// [{ at, ratio }] — ratio = new shares per old share (1:4 reverse split → 0.25)
   splits    Json
   checkedAt DateTime
+}
+
+/// Everything the Buffett-style checklist knows about one company: inputs that
+/// are slow to fetch (SEC annual figures, SEC filing history, month-end prices)
+/// and the latest result with every check's detail. Fully regenerable from SEC
+/// and Yahoo, so it is not part of the backup.
+model CompanyChecklist {
+  ticker        String    @id
+  /// SEC Central Index Key; null when the ticker has none (non-US, or not an SEC filer)
+  cik           String?
+  /// When the SEC filing index was last read
+  secCheckedAt  DateTime?
+  /// Newest annual report (10-K / 20-F) the cached figures were built from
+  secAnnualAccn String?
+  /// Version of the SEC parser that built secAnnual
+  secParser     Int?
+  /// Annual rows from SEC company facts, oldest first (lib/checklist/types AnnualRow)
+  secAnnual     Json?
+  /// Warning filings: { list: FilingEvent[], coveredFrom }
+  secEvents     Json?
+  /// Month-end closes { start: "YYYY-MM", closes: (number|null)[] }, in the listing's units
+  prices        Json?
+  pricesAt      DateTime?
+  /// Latest ChecklistResult
+  result        Json?
+  computedAt    DateTime?
 }
