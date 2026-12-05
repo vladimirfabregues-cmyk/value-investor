@@ -1,143 +1,99 @@
 # Value Investor
 
-Value Investor is a premium dark-mode web app for Graham/Buffett-style equity analysis. It combines the OpenAI Responses API, built-in web search, strict function tools, deterministic finance math, Prisma persistence, and structured JSON rendering into a clean card-based interface.
+A Graham/Buffett-style equity analysis web app. Enter a ticker and it returns a conclusion (Strong buy / Buy / Watch / Hold / Avoid) with valuation, financial health, business quality and intrinsic-value estimates. A weekly market screener runs the same engine across ten indices, and the app tracks how those ratings perform afterwards.
 
-## What It Does
-
-- Analyzes a stock ticker with a conservative value-investing lens
-- Uses OpenAI Responses API, not Chat Completions
-- Declares built-in web search for recent qualitative context
-- Executes strict server-side function tools for finance data and math
-- Validates tool arguments, tool outputs, and final model output with Zod
-- Persists completed analyses to SQLite with Prisma
-- Shows saved analysis history in a fixed sidebar
-- Supports side-by-side comparison for two saved analyses
+The analysis is **fully deterministic**: no LLM is called. Every figure comes from market data and filings, run through fixed scoring rules.
 
 ## Stack
 
-- Next.js 15 App Router
-- TypeScript
-- Tailwind CSS
-- shadcn/ui-style components
-- lucide-react
-- OpenAI Node SDK
-- Zod
-- Prisma
-- SQLite for local dev
+- Next.js 15 (App Router), React 19, TypeScript
+- Tailwind CSS, Radix/shadcn-style components, lucide-react
+- Prisma with PostgreSQL (Neon in production, deployed on Vercel)
+- `yahoo-finance2` for market data; SEC EDGAR XBRL for US filings
+- Zod for validation, Vitest for tests
+- English and French UI (`lib/i18n/`)
 
-## Project Structure
+## Data sources
 
-Core directories:
+- **Yahoo Finance** (`lib/finance/yahoo-provider.ts`): prices, statements and key stats for any listed ticker. No API key.
+- **SEC EDGAR XBRL** (`lib/finance/edgar-supplement.ts`): for US tickers, fills gaps when Yahoo returns no revenue, net income or free cash flow, and supplies longer revenue/FCF/EPS histories.
+- **Mock fixtures** (`lib/finance/fixtures/`): AAPL, MSFT, BRK.B and INTC only, for offline development (`FINANCE_PROVIDER=mock`).
 
-- `app/` for routes, pages, and API handlers
-- `components/` for shell, ticker, analysis, compare, and UI components
-- `lib/openai/` for Responses orchestration and strict tool configuration
-- `lib/finance/` for provider abstraction, fixtures, and deterministic valuation math
-- `lib/db/` for Prisma client and queries
-- `lib/validation/` for Zod schemas
-- `prisma/` for the schema and initial migration
-- `types/` for shared TypeScript types
+The provider is chosen by `getFinanceProvider()` in `lib/finance/mock-provider.ts`.
 
-## Mock Finance Provider
+## How a single analysis works
 
-The app ships with a working mock finance provider so it runs locally without a paid market-data API.
+1. `POST /api/analyze` validates the ticker, rate-limits the caller, and streams progress over server-sent events.
+2. `analyzeTicker()` (`lib/claude/analyze-stock.ts`; the folder name is historical) fetches a snapshot from the provider.
+3. `calculateValueMetrics()` (`lib/finance/scoring.ts`) computes ratios, sector-aware intrinsic value (DCF, DDM, justified P/B, NAV or REIT models in `lib/finance/dcf.ts`), margin of safety, component scores and the gated conclusion.
+4. Prose summaries are generated from templates (`lib/finance/prose.ts`) and re-rendered in the viewer's language.
+5. The result is validated with Zod and saved to the `Analysis` table. History, side-by-side comparison and a print view read from it.
 
-Bundled fixtures:
+## Market screener
 
-- `AAPL`
-- `MSFT`
-- `BRK.B`
-- `INTC`
+- Universes: S&P 500, S&P 400, Russell Midcap, Russell 2000, FTSE 100, FTSE 250, AIM, CAC 40, MSCI Europe Small Cap and TOPIX Small (`lib/screener/*`).
+- `POST /api/screen/run?index=…&offset=…&limit=…` scores one chunk of an index (max 60 names per call, to fit the serverless time limit) using the same `calculateValueMetrics()`, and writes `ScreenResult` rows plus a `ScreenSnapshot` history row. It requires the `x-screen-token` header.
+- `scripts/refresh-screen.mjs` walks every index chunk by chunk. Visitors read the cached results at `/value/screen`.
 
-If a ticker is not present in the fixture set, the analyze API returns a friendly `404`.
+## Built on the screener history
 
-## Environment Variables
+- **Scorecard** (`/value/scorecard`, `lib/scorecard/`): grades every past rating by its forward return against the average name in the same index rated the same week, and keeps delisted or acquired names in the count.
+- **Simulated portfolios** (`/value/portfolio`, `lib/portfolio/`): £10,000 buy-and-hold and rebalanced Strong-buy books with trading costs, against a FTSE All-World benchmark (VWRP.L). The **strategy lab** runs alternative rulebooks, fixed on 2026-09-29, through the same engine.
+- **Monthly report** (`/value/report`, `lib/report/`): freezes each month's figures into `ReportArchive`. It is printed to PDF and emailed.
 
-Copy `.env.example` to `.env` and set:
+## Environment variables
 
-```bash
-OPENAI_API_KEY=your_key_here
-OPENAI_MODEL=gpt-5.4-mini
-DATABASE_URL=file:./dev.db
-FINANCE_PROVIDER=mock
-```
+| Variable | Purpose |
+| --- | --- |
+| `DATABASE_URL` | Postgres connection string (pooled in production) |
+| `DATABASE_URL_UNPOOLED` | Direct connection used by Prisma for schema changes; locally the same as `DATABASE_URL` |
+| `FINANCE_PROVIDER` | `yahoo` (live) or `mock` (fixtures). Defaults to `mock` if unset |
+| `SCREEN_RUN_TOKEN` | Shared secret for the screen, scorecard, portfolio, report and backup endpoints |
+| `ETF_ZONE_URL` | Optional. Target of the `/etf` rewrite in `next.config.ts` |
 
-Notes:
+GitHub Actions secrets: `SCREEN_RUN_URL` (the deployed `…/api/screen/run` URL), `SCREEN_RUN_TOKEN`, `RESEND_API_KEY` and `REPORT_EMAIL_TO`.
 
-- `OPENAI_API_KEY` is required for `/api/analyze`
-- `FINANCE_PROVIDER=mock` is the only bundled provider in this V1
-- The database path is set up for local SQLite development
+## Local setup
 
-## Install
+You need Node 20+ and a PostgreSQL database (local, Docker or a Neon branch).
 
 ```bash
 npm install
 ```
 
-## Prisma Setup
-
-Generate the Prisma client:
-
 ```bash
-npm run db:generate
+cp .env.example .env
 ```
 
-Initialize the database with Prisma:
+Edit `.env` to point both database URLs at your database, then create the tables:
 
 ```bash
-npx prisma migrate dev --name init
+npx prisma db push
 ```
 
-If you are in a restricted environment and Prisma's schema engine errors before creating the SQLite file, apply the included migration SQL directly:
+Optionally load the exported screener data from `prisma/seed-data/`:
 
 ```bash
-sqlite3 prisma/dev.db < prisma/migrations/20260326223000_init/migration.sql
+node prisma/seed.mjs
 ```
-
-## Run Locally
 
 ```bash
 npm run dev
 ```
 
-Then open:
+Open `http://localhost:3000`. There are no migration files: the schema is applied with `prisma db push`. This happens on every Vercel build, followed by the seed (see `vercel.json`).
 
-- `http://localhost:3000`
-- `http://localhost:3000/compare`
-
-If port `3000` is already in use, Next.js will automatically choose another port and print it in the terminal.
-
-## Analyzer Flow
-
-1. User submits a ticker
-2. `POST /api/analyze` validates the request
-3. The server starts an OpenAI Responses loop
-4. The model can call:
-   - `fetch_financial_dataset`
-   - `web_search`
-   - `calculate_value_metrics`
-5. Local server code executes deterministic tools
-6. Final structured JSON is validated
-7. Result is saved to Prisma
-8. UI renders verdict, valuation, health, quality, intrinsic value, thesis, and sources
-
-## Verification Commands
+## Tests
 
 ```bash
-npm run build
-curl -s http://127.0.0.1:3000/api/history
+npm test
 ```
 
-## Limitations Of The Mock Provider
+Vitest runs the suites in `__tests__/`.
 
-- Only four bundled tickers are supported
-- Fixture data is normalized and coherent, but not live market data
-- Recent qualitative context still depends on OpenAI web search
-- The mock provider is designed for local development, not production market-data coverage
+## Scheduled workflows
 
-## Extending Later
+- **Weekly refresh** (`.github/workflows/refresh-screen.yml`, Mondays 06:00 UTC): refreshes every screener index, rebuilds the scorecard and the simulated portfolios, then takes an encrypted database backup (`scripts/backup-db.mjs` via `GET /api/backup`, AES-256 with `SCREEN_RUN_TOKEN`, kept 90 days as a run artifact). Restore steps are at the top of `scripts/restore-db.mjs`.
+- **Monthly report** (`.github/workflows/monthly-report.yml`, 1st of the month 08:00 UTC): rebuilds the scorecard, freezes last month's figures, prints `/value/report` to PDF with headless Chrome, uploads it and emails it through Resend (`scripts/send-report.mjs`).
 
-- Swap `lib/finance/mock-provider.ts` for a live provider behind the same interface
-- Move SQLite to Postgres by updating `prisma/schema.prisma` datasource config
-- Add dedicated saved-analysis detail routes if you want stable shareable URLs
-- Add auth and portfolio/watchlist features on top of the persisted analysis table
+Both workflows call the deployed app over HTTP with `SCREEN_RUN_TOKEN` and never hold a database credential. Each can also be started by hand.
