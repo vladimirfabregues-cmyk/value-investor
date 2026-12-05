@@ -6,7 +6,12 @@ import { FinanceProviderError } from "@/lib/finance/provider";
 import { classifyYahooError } from "@/lib/finance/yahoo-errors";
 import { calculateValueMetrics } from "@/lib/finance/scoring";
 import { VALUATION_MODEL_VERSION } from "@/lib/finance/model-version";
-import { appendScreenSnapshot, upsertScreenResult, type ChecklistColumns } from "@/lib/db/screen-queries";
+import {
+  appendScreenSnapshot,
+  removeScreenResultsOutside,
+  upsertScreenResult,
+  type ChecklistColumns,
+} from "@/lib/db/screen-queries";
 import type { ScreenableCompany } from "@/lib/screener/cac40";
 
 /**
@@ -178,7 +183,9 @@ async function screenCompany(
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
     await upsertScreenResult({
-      ticker,
+      // The key a screened row is stored under (dataset.ticker), so a company
+      // that fails one week and is screened the next keeps a single row.
+      ticker: normalizeTickerInput(ticker),
       companyName: ticker,
       currency: "EUR",
       price: 0,
@@ -205,6 +212,21 @@ async function screenCompany(
     });
     return { ok: false, transient: isTransientFailure(err) };
   }
+}
+
+/**
+ * Delete the index's screen rows for companies no longer in its list, so the
+ * screener shows current members only rather than the last rating of a company
+ * that has left (often because it was taken over). Rows are matched by the key
+ * the screen stores them under, so a row kept under another spelling of a
+ * member's ticker goes too. Snapshots are never touched. Returns the number of
+ * rows deleted.
+ */
+export async function pruneScreenResults(companies: ScreenableCompany[], screenerIndex: string): Promise<number> {
+  const keep = [...new Set(companies.map((company) => normalizeTickerInput(company.ticker)))];
+  // An empty list would delete the whole index: never read that as "no members".
+  if (keep.length === 0) return 0;
+  return removeScreenResultsOutside(screenerIndex, keep);
 }
 
 /**

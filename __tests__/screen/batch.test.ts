@@ -4,6 +4,7 @@ const provider = vi.hoisted(() => ({ getCompanySnapshot: vi.fn() }));
 const db = vi.hoisted(() => ({
   upsertScreenResult: vi.fn().mockResolvedValue(undefined),
   appendScreenSnapshot: vi.fn().mockResolvedValue(undefined),
+  removeScreenResultsOutside: vi.fn().mockResolvedValue(3),
 }));
 vi.mock("@/lib/finance/mock-provider", () => ({ getFinanceProvider: () => provider }));
 vi.mock("@/lib/db/screen-queries", () => db);
@@ -21,7 +22,7 @@ vi.mock("@/lib/finance/scoring", () => ({
 }));
 
 import { FinanceProviderError } from "@/lib/finance/provider";
-import { runScreenChunk } from "@/lib/screener/batch";
+import { pruneScreenResults, runScreenChunk } from "@/lib/screener/batch";
 
 const companies = (n: number) => Array.from({ length: n }, (_, i) => ({ ticker: `T${i}`, sector: "Industrials" }));
 const dataset = (ticker: string) => ({ ticker, company_name: ticker, currency: "USD", price: 10, market_cap: 1e9, sector: "Industrials" });
@@ -85,5 +86,35 @@ describe("runScreenChunk", () => {
   it("ignores a short final wave of one or two failures", async () => {
     answer({ T6: throttled, T7: throttled });
     expect(await run(8, true)).toMatchObject({ processed: 8, errors: 2, blocked: false });
+  });
+
+  it("keeps a failed company's row under the key its screened row uses", async () => {
+    provider.getCompanySnapshot.mockRejectedValue(unknownTicker());
+    const p = runScreenChunk({
+      companies: [{ ticker: "BRK-B", sector: "Financials" }],
+      offset: 0,
+      limit: 30,
+      screenerIndex: "SP500",
+      screenerAt: new Date(0),
+    });
+    await vi.runAllTimersAsync();
+    await p;
+    expect(db.upsertScreenResult).toHaveBeenCalledWith(expect.objectContaining({ ticker: "BRK.B", errorMessage: "No data found" }));
+  });
+});
+
+describe("pruneScreenResults", () => {
+  it("keeps the list's companies, keyed as the screen stores them", async () => {
+    const removed = await pruneScreenResults(
+      [{ ticker: "AAPL", sector: "Information Technology" }, { ticker: "BRK-B", sector: "Financials" }, { ticker: "AAPL", sector: "Information Technology" }],
+      "SP500",
+    );
+    expect(removed).toBe(3);
+    expect(db.removeScreenResultsOutside).toHaveBeenCalledWith("SP500", ["AAPL", "BRK.B"]);
+  });
+
+  it("never reads an empty list as an index with no members", async () => {
+    expect(await pruneScreenResults([], "SP500")).toBe(0);
+    expect(db.removeScreenResultsOutside).not.toHaveBeenCalled();
   });
 });

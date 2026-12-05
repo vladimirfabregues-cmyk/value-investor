@@ -4,6 +4,8 @@ import type { ScreenableCompany } from "@/lib/screener/cac40";
 // Small Cap UCITS ETF (XXSC) holdings file (DWS, June 2026). ISINs resolved to
 // Yahoo Finance tickers via Yahoo search, preferring each company's primary
 // European listing. GICS sectors from the DWS file.
+// On 5 December 2026, tickers Yahoo Finance no longer quoted, or showed no trade
+// in the previous two weeks, were removed (taken over or delisted).
 export const MSCI_EU_SC_COMPANIES: ScreenableCompany[] = [
   // ── Communication Services ──
   { ticker: "A3M.MC", sector: "Communication Services" }, // ATRESMEDIA CORPORACION DE MEDIOS D
@@ -76,7 +78,6 @@ export const MSCI_EU_SC_COMPANIES: ScreenableCompany[] = [
   { ticker: "BTRW.L", sector: "Consumer Discretionary" }, // BARRATT REDROW PLC
   { ticker: "BWY.L", sector: "Consumer Discretionary" }, // BELLWAY PLC
   { ticker: "CDA.PA", sector: "Consumer Discretionary" }, // COMPAGNIE DES ALPES SA
-  { ticker: "CECV.DE", sector: "Consumer Discretionary" }, // CECONOMY V AG
   { ticker: "CIE.MC", sector: "Consumer Discretionary" }, // CIE AUTOMOTIVE SA
   { ticker: "CIR.MI", sector: "Consumer Discretionary" }, // CIR SPA - COMPAGNIE INDUSTRIALI RI
   { ticker: "CIRSA.MC", sector: "Consumer Discretionary" }, // CIRSA ENTERPRISES SAU
@@ -230,7 +231,6 @@ export const MSCI_EU_SC_COMPANIES: ScreenableCompany[] = [
   { ticker: "RKH.L", sector: "Energy" }, // ROCKHOPPER EXPLORATION PLC
   { ticker: "SBMO.AS", sector: "Energy" }, // SBM OFFSHORE NV
   { ticker: "SPM.MI", sector: "Energy" }, // SAIPEM
-  { ticker: "SQZ.L", sector: "Energy" }, // SERICA ENERGY PLC
   { ticker: "SUBC.OL", sector: "Energy" }, // SUBSEA  SA
   { ticker: "TE.PA", sector: "Energy" }, // TECHNIP ENERGIES NV
   { ticker: "TGS.OL", sector: "Energy" }, // TGS
@@ -256,7 +256,6 @@ export const MSCI_EU_SC_COMPANIES: ScreenableCompany[] = [
   { ticker: "AZM.MI", sector: "Financials" }, // AZIMUT HOLDING
   { ticker: "B2I.OL", sector: "Financials" }, // B2 IMPACT
   { ticker: "BDB.MI", sector: "Financials" }, // BANCO DI DESIO E DELLA BRIANZA
-  { ticker: "BEZ.L", sector: "Financials" }, // BEAZLEY PLC
   { ticker: "BGEO.L", sector: "Financials" }, // LION FINANCE GROUP PLC
   { ticker: "BGN.MI", sector: "Financials" }, // BANCA GENERALI
   { ticker: "BPT.L", sector: "Financials" }, // BRIDGEPOINT GROUP PLC
@@ -290,7 +289,6 @@ export const MSCI_EU_SC_COMPANIES: ScreenableCompany[] = [
   { ticker: "IHP.L", sector: "Financials" }, // INTEGRAFIN HOLDINGS
   { ticker: "INVP.L", sector: "Financials" }, // INVESTEC PLC
   { ticker: "IPO.L", sector: "Financials" }, // IP GROUP PLC
-  { ticker: "JTC.L", sector: "Financials" }, // JTC PLC
   { ticker: "JUP.L", sector: "Financials" }, // JUPITER FUND MANAGEMENT PLC
   { ticker: "JYSK.CO", sector: "Financials" }, // JYSKE BANK
   { ticker: "KBCA.BR", sector: "Financials" }, // KBC ANCORA NV
@@ -368,7 +366,6 @@ export const MSCI_EU_SC_COMPANIES: ScreenableCompany[] = [
   { ticker: "CAMX.ST", sector: "Health Care" }, // CAMURUS
   { ticker: "CHEMM.CO", sector: "Health Care" }, // CHEMOMETEC
   { ticker: "CLARI.PA", sector: "Health Care" }, // CLARIANE
-  { ticker: "COPN.SW", sector: "Health Care" }, // COSMO N NV
   { ticker: "CRW.L", sector: "Health Care" }, // CRANEWARE PLC
   { ticker: "CTEC.L", sector: "Health Care" }, // CONVATEC GROUP PLC
   { ticker: "CVSG.L", sector: "Health Care" }, // CVS GROUP PLC
@@ -458,7 +455,6 @@ export const MSCI_EU_SC_COMPANIES: ScreenableCompany[] = [
   { ticker: "BUCN.SW", sector: "Industrials" }, // BUCHER INDUSTRIES AG
   { ticker: "BUFAB.ST", sector: "Industrials" }, // BUFAB
   { ticker: "BYS.SW", sector: "Industrials" }, // BYSTRONIC AG
-  { ticker: "CADLR.OL", sector: "Industrials" }, // CADELER
   { ticker: "CAF.MC", sector: "Industrials" }, // CONSTRUCCIONES Y AUXILIAR DE FERRO
   { ticker: "CHG.L", sector: "Industrials" }, // CHEMRING GROUP PLC
   { ticker: "CHRT.L", sector: "Industrials" }, // COHORT PLC
@@ -582,8 +578,6 @@ export const MSCI_EU_SC_COMPANIES: ScreenableCompany[] = [
   { ticker: "PAGE.L", sector: "Industrials" }, // PAGEGROUP PLC
   { ticker: "PAL.VI", sector: "Industrials" }, // PALFINGER AG
   { ticker: "PEAB-B.ST", sector: "Industrials" }, // PEAB CLASS B
-  { ticker: "PFSE.DE", sector: "Industrials" }, // PFISTERER
-  { ticker: "PLEJD.ST", sector: "Industrials" }, // PLEJD
   { ticker: "PNE3.DE", sector: "Industrials" }, // PNE AG
   { ticker: "PNL.AS", sector: "Industrials" }, // POSTNL NV
   { ticker: "POS.VI", sector: "Industrials" }, // PORR AG
@@ -606,7 +600,6 @@ export const MSCI_EU_SC_COMPANIES: ScreenableCompany[] = [
   { ticker: "SIX2.DE", sector: "Industrials" }, // SIXT
   { ticker: "SIX3.DE", sector: "Industrials" }, // SIXT PREF
   { ticker: "SNI.OL", sector: "Industrials" }, // STOLT-NIELSEN LTD
-  { ticker: "SNR.L", sector: "Industrials" }, // SENIOR PLC
   { ticker: "SPIE.PA", sector: "Industrials" }, // SPIE SA
   { ticker: "SRAIL.SW", sector: "Industrials" }, // STADLER RAIL AG
   { ticker: "SRP.L", sector: "Industrials" }, // SERCO GROUP PLC
@@ -705,7 +698,6 @@ export const MSCI_EU_SC_COMPANIES: ScreenableCompany[] = [
   { ticker: "YSN.DE", sector: "Information Technology" }, // SECUNET SECURITY AG
 
   // ── Materials ──
-  { ticker: "ACT.DE", sector: "Materials" }, // ALZCHEM AG
   { ticker: "ACX.MC", sector: "Materials" }, // ACERINOX SA
   { ticker: "AKE.PA", sector: "Materials" }, // ARKEMA SA
   { ticker: "ALLEI.ST", sector: "Materials" }, // ALLEIMA
@@ -786,7 +778,6 @@ export const MSCI_EU_SC_COMPANIES: ScreenableCompany[] = [
   { ticker: "CAST.ST", sector: "Real Estate" }, // CASTELLUM
   { ticker: "CATE.ST", sector: "Real Estate" }, // CATENA
   { ticker: "CIBUS.ST", sector: "Real Estate" }, // CIBUS REAL ESTATE
-  { ticker: "COFB.BR", sector: "Real Estate" }, // COFINIMMO REIT SA
   { ticker: "COL.MC", sector: "Real Estate" }, // COLONIAL SFL SOCIMI SA
   { ticker: "CORE-B.ST", sector: "Real Estate" }, // COREM PROPERTY GROUP CLASS B
   { ticker: "CPI.VI", sector: "Real Estate" }, // CPI EUROPE AGE AG
@@ -830,7 +821,6 @@ export const MSCI_EU_SC_COMPANIES: ScreenableCompany[] = [
   { ticker: "SHUR.BR", sector: "Real Estate" }, // SHURGARD SELF STORAGE LTD
   { ticker: "SRE.L", sector: "Real Estate" }, // SIRIUS REAL ESTATE LIMITED LTD
   { ticker: "SUPR.L", sector: "Real Estate" }, // SUPERMARKET INCOME REIT PLC
-  { ticker: "SVEAF.ST", sector: "Real Estate" }, // SVEAFASTIGHETER
   { ticker: "SVS.L", sector: "Real Estate" }, // SAVILLS PLC
   { ticker: "TEG.DE", sector: "Real Estate" }, // TAG IMMOBILIEN AG
   { ticker: "THRL.L", sector: "Real Estate" }, // TARGET HEALTHCARE REIT PLC

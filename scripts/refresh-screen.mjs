@@ -86,6 +86,9 @@ async function runIndex(index) {
       }
     }
 
+    if (data.removed) {
+      console.log(`  ${index}: removed ${data.removed} row(s) of companies no longer in the list`);
+    }
     total = data.total;
     dataErrors += data.errors ?? 0;
     offset = data.nextOffset;

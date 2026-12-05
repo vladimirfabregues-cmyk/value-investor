@@ -1,9 +1,12 @@
 import type { ScreenableCompany } from "@/lib/screener/cac40";
 
-// TOPIX Small (Small 1 + Small 2) constituents from the official JPX
-// TOPIX component weights file (April 2026). Sectors mapped from the TSE
-// 33-industry classification to GICS approximations; Yahoo Finance's own
-// sector takes precedence at screening time.
+// TOPIX Small (Small 1 + Small 2) constituents from the JPX TOPIX component weights file
+// dated 30 October 2026. Sectors: the previous list's for continuing members, else the
+// TSE 33-industry group mapped to the sector the previous list gave that group; Yahoo's
+// sector takes precedence at screening time. Names: the previous list's English name,
+// else Yahoo's.
+// Every ticker was checked on Yahoo Finance on 5 December 2026 and kept only if it
+// had traded in the previous two weeks.
 export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   // ── Communication Services ──
   { ticker: "2121.T", sector: "Communication Services" }, // MIXI,Inc.
@@ -13,6 +16,7 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "2335.T", sector: "Communication Services" }, // CUBE SYSTEM INC.
   { ticker: "2359.T", sector: "Communication Services" }, // CORE CORPORATION
   { ticker: "2477.T", sector: "Communication Services" }, // Temairazu,Inc.
+  { ticker: "290A.T", sector: "Communication Services" }, // Synspective Inc.
   { ticker: "3031.T", sector: "Communication Services" }, // RACCOON HOLDINGS,Inc.
   { ticker: "3040.T", sector: "Communication Services" }, // SOLITON SYSTEMS K.K.
   { ticker: "3371.T", sector: "Communication Services" }, // SOFTCREATE HOLDINGS CORP.
@@ -32,7 +36,6 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "3676.T", sector: "Communication Services" }, // DIGITAL HEARTS HOLDINGS Co.,Ltd.
   { ticker: "3678.T", sector: "Communication Services" }, // MEDIA DO Co.,Ltd.
   { ticker: "3679.T", sector: "Communication Services" }, // ZIGExN Co.,Ltd.
-  { ticker: "3681.T", sector: "Communication Services" }, // V-cube,Inc.
   { ticker: "3687.T", sector: "Communication Services" }, // Fixstars Corporation
   { ticker: "3694.T", sector: "Communication Services" }, // OPTiM CORPORATION
   { ticker: "3696.T", sector: "Communication Services" }, // CERES INC.
@@ -79,7 +82,6 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "4344.T", sector: "Communication Services" }, // SOURCENEXT CORPORATION
   { ticker: "4373.T", sector: "Communication Services" }, // Simplex Holdings,Inc.
   { ticker: "4382.T", sector: "Communication Services" }, // HEROZ,Inc.
-  { ticker: "4384.T", sector: "Communication Services" }, // RAKSUL INC.
   { ticker: "4390.T", sector: "Communication Services" }, // IPS,Inc.
   { ticker: "4396.T", sector: "Communication Services" }, // System Support Holdings Inc.
   { ticker: "4413.T", sector: "Communication Services" }, // baudroie,inc.
@@ -88,7 +90,7 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "4432.T", sector: "Communication Services" }, // WingArc1st Inc.
   { ticker: "4434.T", sector: "Communication Services" }, // Serverworks Co.,Ltd.
   { ticker: "4443.T", sector: "Communication Services" }, // Sansan,Inc.
-  { ticker: "4449.T", sector: "Communication Services" }, // giftee Inc.
+  { ticker: "4478.T", sector: "Communication Services" }, // freee K.K.
   { ticker: "4480.T", sector: "Communication Services" }, // MEDLEY,INC.
   { ticker: "4481.T", sector: "Communication Services" }, // BASE CO.,LTD.
   { ticker: "4483.T", sector: "Communication Services" }, // JMDC Inc.
@@ -104,6 +106,7 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "4746.T", sector: "Communication Services" }, // Toukei Computer Co.,Ltd.
   { ticker: "4776.T", sector: "Communication Services" }, // Cybozu,Inc.
   { ticker: "4812.T", sector: "Communication Services" }, // DENTSU SOKEN INC.
+  { ticker: "4816.T", sector: "Communication Services" }, // Toei Animation Co.,Ltd.
   { ticker: "4819.T", sector: "Communication Services" }, // Digital Garage,Inc.
   { ticker: "4820.T", sector: "Communication Services" }, // EM SYSTEMS CO.,LTD.
   { ticker: "4825.T", sector: "Communication Services" }, // WEATHERNEWS INC.
@@ -114,6 +117,9 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "5032.T", sector: "Communication Services" }, // ANYCOLOR Inc.
   { ticker: "5036.T", sector: "Communication Services" }, // Japan Business Systems,Inc.
   { ticker: "545A.T", sector: "Communication Services" }, // Toranvia Co.,Ltd.
+  { ticker: "581A.T", sector: "Communication Services" }, // GO Inc.
+  { ticker: "590A.T", sector: "Communication Services" }, // giftee Group, Inc.
+  { ticker: "593A.T", sector: "Communication Services" }, // Tier IV, Inc.
   { ticker: "6199.T", sector: "Communication Services" }, // SERAKU Co.,Ltd.
   { ticker: "7527.T", sector: "Communication Services" }, // SystemSoft Corporation
   { ticker: "7595.T", sector: "Communication Services" }, // ARGO GRAPHICS Inc.
@@ -127,6 +133,7 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "9416.T", sector: "Communication Services" }, // VISION INC.
   { ticker: "9418.T", sector: "Communication Services" }, // U-NEXT HOLDINGS Co.,Ltd.
   { ticker: "9424.T", sector: "Communication Services" }, // Japan Communications Inc.
+  { ticker: "9436.T", sector: "Communication Services" }, // Okinawa Cellular Telephone Company
   { ticker: "9438.T", sector: "Communication Services" }, // MTI Ltd.
   { ticker: "9450.T", sector: "Communication Services" }, // Fibergate Inc.
   { ticker: "9470.T", sector: "Communication Services" }, // GAKKEN HOLDINGS CO.,LTD.
@@ -144,14 +151,14 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "9790.T", sector: "Communication Services" }, // Fukui Computer Holdings,Inc.
   { ticker: "9889.T", sector: "Communication Services" }, // JBCC Holdings Inc.
   { ticker: "9928.T", sector: "Communication Services" }, // MIROKU JYOHO SERVICE CO.,LTD.
-
   // ── Consumer Discretionary ──
+  { ticker: "141A.T", sector: "Consumer Discretionary" }, // TRIAL Holdings, Inc.
   { ticker: "262A.T", sector: "Consumer Discretionary" }, // INTERMESTIC INC.
   { ticker: "2659.T", sector: "Consumer Discretionary" }, // SAN-A CO.,LTD.
   { ticker: "2664.T", sector: "Consumer Discretionary" }, // CAWACHI LIMITED
   { ticker: "2674.T", sector: "Consumer Discretionary" }, // HARD OFF CORPORATION Co.,Ltd.
   { ticker: "2678.T", sector: "Consumer Discretionary" }, // ASKUL Corporation
-  { ticker: "2681.T", sector: "Consumer Discretionary" }, // GEO HOLDINGS CORPORATION
+  { ticker: "2681.T", sector: "Consumer Discretionary" }, // GEO HOLDINGS CORPORATION (Yahoo: 2nd RETAILING Co., Ltd.)
   { ticker: "2685.T", sector: "Consumer Discretionary" }, // and ST HD Co.,Ltd.
   { ticker: "2695.T", sector: "Consumer Discretionary" }, // Kura Sushi,Inc.
   { ticker: "2698.T", sector: "Consumer Discretionary" }, // CAN DO CO.,LTD.
@@ -161,6 +168,7 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "2742.T", sector: "Consumer Discretionary" }, // HALOWS CO.,LTD.
   { ticker: "2752.T", sector: "Consumer Discretionary" }, // FUJIO FOOD GROUP INC.
   { ticker: "2753.T", sector: "Consumer Discretionary" }, // AMIYAKI TEI CO.,LTD.
+  { ticker: "2782.T", sector: "Consumer Discretionary" }, // Seria Co., Ltd.
   { ticker: "2791.T", sector: "Consumer Discretionary" }, // DAIKOKUTENBUSSAN CO.,LTD.
   { ticker: "2792.T", sector: "Consumer Discretionary" }, // HONEYS HOLDINGS CO.,LTD.
   { ticker: "3001.T", sector: "Consumer Discretionary" }, // Katakura Industries Co.,Ltd.
@@ -186,7 +194,6 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "3191.T", sector: "Consumer Discretionary" }, // JOYFUL HONDA CO.,LTD.
   { ticker: "3193.T", sector: "Consumer Discretionary" }, // Eternal Hospitality Group Co.,Ltd.
   { ticker: "3196.T", sector: "Consumer Discretionary" }, // HOTLAND HOLDINGS Co.,Ltd.
-  { ticker: "3198.T", sector: "Consumer Discretionary" }, // SFP Holdings Co.,Ltd.
   { ticker: "3199.T", sector: "Consumer Discretionary" }, // Watahan & Co.,Ltd.
   { ticker: "3201.T", sector: "Consumer Discretionary" }, // THE JAPAN WOOL TEXTILE CO.,LTD.
   { ticker: "3221.T", sector: "Consumer Discretionary" }, // Yossix Holdings Co.,Ltd.
@@ -197,18 +204,17 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "3395.T", sector: "Consumer Discretionary" }, // Saint Marc Holdings Co.,Ltd.
   { ticker: "3415.T", sector: "Consumer Discretionary" }, // TOKYO BASE Co.,Ltd.
   { ticker: "3539.T", sector: "Consumer Discretionary" }, // JM HOLDINGS CO.,LTD.
-  { ticker: "3546.T", sector: "Consumer Discretionary" }, // Alleanza Holdings Co.,Ltd.
   { ticker: "3547.T", sector: "Consumer Discretionary" }, // UNISIA HOLDINGS CO.
   { ticker: "3548.T", sector: "Consumer Discretionary" }, // BAROQUE JAPAN LIMITED
   { ticker: "3561.T", sector: "Consumer Discretionary" }, // CHIKARANOMOTO HOLDINGS Co.,Ltd.
   { ticker: "3569.T", sector: "Consumer Discretionary" }, // SEIREN CO.,LTD.
   { ticker: "3580.T", sector: "Consumer Discretionary" }, // KOMATSU MATERE Co.,Ltd.
-  { ticker: "3593.T", sector: "Consumer Discretionary" }, // HOGY MEDICAL CO.,LTD.
   { ticker: "3608.T", sector: "Consumer Discretionary" }, // TSI HOLDINGS CO.,LTD.
   { ticker: "3612.T", sector: "Consumer Discretionary" }, // WORLD CO.,LTD.
   { ticker: "4350.T", sector: "Consumer Discretionary" }, // MEDICAL SYSTEM NETWORK Co.,Ltd.
   { ticker: "5121.T", sector: "Consumer Discretionary" }, // FUJIKURA COMPOSITES Inc.
   { ticker: "5122.T", sector: "Consumer Discretionary" }, // OKAMOTO INDUSTRIES,INC.
+  { ticker: "5161.T", sector: "Consumer Discretionary" }, // Nishikawa Rubber Co., Ltd.
   { ticker: "5185.T", sector: "Consumer Discretionary" }, // Fukoku Co.,Ltd.
   { ticker: "5186.T", sector: "Consumer Discretionary" }, // Nitta Corporation
   { ticker: "5192.T", sector: "Consumer Discretionary" }, // Mitsuboshi Belting Ltd.
@@ -235,10 +241,12 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "7246.T", sector: "Consumer Discretionary" }, // PRESS KOGYO CO.,LTD.
   { ticker: "7278.T", sector: "Consumer Discretionary" }, // EXEDY Corporation
   { ticker: "7283.T", sector: "Consumer Discretionary" }, // AISAN INDUSTRY CO.,LTD.
+  { ticker: "7287.T", sector: "Consumer Discretionary" }, // Nippon Seiki Co., Ltd.
   { ticker: "7294.T", sector: "Consumer Discretionary" }, // YOROZU CORPORATION
   { ticker: "7296.T", sector: "Consumer Discretionary" }, // F.C.C.CO.,LTD.
+  { ticker: "7313.T", sector: "Consumer Discretionary" }, // TS TECH Co., Ltd.
   { ticker: "7419.T", sector: "Consumer Discretionary" }, // Nojima Co.,Ltd.
-  { ticker: "7421.T", sector: "Consumer Discretionary" }, // KAPPA・CREATE CO.,LTD.
+  { ticker: "7421.T", sector: "Consumer Discretionary" }, // KAPPA・CREATE CO.,LTD. (Yahoo: Kappa Create Co., Ltd.)
   { ticker: "7463.T", sector: "Consumer Discretionary" }, // ADVAN GROUP CO.,LTD.
   { ticker: "7475.T", sector: "Consumer Discretionary" }, // ALBIS Co.,Ltd.
   { ticker: "7508.T", sector: "Consumer Discretionary" }, // G-7 HOLDINGS Inc.
@@ -249,10 +257,11 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "7522.T", sector: "Consumer Discretionary" }, // WATAMI CO.,LTD.
   { ticker: "7545.T", sector: "Consumer Discretionary" }, // NISHIMATSUYA CHAIN Co.,Ltd.
   { ticker: "7554.T", sector: "Consumer Discretionary" }, // KOURAKUEN CORPORATION
+  { ticker: "7564.T", sector: "Consumer Discretionary" }, // Workman Co.,Ltd.
   { ticker: "7581.T", sector: "Consumer Discretionary" }, // SAIZERIYA CO.,LTD.
   { ticker: "7593.T", sector: "Consumer Discretionary" }, // VT HOLDINGS CO.,LTD.
   { ticker: "7596.T", sector: "Consumer Discretionary" }, // UORIKI CO.,LTD.
-  { ticker: "7606.T", sector: "Consumer Discretionary" }, // UNITED ARROWS LTD.
+  { ticker: "7606.T", sector: "Consumer Discretionary" }, // UNITED ARROWS LTD. (Yahoo: TABAYA HOLDINGS Co., Ltd.)
   { ticker: "7611.T", sector: "Consumer Discretionary" }, // HIDAY HIDAKA Corp.
   { ticker: "7630.T", sector: "Consumer Discretionary" }, // ICHIBANYA CO.,LTD.
   { ticker: "7679.T", sector: "Consumer Discretionary" }, // YAKUODO HOLDINGS Co.,Ltd.
@@ -287,6 +296,7 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "9267.T", sector: "Consumer Discretionary" }, // Genky DrugStores Co.,Ltd.
   { ticker: "9278.T", sector: "Consumer Discretionary" }, // BOOKOFF GROUP HOLDINGS LIMITED
   { ticker: "9279.T", sector: "Consumer Discretionary" }, // GIFT HOLDINGS INC.
+  { ticker: "9627.T", sector: "Consumer Discretionary" }, // Ain Holdings Inc.
   { ticker: "9828.T", sector: "Consumer Discretionary" }, // Genki Global Dining Concepts Corporation
   { ticker: "9842.T", sector: "Consumer Discretionary" }, // ARCLANDS CORPORATION
   { ticker: "9850.T", sector: "Consumer Discretionary" }, // GOURMET KINEYA CO.,LTD.
@@ -301,7 +311,6 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "9979.T", sector: "Consumer Discretionary" }, // DAISYO CORPORATION
   { ticker: "9990.T", sector: "Consumer Discretionary" }, // SAC'S BAR HOLDINGS INC.
   { ticker: "9997.T", sector: "Consumer Discretionary" }, // BELLUNA CO.,LTD.
-
   // ── Consumer Staples ──
   { ticker: "1301.T", sector: "Consumer Staples" }, // KYOKUYO CO.,LTD.
   { ticker: "1375.T", sector: "Consumer Staples" }, // YUKIGUNI FACTORY CO.,LTD.
@@ -313,7 +322,7 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "2004.T", sector: "Consumer Staples" }, // Showa Sangyo Co.,Ltd.
   { ticker: "2053.T", sector: "Consumer Staples" }, // CHUBU SHIRYO CO.,LTD.
   { ticker: "2060.T", sector: "Consumer Staples" }, // FEED ONE CO.,LTD.
-  { ticker: "2108.T", sector: "Consumer Staples" }, // Nippon Beet Sugar Manufacturing Co.,Ltd.
+  { ticker: "2108.T", sector: "Consumer Staples" }, // Nippon Beet Sugar Manufacturing Co.,Ltd. (Yahoo: Nitten Co., Ltd.)
   { ticker: "2109.T", sector: "Consumer Staples" }, // Mitsui DM Sugar Co.,Ltd.
   { ticker: "2117.T", sector: "Consumer Staples" }, // WELLNEO SUGAR Co.,Ltd.
   { ticker: "2204.T", sector: "Consumer Staples" }, // NAKAMURAYA CO.,LTD.
@@ -331,13 +340,13 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "2296.T", sector: "Consumer Staples" }, // ITOHAM YONEKYU HOLDINGS INC.
   { ticker: "250A.T", sector: "Consumer Staples" }, // Shimadaya Corporation
   { ticker: "2533.T", sector: "Consumer Staples" }, // Oenon Holdings,Inc.
-  { ticker: "2540.T", sector: "Consumer Staples" }, // YOMEISHU SEIZO CO.,LTD.
   { ticker: "2585.T", sector: "Consumer Staples" }, // LIFEDRINK COMPANY,INC.
   { ticker: "2590.T", sector: "Consumer Staples" }, // DyDo GROUP HOLDINGS,INC.
   { ticker: "2594.T", sector: "Consumer Staples" }, // KEY COFFEE INC
   { ticker: "2602.T", sector: "Consumer Staples" }, // The Nisshin OilliO Group,Ltd.
   { ticker: "2613.T", sector: "Consumer Staples" }, // J-OIL MILLS, INC.
   { ticker: "2804.T", sector: "Consumer Staples" }, // BULL-DOG SAUCE CO.,LTD.
+  { ticker: "2805.T", sector: "Consumer Staples" }, // S&B Foods Inc.
   { ticker: "2815.T", sector: "Consumer Staples" }, // ARIAKE JAPAN Co.,Ltd.
   { ticker: "2819.T", sector: "Consumer Staples" }, // EBARA Foods Industry,Inc.
   { ticker: "2882.T", sector: "Consumer Staples" }, // EAT&HOLDINGS Co.,Ltd
@@ -353,7 +362,6 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "2935.T", sector: "Consumer Staples" }, // PICKLES HOLDINGS CO.,LTD.
   { ticker: "409A.T", sector: "Consumer Staples" }, // ORION BREWERIES,LTD.
   { ticker: "4526.T", sector: "Consumer Staples" }, // RIKEN VITAMIN CO.,LTD.
-
   // ── Energy ──
   { ticker: "1514.T", sector: "Energy" }, // Sumiseki Holdings,Inc.
   { ticker: "1515.T", sector: "Energy" }, // Nittetsu Mining Co.,Ltd.
@@ -362,22 +370,18 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "3315.T", sector: "Energy" }, // NIPPON COKE & ENGINEERING COMPANY,LIMITED
   { ticker: "5011.T", sector: "Energy" }, // NICHIREKI GROUP CO.,LTD.
   { ticker: "5013.T", sector: "Energy" }, // Yushiro Inc.
-
   // ── Financials ──
   { ticker: "471A.T", sector: "Financials" }, // NS Group,Inc.
   { ticker: "547A.T", sector: "Financials" }, // Muninova Holdings Inc.
   { ticker: "7148.T", sector: "Financials" }, // Financial Partners Group Co.,Ltd.
   { ticker: "7157.T", sector: "Financials" }, // LIFENET INSURANCE COMPANY
   { ticker: "7172.T", sector: "Financials" }, // Japan Investment Adviser Co.,Ltd.
-  { ticker: "7173.T", sector: "Financials" }, // Tokyo Kiraboshi Financial Group,Inc.
   { ticker: "7184.T", sector: "Financials" }, // THE FIRST BANK OF TOYAMA,LTD.
   { ticker: "7187.T", sector: "Financials" }, // J-LEASE CO.,LTD.
   { ticker: "7198.T", sector: "Financials" }, // SBI ARUHI Corporation
   { ticker: "7199.T", sector: "Financials" }, // Premium Group Co.,Ltd.
   { ticker: "7322.T", sector: "Financials" }, // San ju San Financial Group,Inc.
-  { ticker: "7327.T", sector: "Financials" }, // Daishi Hokuetsu Financial Group,Inc.
   { ticker: "7350.T", sector: "Financials" }, // Okinawa Financial Group,Inc.
-  { ticker: "7380.T", sector: "Financials" }, // Juroku Financial Group,Inc.
   { ticker: "7381.T", sector: "Financials" }, // CCI Group,Inc.
   { ticker: "7383.T", sector: "Financials" }, // Net Protections Holdings,Inc.
   { ticker: "7384.T", sector: "Financials" }, // Procrea Holdings,Inc.
@@ -395,11 +399,8 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "8361.T", sector: "Financials" }, // The Ogaki Kyoritsu Bank,Ltd.
   { ticker: "8362.T", sector: "Financials" }, // The Fukui Bank,Ltd.
   { ticker: "8364.T", sector: "Financials" }, // THE SHIMIZU BANK,LTD.
-  { ticker: "8366.T", sector: "Financials" }, // THE SHIGA BANK,LTD.
   { ticker: "8367.T", sector: "Financials" }, // The Nanto Bank,Ltd.
-  { ticker: "8368.T", sector: "Financials" }, // The Hyakugo Bank,Ltd.
   { ticker: "8370.T", sector: "Financials" }, // The Kiyo Bank,Ltd.
-  { ticker: "8381.T", sector: "Financials" }, // The San-in Godo Bank,Ltd.
   { ticker: "8386.T", sector: "Financials" }, // The Hyakujushi Bank,Ltd.
   { ticker: "8387.T", sector: "Financials" }, // The Shikoku Bank, Ltd.
   { ticker: "8388.T", sector: "Financials" }, // The Awa Bank,Ltd.
@@ -408,6 +409,7 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "8395.T", sector: "Financials" }, // THE BANK OF SAGA LTD.
   { ticker: "8399.T", sector: "Financials" }, // Bank of The Ryukyus,Limited
   { ticker: "8425.T", sector: "Financials" }, // Mizuho Leasing Company,Limited
+  { ticker: "8508.T", sector: "Financials" }, // J Trust Co., Ltd.
   { ticker: "8511.T", sector: "Financials" }, // Japan Securities Finance Co.,Ltd.
   { ticker: "8522.T", sector: "Financials" }, // The Bank of Nagoya,Ltd.
   { ticker: "8524.T", sector: "Financials" }, // North Pacific Bank,Ltd.
@@ -416,9 +418,10 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "8550.T", sector: "Financials" }, // THE TOCHIGI BANK,LTD.
   { ticker: "8551.T", sector: "Financials" }, // The Kita-Nippon Bank,Ltd.
   { ticker: "8558.T", sector: "Financials" }, // THE TOWA BANK,LTD.
-  { ticker: "8566.T", sector: "Financials" }, // RICOH LEASING COMPANY,LTD.
+  { ticker: "8566.T", sector: "Financials" }, // RICOH LEASING COMPANY,LTD. (Yahoo: RITRES Co., Ltd.)
   { ticker: "8584.T", sector: "Financials" }, // JACCS CO.,LTD.
   { ticker: "8585.T", sector: "Financials" }, // Orient Corporation
+  { ticker: "8595.T", sector: "Financials" }, // JAFCO Co., Ltd.
   { ticker: "8600.T", sector: "Financials" }, // TOMONY Holdings,Inc.
   { ticker: "8609.T", sector: "Financials" }, // OKASAN SECURITIES GROUP INC.
   { ticker: "8613.T", sector: "Financials" }, // Marusan Securities Co.,Ltd.
@@ -437,9 +440,8 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "8739.T", sector: "Financials" }, // SPARX Group Co.,Ltd.
   { ticker: "8771.T", sector: "Financials" }, // eGuarantee,Inc.
   { ticker: "8793.T", sector: "Financials" }, // NEC Capital Solutions Limited
-  { ticker: "8798.T", sector: "Financials" }, // Advance Create Co.,Ltd.
-
   // ── Health Care ──
+  { ticker: "2160.T", sector: "Health Care" }, // GNI Group Ltd.
   { ticker: "4521.T", sector: "Health Care" }, // KAKEN PHARMACEUTICAL CO.,LTD.
   { ticker: "4534.T", sector: "Health Care" }, // Mochida Pharmaceutical Co.,Ltd.
   { ticker: "4538.T", sector: "Health Care" }, // Fuso Pharmaceutical Industries,Ltd.
@@ -454,16 +456,17 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "4569.T", sector: "Health Care" }, // KYORIN Pharmaceutical Co.,Ltd.
   { ticker: "4574.T", sector: "Health Care" }, // TAIKO PHARMACEUTICAL CO.,LTD.
   { ticker: "4577.T", sector: "Health Care" }, // Daito Pharmaceutical Co.,Ltd.
+  { ticker: "4587.T", sector: "Health Care" }, // PeptiDream Inc.
+  { ticker: "4588.T", sector: "Health Care" }, // Oncolys BioPharma Inc.
   { ticker: "4880.T", sector: "Health Care" }, // CellSource Co.,Ltd.
   { ticker: "4886.T", sector: "Health Care" }, // ASKA Pharmaceutical Holdings Co.,Ltd.
-
   // ── Industrials ──
   { ticker: "1419.T", sector: "Industrials" }, // Tama Home Co.,Ltd.
   { ticker: "1518.T", sector: "Industrials" }, // MITSUI MATSUSHIMA HOLDINGS CO.,LTD.
   { ticker: "167A.T", sector: "Industrials" }, // Ryoyo Ryosan Holdings,Inc.
   { ticker: "1716.T", sector: "Industrials" }, // DAI-ICHI CUTTER KOGYO K.K.
   { ticker: "1720.T", sector: "Industrials" }, // TOKYU CONSTRUCTION CO., LTD.
-  { ticker: "1726.T", sector: "Industrials" }, // Br.Holdings Corporation
+  { ticker: "1723.T", sector: "Industrials" }, // Nihon Dengi Co., Ltd.
   { ticker: "1762.T", sector: "Industrials" }, // TAKAMATSU CONSTRUCTION GROUP CO.,LTD.
   { ticker: "1766.T", sector: "Industrials" }, // TOKEN CORPORATION
   { ticker: "1780.T", sector: "Industrials" }, // YAMAURA CORPORATION
@@ -476,6 +479,7 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "1835.T", sector: "Industrials" }, // TOTETSU KOGYO CO.,LTD.
   { ticker: "1852.T", sector: "Industrials" }, // ASANUMA CORPORATION
   { ticker: "1861.T", sector: "Industrials" }, // Kumagai Gumi Co.,Ltd.
+  { ticker: "186A.T", sector: "Industrials" }, // Astroscale Holdings Inc.
   { ticker: "1870.T", sector: "Industrials" }, // YAHAGI CONSTRUCTION CO.,LTD.
   { ticker: "1871.T", sector: "Industrials" }, // PS Construction Co.,Ltd.
   { ticker: "1873.T", sector: "Industrials" }, // NIHON HOUSE HOLDINGS CO.,LTD.
@@ -499,6 +503,7 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "1952.T", sector: "Industrials" }, // Shin Nippon Air Technologies Co.,Ltd.
   { ticker: "1961.T", sector: "Industrials" }, // SANKI ENGINEERING CO.,LTD.
   { ticker: "1964.T", sector: "Industrials" }, // Chugai Ro Co.,Ltd.
+  { ticker: "1965.T", sector: "Industrials" }, // Techno Ryowa Ltd.
   { ticker: "1968.T", sector: "Industrials" }, // TAIHEI DENGYO KAISHA,LTD.
   { ticker: "1975.T", sector: "Industrials" }, // ASAHI KOGYOSHA CO.,LTD.
   { ticker: "1976.T", sector: "Industrials" }, // MEISEI INDUSTRIAL Co.,Ltd.
@@ -514,6 +519,7 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "2153.T", sector: "Industrials" }, // E・J Holdings Inc.
   { ticker: "2154.T", sector: "Industrials" }, // Open Up Group Inc.
   { ticker: "2157.T", sector: "Industrials" }, // KOSHIDAKA HOLDINGS Co.,LTD.
+  { ticker: "215A.T", sector: "Industrials" }, // Timee, Inc.
   { ticker: "2168.T", sector: "Industrials" }, // Pasona Group Inc.
   { ticker: "2170.T", sector: "Industrials" }, // Link and Motivation Inc.
   { ticker: "2175.T", sector: "Industrials" }, // SMS CO.,LTD.
@@ -537,12 +543,12 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "2492.T", sector: "Industrials" }, // Infomart Corporation
   { ticker: "256A.T", sector: "Industrials" }, // TOBISHIMA HOLDINGS Inc.
   { ticker: "2676.T", sector: "Industrials" }, // TAKACHIHO KOHEKI CO.,LTD.
-  { ticker: "2692.T", sector: "Industrials" }, // ITOCHU-SHOKUHIN Co.,Ltd.
   { ticker: "2733.T", sector: "Industrials" }, // ARATA CORPORATION
   { ticker: "2737.T", sector: "Industrials" }, // TOMEN DEVICES CORPORATION
   { ticker: "2749.T", sector: "Industrials" }, // JP-HOLDINGS,INC.
   { ticker: "2760.T", sector: "Industrials" }, // TOKYO ELECTRON DEVICE LIMITED
   { ticker: "2767.T", sector: "Industrials" }, // TSUBURAYA FIELDS HOLDINGS INC.
+  { ticker: "277A.T", sector: "Industrials" }, // WAO Holdings Inc
   { ticker: "2874.T", sector: "Industrials" }, // YOKOREI CO.,LTD.
   { ticker: "3023.T", sector: "Industrials" }, // Rasa Corporation
   { ticker: "3036.T", sector: "Industrials" }, // ALCONIX CORPORATION
@@ -590,6 +596,7 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "5074.T", sector: "Industrials" }, // TESS Holdings Co.,Ltd.
   { ticker: "544A.T", sector: "Industrials" }, // GMS Group Co.,Ltd.
   { ticker: "546A.T", sector: "Industrials" }, // MIRAINI HOLDINGS CO.,LTD.
+  { ticker: "575A.T", sector: "Industrials" }, // MAEZAWA Holdings CO.,LTD.
   { ticker: "6013.T", sector: "Industrials" }, // TAKUMA CO.,LTD.
   { ticker: "6027.T", sector: "Industrials" }, // Bengo4.com,Inc.
   { ticker: "6035.T", sector: "Industrials" }, // IR Japan Holdings,Ltd.
@@ -623,10 +630,10 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "6191.T", sector: "Industrials" }, // AirTrip Corp.
   { ticker: "6194.T", sector: "Industrials" }, // Atrae,Inc.
   { ticker: "6196.T", sector: "Industrials" }, // Strike Group Co.,Ltd.
-  { ticker: "6197.T", sector: "Industrials" }, // Solasto Corporation
   { ticker: "6200.T", sector: "Industrials" }, // Insource Co.,Ltd.
   { ticker: "6209.T", sector: "Industrials" }, // NPR-RIKEN CORPORATION
   { ticker: "6222.T", sector: "Industrials" }, // SHIMA SEIKI MFG.,LTD.
+  { ticker: "6227.T", sector: "Industrials" }, // AIMECHATEC, Ltd.
   { ticker: "6235.T", sector: "Industrials" }, // OPTORUN CO.,LTD.
   { ticker: "6237.T", sector: "Industrials" }, // IWAKI CO.,LTD.
   { ticker: "6238.T", sector: "Industrials" }, // FURYU CORPORATION
@@ -653,7 +660,6 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "6310.T", sector: "Industrials" }, // ISEKI & CO.,LTD.
   { ticker: "6315.T", sector: "Industrials" }, // TOWA CORPORATION
   { ticker: "6317.T", sector: "Industrials" }, // Kitagawa Corporation
-  { ticker: "6324.T", sector: "Industrials" }, // Harmonic Drive Systems Inc.
   { ticker: "6328.T", sector: "Industrials" }, // EBARA JITSUGYO CO.,LTD.
   { ticker: "6330.T", sector: "Industrials" }, // TOYO ENGINEERING CORPORATION
   { ticker: "6331.T", sector: "Industrials" }, // Mitsubishi Kakoki Kaisha,Ltd.
@@ -667,6 +673,7 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "6358.T", sector: "Industrials" }, // SAKAI HEAVY INDUSTRIES,LTD.
   { ticker: "6363.T", sector: "Industrials" }, // Torishima Pump Mfg.Co.,Ltd.
   { ticker: "6364.T", sector: "Industrials" }, // AIRMAN CORPORATION
+  { ticker: "6366.T", sector: "Industrials" }, // Chiyoda Corporation
   { ticker: "6369.T", sector: "Industrials" }, // TOYO KANETSU K.K.
   { ticker: "6371.T", sector: "Industrials" }, // TSUBAKIMOTO CHAIN CO.
   { ticker: "6378.T", sector: "Industrials" }, // KIMURA CHEMICAL PLANTS CO.,LTD.
@@ -674,7 +681,6 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "6381.T", sector: "Industrials" }, // ANEST IWATA Corporation
   { ticker: "6387.T", sector: "Industrials" }, // SAMCO INC.
   { ticker: "6395.T", sector: "Industrials" }, // TADANO LTD.
-  { ticker: "6407.T", sector: "Industrials" }, // CKD Corporation
   { ticker: "6412.T", sector: "Industrials" }, // Heiwa Corporation
   { ticker: "6413.T", sector: "Industrials" }, // RISO KAGAKU CORPORATION
   { ticker: "6418.T", sector: "Industrials" }, // JAPAN CASH MACHINE CO.,LTD.
@@ -694,7 +700,6 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "6480.T", sector: "Industrials" }, // NIPPON THOMPSON CO.,LTD.
   { ticker: "6482.T", sector: "Industrials" }, // Yushin Company
   { ticker: "6485.T", sector: "Industrials" }, // MAEZAWA KYUSO INDUSTRIES CO.,LTD.
-  { ticker: "6486.T", sector: "Industrials" }, // EAGLE INDUSTRY CO.,LTD.
   { ticker: "6490.T", sector: "Industrials" }, // PILLAR Corporation
   { ticker: "6498.T", sector: "Industrials" }, // KITZ CORPORATION
   { ticker: "6533.T", sector: "Industrials" }, // Orchestra Holdings Inc.
@@ -721,7 +726,9 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "7438.T", sector: "Industrials" }, // KONDOTEC INC.
   { ticker: "7447.T", sector: "Industrials" }, // NAGAILEBEN Co.,Ltd.
   { ticker: "7456.T", sector: "Industrials" }, // MATSUDA SANGYO Co.,Ltd.
+  { ticker: "7458.T", sector: "Industrials" }, // Daiichikosho Co., Ltd.
   { ticker: "7466.T", sector: "Industrials" }, // SPK CORPORATION
+  { ticker: "7476.T", sector: "Industrials" }, // AS ONE Corporation
   { ticker: "7480.T", sector: "Industrials" }, // SUZUDEN CORPORATION
   { ticker: "7482.T", sector: "Industrials" }, // SHIMOJIMA Co.,Ltd.
   { ticker: "7483.T", sector: "Industrials" }, // DOSHISHA CO.,LTD.
@@ -739,6 +746,7 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "7613.T", sector: "Industrials" }, // SIIX CORPORATION
   { ticker: "7628.T", sector: "Industrials" }, // OHASHI TECHNICA INC.
   { ticker: "7637.T", sector: "Industrials" }, // Hakudo Co.,Ltd.
+  { ticker: "7806.T", sector: "Industrials" }, // MTG Co., Ltd.
   { ticker: "7818.T", sector: "Industrials" }, // TRANSACTION CO.,Ltd.
   { ticker: "7820.T", sector: "Industrials" }, // NIHON FLUSH CO.,LTD.
   { ticker: "7821.T", sector: "Industrials" }, // MAEDA KOSEN CO.,LTD.
@@ -750,6 +758,7 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "7864.T", sector: "Industrials" }, // FUJI SEAL INTERNATIONAL,INC.
   { ticker: "7868.T", sector: "Industrials" }, // KOSAIDO Holdings Co.,Ltd.
   { ticker: "7893.T", sector: "Industrials" }, // PRONEXUS INC.
+  { ticker: "7906.T", sector: "Industrials" }, // YONEX Co., Ltd.
   { ticker: "7914.T", sector: "Industrials" }, // Kyodo Printing Co.,Ltd.
   { ticker: "7915.T", sector: "Industrials" }, // Nissha Co.,Ltd.
   { ticker: "7921.T", sector: "Industrials" }, // TAKARA & COMPANY LTD.
@@ -791,13 +800,13 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "8098.T", sector: "Industrials" }, // Inabata & Co.,Ltd.
   { ticker: "8101.T", sector: "Industrials" }, // GSI Creos Corporation
   { ticker: "8103.T", sector: "Industrials" }, // Meiwa Corporation
+  { ticker: "8117.T", sector: "Industrials" }, // Central Automotive Products Ltd.
   { ticker: "8125.T", sector: "Industrials" }, // Wakita & Co.,LTD.
   { ticker: "8130.T", sector: "Industrials" }, // Sangetsu Corporation
   { ticker: "8131.T", sector: "Industrials" }, // Mitsuuroko Group Holdings Co.,Ltd.
   { ticker: "8132.T", sector: "Industrials" }, // SINANEN HOLDINGS CO.,LTD.
   { ticker: "8133.T", sector: "Industrials" }, // ITOCHU ENEX CO.,LTD.
   { ticker: "8137.T", sector: "Industrials" }, // SUN-WA TECHNOS CORPORATION
-  { ticker: "8141.T", sector: "Industrials" }, // Shinko Shoji Co.,Ltd.
   { ticker: "8142.T", sector: "Industrials" }, // TOHO Co.,Ltd.
   { ticker: "8150.T", sector: "Industrials" }, // SANSHIN ELECTRONICS CO.,LTD.
   { ticker: "8151.T", sector: "Industrials" }, // TOYO Corporation
@@ -876,24 +885,25 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "9932.T", sector: "Industrials" }, // SUGIMOTO & CO.,LTD.
   { ticker: "9960.T", sector: "Industrials" }, // TOTECH CORPORATION
   { ticker: "9991.T", sector: "Industrials" }, // GECOSS CORPORATION
-
   // ── Information Technology ──
   { ticker: "268A.T", sector: "Information Technology" }, // Rigaku Holdings Corporation
   { ticker: "368A.T", sector: "Information Technology" }, // Kitazato Corporation
+  { ticker: "485A.T", sector: "Information Technology" }, // PowerX, Inc.
   { ticker: "6376.T", sector: "Information Technology" }, // NIKKISO CO.,LTD.
   { ticker: "6507.T", sector: "Information Technology" }, // SINFONIA TECHNOLOGY CO.,LTD.
-  { ticker: "6508.T", sector: "Information Technology" }, // MEIDENSHA CORPORATION
   { ticker: "6516.T", sector: "Information Technology" }, // SANYO DENKI CO.,LTD.
   { ticker: "6517.T", sector: "Information Technology" }, // Denyo Co.,Ltd.
   { ticker: "6523.T", sector: "Information Technology" }, // PHC Holdings Corporation
   { ticker: "6588.T", sector: "Information Technology" }, // TOSHIBA TEC CORPORATION
   { ticker: "6590.T", sector: "Information Technology" }, // SHIBAURA MECHATRONICS CORPORATION
+  { ticker: "6613.T", sector: "Information Technology" }, // QD Laser, Inc.
   { ticker: "6615.T", sector: "Information Technology" }, // UMC Electronics Co.,Ltd.
   { ticker: "6616.T", sector: "Information Technology" }, // TOREX SEMICONDUCTOR LTD.
   { ticker: "6617.T", sector: "Information Technology" }, // TAKAOKA TOKO CO.,LTD.
   { ticker: "6619.T", sector: "Information Technology" }, // W-SCOPE Corporation
   { ticker: "6622.T", sector: "Information Technology" }, // DAIHEN CORPORATION
   { ticker: "6630.T", sector: "Information Technology" }, // YA-MAN LTD.
+  { ticker: "6632.T", sector: "Information Technology" }, // JVCKENWOOD Corporation
   { ticker: "6638.T", sector: "Information Technology" }, // MIMAKI ENGINEERING CO.,LTD.
   { ticker: "6644.T", sector: "Information Technology" }, // Osaki Electric Co.,Ltd.
   { ticker: "6651.T", sector: "Information Technology" }, // NITTO KOGYO CORPORATION
@@ -906,6 +916,7 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "6718.T", sector: "Information Technology" }, // AIPHONE CO.,LTD.
   { ticker: "6727.T", sector: "Information Technology" }, // Wacom Co.,Ltd.
   { ticker: "6730.T", sector: "Information Technology" }, // AXELL CORPORATION
+  { ticker: "6736.T", sector: "Information Technology" }, // Sun Corporation
   { ticker: "6737.T", sector: "Information Technology" }, // EIZO Corporation
   { ticker: "6740.T", sector: "Information Technology" }, // Japan Display Inc.
   { ticker: "6741.T", sector: "Information Technology" }, // Nippon Signal Company,Limited
@@ -913,8 +924,10 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "6744.T", sector: "Information Technology" }, // NOHMI BOSAI LTD.
   { ticker: "6745.T", sector: "Information Technology" }, // HOCHIKI CORPORATION
   { ticker: "6750.T", sector: "Information Technology" }, // ELECOM CO.,LTD.
+  { ticker: "6753.T", sector: "Information Technology" }, // Sharp Corporation
   { ticker: "6763.T", sector: "Information Technology" }, // Teikoku Tsushin Kogyo Co.,Ltd.
   { ticker: "6768.T", sector: "Information Technology" }, // TAMURA CORPORATION
+  { ticker: "6777.T", sector: "Information Technology" }, // santec Holdings Corporation
   { ticker: "6779.T", sector: "Information Technology" }, // NIHON DEMPA KOGYO CO.,LTD.
   { ticker: "6785.T", sector: "Information Technology" }, // SUZUKI CO.,LTD.
   { ticker: "6787.T", sector: "Information Technology" }, // Meiko Electronics Co.,Ltd.
@@ -930,12 +943,12 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "6817.T", sector: "Information Technology" }, // SUMIDA CORPORATION
   { ticker: "6820.T", sector: "Information Technology" }, // ICOM INCORPORATED
   { ticker: "6823.T", sector: "Information Technology" }, // RION CO.,LTD.
+  { ticker: "6834.T", sector: "Information Technology" }, // SEIKOH GIKEN Co., Ltd.
   { ticker: "6844.T", sector: "Information Technology" }, // Shindengen Electric Manufacturing Co.,Ltd.
   { ticker: "6850.T", sector: "Information Technology" }, // Chino Corporation
   { ticker: "6855.T", sector: "Information Technology" }, // JAPAN ELECTRONIC MATERIALS CORPORATION
   { ticker: "6859.T", sector: "Information Technology" }, // ESPEC CORP.
   { ticker: "6866.T", sector: "Information Technology" }, // HIOKI E.E.CORPORATION
-  { ticker: "6871.T", sector: "Information Technology" }, // MICRONICS JAPAN CO.,LTD.
   { ticker: "6875.T", sector: "Information Technology" }, // MegaChips Corporation
   { ticker: "6877.T", sector: "Information Technology" }, // Obara Group Incorporated
   { ticker: "6905.T", sector: "Information Technology" }, // COSEL CO.,LTD.
@@ -946,6 +959,7 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "6941.T", sector: "Information Technology" }, // YAMAICHI ELECTRONICS CO.,LTD.
   { ticker: "6947.T", sector: "Information Technology" }, // ZUKEN INC.
   { ticker: "6958.T", sector: "Information Technology" }, // CMK CORPORATION
+  { ticker: "6960.T", sector: "Information Technology" }, // Fukuda Denshi Co., Ltd.
   { ticker: "6961.T", sector: "Information Technology" }, // ENPLAS CORPORATION
   { ticker: "6962.T", sector: "Information Technology" }, // DAISHINKU CORP.
   { ticker: "6966.T", sector: "Information Technology" }, // Mitsui High-tec,Inc.
@@ -958,6 +972,7 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "7600.T", sector: "Information Technology" }, // Japan Medical Dynamic Marketing,INC.
   { ticker: "7702.T", sector: "Information Technology" }, // JMS CO.,LTD.
   { ticker: "7715.T", sector: "Information Technology" }, // NAGANO KEIKI CO.,LTD.
+  { ticker: "7716.T", sector: "Information Technology" }, // Nakanishi Inc.
   { ticker: "7717.T", sector: "Information Technology" }, // V Technology Co.,Ltd.
   { ticker: "7721.T", sector: "Information Technology" }, // TOKYO KEIKI INC.
   { ticker: "7723.T", sector: "Information Technology" }, // Aichi Tokei Denki Co.,Ltd.
@@ -967,17 +982,13 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "7740.T", sector: "Information Technology" }, // Tamron Co.,Ltd.
   { ticker: "7744.T", sector: "Information Technology" }, // Noritsu Koki Co.,Ltd.
   { ticker: "7745.T", sector: "Information Technology" }, // A&D HOLON Holdings Company,Limited
-  { ticker: "7762.T", sector: "Information Technology" }, // Citizen Watch Co.,Ltd.
   { ticker: "7780.T", sector: "Information Technology" }, // Menicon Co.,Ltd.
   { ticker: "7965.T", sector: "Information Technology" }, // Zojirushi Corporation
   { ticker: "7979.T", sector: "Information Technology" }, // SHOFU INC.
-  { ticker: "8050.T", sector: "Information Technology" }, // SEIKO GROUP CORPORATION
   { ticker: "9880.T", sector: "Information Technology" }, // INNOTECH CORPORATION
-
   // ── Materials ──
   { ticker: "2930.T", sector: "Materials" }, // Kitanotatsujin Corporation
   { ticker: "3101.T", sector: "Materials" }, // TOYOBO CO.,LTD.
-  { ticker: "3110.T", sector: "Materials" }, // NITTO BOSEKI CO.,LTD.
   { ticker: "3421.T", sector: "Materials" }, // INABA SEISAKUSHO Co.,Ltd.
   { ticker: "3431.T", sector: "Materials" }, // MIYAJI ENGINEERING GROUP,INC.
   { ticker: "3433.T", sector: "Materials" }, // TOCALO Co.,Ltd.
@@ -1007,6 +1018,7 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "4097.T", sector: "Materials" }, // KOATSU GAS KOGYO CO.,LTD.
   { ticker: "4099.T", sector: "Materials" }, // SHIKOKU KASEI HOLDINGS CORPORATION
   { ticker: "4100.T", sector: "Materials" }, // TODA KOGYO CORP.
+  { ticker: "4107.T", sector: "Materials" }, // ISE Chemicals Corporation
   { ticker: "4109.T", sector: "Materials" }, // STELLA CHEMIFA CORPORATION
   { ticker: "4112.T", sector: "Materials" }, // Hodogaya Chemical Co.,Ltd.
   { ticker: "4116.T", sector: "Materials" }, // Dainichiseika Color & Chemicals Mfg.Co.,Ltd.
@@ -1036,7 +1048,6 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "4633.T", sector: "Materials" }, // SAKATA INX CORPORATION
   { ticker: "4634.T", sector: "Materials" }, // artience Co.,Ltd.
   { ticker: "4914.T", sector: "Materials" }, // TAKASAGO INTERNATIONAL CORPORATION
-  { ticker: "4917.T", sector: "Materials" }, // MANDOM CORPORATION
   { ticker: "4919.T", sector: "Materials" }, // Milbon Co.,Ltd.
   { ticker: "4923.T", sector: "Materials" }, // COTA CO.,LTD.
   { ticker: "4928.T", sector: "Materials" }, // Noevir Holdings Co.,Ltd.
@@ -1046,10 +1057,10 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "4951.T", sector: "Materials" }, // S.T.CORPORATION
   { ticker: "4956.T", sector: "Materials" }, // KONISHI CO.,LTD.
   { ticker: "4958.T", sector: "Materials" }, // T.HASEGAWA CO.,LTD.
+  { ticker: "4966.T", sector: "Materials" }, // C.Uyemura & Co.,Ltd.
   { ticker: "4968.T", sector: "Materials" }, // ARAKAWA CHEMICAL INDUSTRIES,LTD.
   { ticker: "4971.T", sector: "Materials" }, // MEC COMPANY LTD.
   { ticker: "4973.T", sector: "Materials" }, // JAPAN PURE CHEMICAL CO.,LTD.
-  { ticker: "4974.T", sector: "Materials" }, // TAKARA BIO INC.
   { ticker: "4975.T", sector: "Materials" }, // JCU CORPORATION
   { ticker: "4979.T", sector: "Materials" }, // OAT Agrio Co.,Ltd.
   { ticker: "4985.T", sector: "Materials" }, // Earth Corporation
@@ -1058,7 +1069,6 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "4996.T", sector: "Materials" }, // KUMIAI CHEMICAL INDUSTRY CO.,LTD.
   { ticker: "4997.T", sector: "Materials" }, // NIHON NOHYAKU CO.,LTD.
   { ticker: "5142.T", sector: "Materials" }, // Achilles Corporation
-  { ticker: "5202.T", sector: "Materials" }, // Nippon Sheet Glass Company,Limited
   { ticker: "5208.T", sector: "Materials" }, // Arisawa Mfg.Co.,Ltd.
   { ticker: "5218.T", sector: "Materials" }, // OHARA INC.
   { ticker: "5262.T", sector: "Materials" }, // Nippon Hume Corporation
@@ -1093,10 +1103,8 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "5707.T", sector: "Materials" }, // Toho Zinc Co.,Ltd.
   { ticker: "5715.T", sector: "Materials" }, // FURUKAWA CO.,LTD.
   { ticker: "5726.T", sector: "Materials" }, // OSAKA Titanium technologies Co.,Ltd.
-  { ticker: "5727.T", sector: "Materials" }, // TOHO TITANIUM COMPANY,LIMITED
   { ticker: "5741.T", sector: "Materials" }, // UACJ Corporation
   { ticker: "5757.T", sector: "Materials" }, // CK SAN-ETSU Co.,Ltd.
-  { ticker: "5805.T", sector: "Materials" }, // SWCC Corporation
   { ticker: "5821.T", sector: "Materials" }, // HIRAKAWA HEWTECH CORP.
   { ticker: "5851.T", sector: "Materials" }, // RYOBI LIMITED
   { ticker: "5857.T", sector: "Materials" }, // ARE Holdings,Inc.
@@ -1121,7 +1129,6 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "7874.T", sector: "Materials" }, // LEC,INC.
   { ticker: "7888.T", sector: "Materials" }, // SANKO GOSEI LTD.
   { ticker: "7917.T", sector: "Materials" }, // ZACROS Corporation
-  { ticker: "7925.T", sector: "Materials" }, // MAEZAWA KASEI INDUSTRIES CO.,LTD.
   { ticker: "7931.T", sector: "Materials" }, // MIRAI INDUSTRY CO.,LTD.
   { ticker: "7942.T", sector: "Materials" }, // JSP Corporation
   { ticker: "7943.T", sector: "Materials" }, // NICHIHA CORPORATION
@@ -1129,9 +1136,9 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "7970.T", sector: "Materials" }, // Shin-Etsu Polymer Co.,Ltd.
   { ticker: "7989.T", sector: "Materials" }, // TACHIKAWA CORPORATION
   { ticker: "7995.T", sector: "Materials" }, // VALQUA,LTD.
-
   // ── Real Estate ──
   { ticker: "1435.T", sector: "Real Estate" }, // robot home Inc.
+  { ticker: "166A.T", sector: "Real Estate" }, // TASUKI Holdings Inc.
   { ticker: "2337.T", sector: "Real Estate" }, // Ichigo Inc.
   { ticker: "2353.T", sector: "Real Estate" }, // NIPPON PARKING DEVELOPMENT Co.,Ltd.
   { ticker: "2975.T", sector: "Real Estate" }, // Star Mica Holdings Co.,Ltd.
@@ -1144,7 +1151,6 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "3457.T", sector: "Real Estate" }, // &Do Holdings Co.,Ltd.
   { ticker: "3465.T", sector: "Real Estate" }, // KI-STAR REAL ESTATE CO.,LTD
   { ticker: "3475.T", sector: "Real Estate" }, // Good Com Asset Co.,Ltd.
-  { ticker: "3480.T", sector: "Real Estate" }, // J.S.B.Co.,Ltd.
   { ticker: "3482.T", sector: "Real Estate" }, // Loadstar Capital K.K.
   { ticker: "3496.T", sector: "Real Estate" }, // AZOOM CO.,LTD
   { ticker: "3498.T", sector: "Real Estate" }, // Kasumigaseki Capital Co.,Ltd.
@@ -1169,7 +1175,6 @@ export const TOPIXSMALL_COMPANIES: ScreenableCompany[] = [
   { ticker: "8934.T", sector: "Real Estate" }, // Sun Frontier Fudousan Co.,Ltd.
   { ticker: "8935.T", sector: "Real Estate" }, // FJ NEXT HOLDINGS CO.,LTD.
   { ticker: "8999.T", sector: "Real Estate" }, // Grandy House Corporation
-
   // ── Utilities ──
   { ticker: "3150.T", sector: "Utilities" }, // grems,Inc.
   { ticker: "9511.T", sector: "Utilities" }, // The Okinawa Electric Power Company,Incorporated

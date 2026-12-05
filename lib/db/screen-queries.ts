@@ -129,6 +129,18 @@ export async function upsertScreenResult(data: {
   });
 }
 
+/**
+ * Delete an index's screen rows whose ticker is not in `tickers`: companies
+ * that have left the index. Point-in-time snapshots are a separate table and
+ * stay. Returns how many rows were deleted.
+ */
+export async function removeScreenResultsOutside(screenerIndex: string, tickers: string[]): Promise<number> {
+  const { count } = await prisma.screenResult.deleteMany({
+    where: { screenerIndex, ticker: { notIn: tickers } },
+  });
+  return count;
+}
+
 /** Append-only point-in-time record for backtesting — never updated, only inserted. */
 export async function appendScreenSnapshot(data: {
   ticker: string;

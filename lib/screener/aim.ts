@@ -3,21 +3,19 @@ import type { ScreenableCompany } from "@/lib/screener/cac40";
 // Full FTSE AIM All-Share constituent list sourced from shareprices.com (April 2026).
 // All tickers use the .L suffix (London Stock Exchange). Yahoo Finance returns prices
 // in GBp (pence); the provider layer normalises these to GBP automatically.
+// On 5 December 2026, tickers Yahoo Finance no longer quoted, or showed no trade
+// in the previous two weeks, were removed (taken over or delisted), as were repeats.
 export const AIM_COMPANIES: ScreenableCompany[] = [
   // ── Communication Services ────────────────────────────────────────────────
   { ticker: "BBSN.L", sector: "Communication Services" }, // Brave Bison
   { ticker: "BGO.L",  sector: "Communication Services" }, // Bango
   { ticker: "BOOM.L", sector: "Communication Services" }, // Audioboom
   { ticker: "DBOX.L", sector: "Communication Services" }, // Digitalbox
-  { ticker: "DEVO.L", sector: "Communication Services" }, // Devolver Digital
-  { ticker: "DNM.L",  sector: "Communication Services" }, // Dianomi
-  { ticker: "EMAN.L", sector: "Communication Services" }, // Everyman Media
   { ticker: "EVPL.L", sector: "Communication Services" }, // Everplay Group
   { ticker: "FDEV.L", sector: "Communication Services" }, // Frontier Developments
   { ticker: "GAMA.L", sector: "Communication Services" }, // Gamma Communications
   { ticker: "GFIN.L", sector: "Communication Services" }, // Gfinity
   { ticker: "LBG.L",  sector: "Communication Services" }, // LBG Media
-  { ticker: "MIRI.L", sector: "Communication Services" }, // Mirriad Advertising
   { ticker: "NFG.L",  sector: "Communication Services" }, // Next 15 Group
   { ticker: "SAA.L",  sector: "Communication Services" }, // M&C Saatchi
   { ticker: "SAL.L",  sector: "Communication Services" }, // SpaceandPeople
@@ -77,7 +75,6 @@ export const AIM_COMPANIES: ScreenableCompany[] = [
 
   // ── Energy ───────────────────────────────────────────────────────────────
   { ticker: "88E.L",  sector: "Energy" }, // 88 Energy
-  { ticker: "AFC.L",  sector: "Energy" }, // AFC Energy
   { ticker: "AET.L",  sector: "Energy" }, // Afentra
   { ticker: "ANGS.L", sector: "Energy" }, // Angus Energy
   { ticker: "ATOM.L", sector: "Energy" }, // Atome Energy
@@ -88,14 +85,12 @@ export const AIM_COMPANIES: ScreenableCompany[] = [
   { ticker: "CHAR.L", sector: "Energy" }, // Chariot
   { ticker: "CLON.L", sector: "Energy" }, // Clontarf Energy
   { ticker: "CPH2.L", sector: "Energy" }, // Clean Power Hydrogen
-  { ticker: "DELT.L", sector: "Energy" }, // Deltic Energy
   { ticker: "ECO.L",  sector: "Energy" }, // Eco Atlantic Oil & Gas
   { ticker: "EGT.L",  sector: "Energy" }, // European Green Transition
   { ticker: "EME.L",  sector: "Energy" }, // Empyrean Energy
   { ticker: "ENW.L",  sector: "Energy" }, // Enwell Energy
   { ticker: "EOG.L",  sector: "Energy" }, // Europa Oil & Gas
   { ticker: "EPP.L",  sector: "Energy" }, // EnergyPathways
-  { ticker: "FOG.L",  sector: "Energy" }, // Falcon Oil & Gas
   { ticker: "GCM.L",  sector: "Energy" }, // GCM Resources
   { ticker: "GTC.L",  sector: "Energy" }, // Getech Group
   { ticker: "HE1.L",  sector: "Energy" }, // Helium One
@@ -119,13 +114,11 @@ export const AIM_COMPANIES: ScreenableCompany[] = [
   { ticker: "SNDA.L", sector: "Energy" }, // Sunda Energy
   { ticker: "SOU.L",  sector: "Energy" }, // Sound Energy
   { ticker: "SOUC.L", sector: "Energy" }, // Southern Energy
-  { ticker: "SQZ.L",  sector: "Energy" }, // Serica Energy
   { ticker: "STAR.L", sector: "Energy" }, // Star Energy Group
   { ticker: "SYN.L",  sector: "Energy" }, // Synergia Energy
   { ticker: "TGP.L",  sector: "Energy" }, // Tekmar Group
   { ticker: "TRP.L",  sector: "Energy" }, // Tower Resources
   { ticker: "TXP.L",  sector: "Energy" }, // Touchstone Exploration
-  { ticker: "UKOG.L", sector: "Energy" }, // UK Oil & Gas
   { ticker: "UOG.L",  sector: "Energy" }, // United Oil & Gas
   { ticker: "WTE.L",  sector: "Energy" }, // Westmount Energy
   { ticker: "ZPHR.L", sector: "Energy" }, // Zephyr Energy
@@ -135,14 +128,12 @@ export const AIM_COMPANIES: ScreenableCompany[] = [
   { ticker: "BPM.L",  sector: "Financials" }, // B.P. Marsh & Partners
   { ticker: "BRK.L",  sector: "Financials" }, // Brooks Macdonald
   { ticker: "CAV.L",  sector: "Financials" }, // Cavendish Financial
-  { ticker: "CPP.L",  sector: "Financials" }, // CPP Group
   { ticker: "CRS.L",  sector: "Financials" }, // Crystal Amber Fund
   { ticker: "DFCH.L", sector: "Financials" }, // Distribution Finance Capital
   { ticker: "DSW.L",  sector: "Financials" }, // DSW Capital
   { ticker: "DUKE.L", sector: "Financials" }, // Duke Capital
   { ticker: "EMVC.L", sector: "Financials" }, // EMV Capital
   { ticker: "ESO.L",  sector: "Financials" }, // EPE Special Opportunities
-  { ticker: "FEN.L",  sector: "Financials" }, // Frenkel Topping
   { ticker: "FIN.L",  sector: "Financials" }, // Finseta
   { ticker: "FIPP.L", sector: "Financials" }, // Frontier IP
   { ticker: "FKE.L",  sector: "Financials" }, // Fiske
@@ -159,7 +150,6 @@ export const AIM_COMPANIES: ScreenableCompany[] = [
   { ticker: "MANO.L", sector: "Financials" }, // Manolete Partners
   { ticker: "MERC.L", sector: "Financials" }, // Mercia Asset Management
   { ticker: "MFX.L",  sector: "Financials" }, // Manx Financial Group
-  { ticker: "NAHL.L", sector: "Financials" }, // NAHL Group
   { ticker: "ONWD.L", sector: "Financials" }, // Onward Opportunities
   { ticker: "ORCH.L", sector: "Financials" }, // Orchard Funding
   { ticker: "PEEL.L", sector: "Financials" }, // Peel Hunt
@@ -181,7 +171,6 @@ export const AIM_COMPANIES: ScreenableCompany[] = [
   // ── Health Care ───────────────────────────────────────────────────────────
   { ticker: "ABDX.L", sector: "Health Care" }, // Abingdon Health
   { ticker: "AMS.L",  sector: "Health Care" }, // Advanced Medical Solutions
-  { ticker: "ANCR.L", sector: "Health Care" }, // Animalcare Group
   { ticker: "AOTI.L", sector: "Health Care" }, // Aoti
   { ticker: "APTA.L", sector: "Health Care" }, // Aptamer Group
   { ticker: "AVCT.L", sector: "Health Care" }, // Avacta Group
@@ -223,7 +212,6 @@ export const AIM_COMPANIES: ScreenableCompany[] = [
   { ticker: "SPEC.L", sector: "Health Care" }, // Inspecs Group
   { ticker: "STX.L",  sector: "Health Care" }, // Shield Therapeutics
   { ticker: "SUN.L",  sector: "Health Care" }, // Surgical Innovations
-  { ticker: "TRLS.L", sector: "Health Care" }, // Trellus Health
   { ticker: "TSTL.L", sector: "Health Care" }, // Tristel
   { ticker: "VAL.L",  sector: "Health Care" }, // ValiRx
   { ticker: "VLG.L",  sector: "Health Care" }, // Venture Life Group
@@ -254,7 +242,6 @@ export const AIM_COMPANIES: ScreenableCompany[] = [
   { ticker: "FLO.L",  sector: "Industrials" }, // Flowtech Fluidpower
   { ticker: "FRAN.L", sector: "Industrials" }, // Franchise Brands
   { ticker: "GATC.L", sector: "Industrials" }, // Gattaca
-  { ticker: "GHH.L",  sector: "Industrials" }, // Gooch & Housego
   { ticker: "GTLY.L", sector: "Industrials" }, // Gateley Holdings
   { ticker: "HDD.L",  sector: "Industrials" }, // Hardide
   { ticker: "HSP.L",  sector: "Industrials" }, // Hargreaves Services
@@ -292,7 +279,6 @@ export const AIM_COMPANIES: ScreenableCompany[] = [
   { ticker: "RNWH.L", sector: "Industrials" }, // Renew Holdings
   { ticker: "RST.L",  sector: "Industrials" }, // Restore
   { ticker: "RTC.L",  sector: "Industrials" }, // RTC Group
-  { ticker: "SCE.L",  sector: "Industrials" }, // Surface Transforms
   { ticker: "SNX.L",  sector: "Industrials" }, // Synectics
   { ticker: "SOLI.L", sector: "Industrials" }, // Solid State
   { ticker: "SOM.L",  sector: "Industrials" }, // Somero Enterprises
@@ -311,12 +297,9 @@ export const AIM_COMPANIES: ScreenableCompany[] = [
   { ticker: "TRB.L",  sector: "Industrials" }, // Tribal Group
   { ticker: "TRT.L",  sector: "Industrials" }, // Transense Technologies
   { ticker: "TST.L",  sector: "Industrials" }, // Touchstar
-  { ticker: "VANL.L", sector: "Industrials" }, // Van Elle Holdings
   { ticker: "VLX.L",  sector: "Industrials" }, // Volex
   { ticker: "WATR.L", sector: "Industrials" }, // Water Intelligence
   { ticker: "WPHO.L", sector: "Industrials" }, // Windar Photonics
-  { ticker: "WSG.L",  sector: "Industrials" }, // Westminster Group
-  { ticker: "ZED.L",  sector: "Industrials" }, // Zenova Group
 
   // ── Information Technology ───────────────────────────────────────────────
   { ticker: "ACSO.L", sector: "Information Technology" }, // accesso Technology
@@ -334,28 +317,22 @@ export const AIM_COMPANIES: ScreenableCompany[] = [
   { ticker: "CODE.L", sector: "Information Technology" }, // Northcoders Group
   { ticker: "CRW.L",  sector: "Information Technology" }, // Craneware
   { ticker: "CRTA.L", sector: "Information Technology" }, // Cirata
-  { ticker: "CYAN.L", sector: "Information Technology" }, // CyanConnode Holdings
   { ticker: "DATA.L", sector: "Information Technology" }, // GlobalData
   { ticker: "DOTD.L", sector: "Information Technology" }, // dotDigital Group
   { ticker: "DSG.L",  sector: "Information Technology" }, // Dillistone Group
   { ticker: "ELCO.L", sector: "Information Technology" }, // Elecosoft
   { ticker: "ENSI.L", sector: "Information Technology" }, // EnSilica
-  { ticker: "ESYS.L", sector: "Information Technology" }, // Essensys
-  { ticker: "EXR.L",  sector: "Information Technology" }, // Engage XR Holdings
   { ticker: "EYE.L",  sector: "Information Technology" }, // Eagle Eye Solutions
   { ticker: "FNTL.L", sector: "Information Technology" }, // Fintel
   { ticker: "FNX.L",  sector: "Information Technology" }, // Fonix Mobile
   { ticker: "FTC.L",  sector: "Information Technology" }, // Filtronic
   { ticker: "GBG.L",  sector: "Information Technology" }, // GB Group
   { ticker: "GETB.L", sector: "Information Technology" }, // GetBusy
-  { ticker: "IDOX.L", sector: "Information Technology" }, // Idox Group
   { ticker: "IGP.L",  sector: "Information Technology" }, // Intercede Group
   { ticker: "ING.L",  sector: "Information Technology" }, // Ingenta
-  { ticker: "INSG.L", sector: "Information Technology" }, // Insig AI
   { ticker: "IOM.L",  sector: "Information Technology" }, // iomart Group
   { ticker: "IQE.L",  sector: "Information Technology" }, // IQE
   { ticker: "ITIM.L", sector: "Information Technology" }, // Itim Group
-  { ticker: "JNEO.L", sector: "Information Technology" }, // Journeo (fleet tech)
   { ticker: "MAI.L",  sector: "Information Technology" }, // Maintel Holdings
   { ticker: "MFAI.L", sector: "Information Technology" }, // MindFlair
   { ticker: "MBO.L",  sector: "Information Technology" }, // MobilityOne
@@ -373,21 +350,15 @@ export const AIM_COMPANIES: ScreenableCompany[] = [
   { ticker: "RWS.L",  sector: "Information Technology" }, // RWS Holdings
   { ticker: "SAAS.L", sector: "Information Technology" }, // Microlise Group
   { ticker: "SAG.L",  sector: "Information Technology" }, // Science Group
-  { ticker: "SBDS.L", sector: "Information Technology" }, // Silver Bullet Data Services
   { ticker: "SDI.L",  sector: "Information Technology" }, // SDI Group
   { ticker: "SEE.L",  sector: "Information Technology" }, // Seeing Machines
   { ticker: "SFT.L",  sector: "Information Technology" }, // Software Circle
   { ticker: "SKL.L",  sector: "Information Technology" }, // Skillcast Group
   { ticker: "SNT.L",  sector: "Information Technology" }, // Sabien Technology
-  { ticker: "SORT.L", sector: "Information Technology" }, // Sorted Group
-  { ticker: "SPA.L",  sector: "Information Technology" }, // 1Spatial
   { ticker: "SRT.L",  sector: "Information Technology" }, // SRT Marine Systems
   { ticker: "SYS.L",  sector: "Information Technology" }, // Sysgroup
-  { ticker: "TBLD.L", sector: "Information Technology" }, // TinyBuild
   { ticker: "TPX.L",  sector: "Information Technology" }, // TPXimpact Holdings
   { ticker: "TPFG.L", sector: "Information Technology" }, // Property Franchise Group (PropTech)
-  { ticker: "TRB.L",  sector: "Information Technology" }, // Tribal Group
-  { ticker: "TST.L",  sector: "Information Technology" }, // Touchstar
   { ticker: "VEL.L",  sector: "Information Technology" }, // Velocity Composites
   { ticker: "VNET.L", sector: "Information Technology" }, // Vianet Group
   { ticker: "XSG.L",  sector: "Information Technology" }, // Xeros Technology
@@ -397,7 +368,6 @@ export const AIM_COMPANIES: ScreenableCompany[] = [
   { ticker: "80M.L",  sector: "Materials" }, // 80 Mile
   { ticker: "AAU.L",  sector: "Materials" }, // Ariana Resources
   { ticker: "AAZ.L",  sector: "Materials" }, // Anglo Asian Mining
-  { ticker: "ALBA.L", sector: "Materials" }, // Alba Mineral Resources
   { ticker: "ALL.L",  sector: "Materials" }, // Atlantic Lithium
   { ticker: "ALT.L",  sector: "Materials" }, // Altitude Group (resources)
   { ticker: "AMRQ.L", sector: "Materials" }, // Amaroq Minerals
@@ -406,7 +376,6 @@ export const AIM_COMPANIES: ScreenableCompany[] = [
   { ticker: "ART.L",  sector: "Materials" }, // Artisanal Spirits Company
   { ticker: "ATM.L",  sector: "Materials" }, // Andrada Mining
   { ticker: "AYM.L",  sector: "Materials" }, // Anglesey Mining
-  { ticker: "BEM.L",  sector: "Materials" }, // Beowulf Mining
   { ticker: "BHL.L",  sector: "Materials" }, // Bradda Head Lithium
   { ticker: "BZT.L",  sector: "Materials" }, // Bezant Resources
   { ticker: "CAML.L", sector: "Materials" }, // Central Asia Metals
@@ -416,9 +385,7 @@ export const AIM_COMPANIES: ScreenableCompany[] = [
   { ticker: "CMET.L", sector: "Materials" }, // Capital Metals
   { ticker: "CORA.L", sector: "Materials" }, // Cora Gold
   { ticker: "CTL.L",  sector: "Materials" }, // Cleantech Lithium
-  { ticker: "DCTA.L", sector: "Materials" }, // Directa Plus (graphene)
   { ticker: "ECR.L",  sector: "Materials" }, // ECR Minerals
-  { ticker: "EEE.L",  sector: "Materials" }, // Empire Metals
   { ticker: "EMH.L",  sector: "Materials" }, // European Metals Holdings
   { ticker: "EML.L",  sector: "Materials" }, // Emmerson
   { ticker: "FMET.L", sector: "Materials" }, // Fulcrum Metals
@@ -441,7 +408,6 @@ export const AIM_COMPANIES: ScreenableCompany[] = [
   { ticker: "KEFI.L", sector: "Materials" }, // KEFI Gold and Copper
   { ticker: "KOD.L",  sector: "Materials" }, // Kodal Minerals
   { ticker: "KP2.L",  sector: "Materials" }, // Kore Potash
-  { ticker: "KRS.L",  sector: "Materials" }, // Keras Resources
   { ticker: "KZG.L",  sector: "Materials" }, // Kazera Global
   { ticker: "LEX.L",  sector: "Materials" }, // Lexington Gold
   { ticker: "LND.L",  sector: "Materials" }, // Landore Resources
@@ -471,9 +437,7 @@ export const AIM_COMPANIES: ScreenableCompany[] = [
   { ticker: "URU.L",  sector: "Materials" }, // URU Metals
   { ticker: "VAST.L", sector: "Materials" }, // Vast Resources
   { ticker: "WSBN.L", sector: "Materials" }, // Wishbone Gold
-  { ticker: "XIOC.L", sector: "Materials" }, // Zanaga Iron Ore
   { ticker: "YCA.L",  sector: "Materials" }, // Yellow Cake (uranium)
-  { ticker: "ZNWD.L", sector: "Materials" }, // Zinnwald Lithium
 
   // ── Real Estate ───────────────────────────────────────────────────────────
   { ticker: "CIC.L",  sector: "Real Estate" }, // Conygar Investment Company

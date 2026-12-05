@@ -177,7 +177,7 @@ const MARKET_GROUPS: { region: string; markets: { key: ActiveIndex; label: strin
     region: "Europe",
     markets: [
       { key: "CAC40", label: "CAC 40",          count: "40" },
-      { key: "EUSC",  label: "MSCI Europe SC",  count: "840" },
+      { key: "EUSC",  label: "MSCI Europe SC",  count: "820" },
     ],
   },
   {

@@ -1,15 +1,6 @@
-import { runScreenChunk } from "@/lib/screener/batch";
-import { AIM_COMPANIES } from "@/lib/screener/aim";
-import { CAC40_COMPANIES } from "@/lib/screener/cac40";
-import { FTSE100_COMPANIES } from "@/lib/screener/ftse100";
-import { FTSE250_COMPANIES } from "@/lib/screener/ftse250";
-import { MSCI_EU_SC_COMPANIES } from "@/lib/screener/msci_eu_sc";
-import { RUSSELL2000_COMPANIES } from "@/lib/screener/russell2000";
-import { RUSSELLMID_COMPANIES } from "@/lib/screener/russellmid";
-import { SP400_COMPANIES } from "@/lib/screener/sp400";
+import { pruneScreenResults, runScreenChunk } from "@/lib/screener/batch";
 import { SP500_COMPANIES } from "@/lib/screener/sp500";
-import { TOPIXSMALL_COMPANIES } from "@/lib/screener/topixsmall";
-import type { ScreenableCompany } from "@/lib/screener/cac40";
+import { SCREEN_UNIVERSES } from "@/lib/screener/universes";
 
 // Kept within the free serverless ceiling; the client walks the universe in
 // chunks, so no single request needs to run long.
@@ -18,19 +9,6 @@ export const maxDuration = 60;
 /** Companies processed per request — a chunk sized to finish comfortably in time. */
 const DEFAULT_LIMIT = 30;
 const MAX_LIMIT = 60;
-
-const UNIVERSES: Record<string, ScreenableCompany[]> = {
-  AIM: AIM_COMPANIES,
-  CAC40: CAC40_COMPANIES,
-  FTSE100: FTSE100_COMPANIES,
-  FTSE250: FTSE250_COMPANIES,
-  RUSSELL2000: RUSSELL2000_COMPANIES,
-  RUSSELLMID: RUSSELLMID_COMPANIES,
-  SP400: SP400_COMPANIES,
-  TOPIXSMALL: TOPIXSMALL_COMPANIES,
-  EUSC: MSCI_EU_SC_COMPANIES,
-  SP500: SP500_COMPANIES,
-};
 
 export async function POST(req: Request): Promise<Response> {
   // Screens are refreshed by the scheduled background job, not by visitors.
@@ -43,7 +21,8 @@ export async function POST(req: Request): Promise<Response> {
 
   const { searchParams } = new URL(req.url);
   const index = searchParams.get("index") ?? "SP500";
-  const companies = UNIVERSES[index] ?? SP500_COMPANIES;
+  const universe = SCREEN_UNIVERSES[index];
+  const companies = universe ?? SP500_COMPANIES;
 
   const offset = Math.max(0, Number.parseInt(searchParams.get("offset") ?? "0", 10) || 0);
   const limitParam = Number.parseInt(searchParams.get("limit") ?? "", 10);
@@ -61,6 +40,18 @@ export async function POST(req: Request): Promise<Response> {
   const stopWhenBlocked = searchParams.get("stopWhenBlocked") === "1";
 
   const total = companies.length;
+
+  // A walk starts at offset 0: first drop the rows of companies that have left
+  // the index's list, so the screener shows current members only. Not being
+  // able to tidy up must not stop the screen itself.
+  let removed: number | null = null;
+  if (offset === 0 && universe) {
+    try {
+      removed = await pruneScreenResults(universe, index);
+    } catch (err) {
+      console.error(`[screen/run] could not remove ${index} rows for companies that left the list`, err);
+    }
+  }
 
   try {
     const { processed, errors, lastTicker, blocked } = await runScreenChunk({
@@ -83,6 +74,8 @@ export async function POST(req: Request): Promise<Response> {
       nextOffset,
       blocked,
       done: !blocked && nextOffset >= total,
+      // Rows deleted for companies no longer in the list (first chunk only; null otherwise or on failure)
+      removed,
     });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Unexpected error";
