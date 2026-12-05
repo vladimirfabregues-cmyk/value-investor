@@ -53,6 +53,13 @@ describe("YahooFinanceProvider failures", () => {
     expect(err === null || !(err instanceof FinanceProviderError && err.code === "UPSTREAM_UNAVAILABLE")).toBe(true);
   });
 
+  it("records when the price last traded, which the screener checks for staleness", async () => {
+    // Yahoo's price module gives epoch seconds; the screener reads the ISO form.
+    yf.quoteSummary.mockResolvedValue({ price: { regularMarketPrice: 10, currency: "USD", regularMarketTime: 1762462800 } });
+    const dataset = await provider.getCompanySnapshot("ROKU");
+    expect(dataset.provenance?.price_as_of).toBe("2025-11-06T21:00:00.000Z");
+  });
+
   it("asks Yahoo for Berkshire's class B shares by Yahoo's spelling", async () => {
     yf.quoteSummary.mockRejectedValue(new Error("Quote not found for symbol"));
     for (const input of ["BRK-B", "brk.b", "BRK/B"]) {

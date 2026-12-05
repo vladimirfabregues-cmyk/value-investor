@@ -13,6 +13,7 @@ import {
   type ChecklistColumns,
 } from "@/lib/db/screen-queries";
 import type { ScreenableCompany } from "@/lib/screener/cac40";
+import type { NormalizedFinancialDataset } from "@/types/finance";
 
 /**
  * The screen is run in bounded chunks, driven by the client, so each request
@@ -71,6 +72,27 @@ async function withRetry<T>(fn: () => Promise<T>, retries = 2, delayMs = 1200): 
   throw new Error("unreachable");
 }
 
+/**
+ * A price whose last trade is older than this, measured from the run, is not
+ * a current price: Yahoo goes on serving the last trade of a company that was
+ * taken over, delisted or suspended. Two weeks leaves room for thinly traded
+ * small caps and market holidays.
+ */
+const MAX_TRADE_AGE_DAYS = 14;
+const DAY_MS = 86_400_000;
+
+/**
+ * When the company last traded, if that is too long before `at` to rate it on
+ * that price; null when it traded recently or the source did not say when.
+ */
+export function staleTradeDate(dataset: NormalizedFinancialDataset, at: Date): Date | null {
+  const recorded = dataset.provenance?.price_as_of;
+  if (!recorded) return null;
+  const traded = new Date(recorded);
+  if (Number.isNaN(traded.getTime())) return null;
+  return at.getTime() - traded.getTime() > MAX_TRADE_AGE_DAYS * DAY_MS ? traded : null;
+}
+
 /** The checklist's columns for a screened row; all null when it could not be run. */
 function checklistColumns(c: ChecklistResult | null): ChecklistColumns {
   return {
@@ -105,6 +127,14 @@ async function screenCompany(
     const checklistKey = normalizeTickerInput(ticker);
     const checklistInputs = checklistEnabled() ? loadChecklistInputs(checklistKey).catch(() => null) : null;
     const dataset = await withRetry(() => provider.getCompanySnapshot(ticker));
+    const lastTrade = staleTradeDate(dataset, screenerAt);
+    if (lastTrade) {
+      throw new FinanceProviderError(
+        "UNSUPPORTED_TICKER",
+        `No trade on Yahoo Finance since ${lastTrade.toISOString().slice(0, 10)}: the company may have been taken over, delisted or suspended, so its last price is not rated.`,
+        404,
+      );
+    }
     const effectiveSector = dataset.sector ?? sector;
     const metrics = calculateValueMetrics(dataset, undefined, effectiveSector);
     const checklist = checklistInputs

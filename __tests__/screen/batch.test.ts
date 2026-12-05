@@ -22,7 +22,7 @@ vi.mock("@/lib/finance/scoring", () => ({
 }));
 
 import { FinanceProviderError } from "@/lib/finance/provider";
-import { pruneScreenResults, runScreenChunk } from "@/lib/screener/batch";
+import { pruneScreenResults, runScreenChunk, staleTradeDate } from "@/lib/screener/batch";
 
 const companies = (n: number) => Array.from({ length: n }, (_, i) => ({ ticker: `T${i}`, sector: "Industrials" }));
 const dataset = (ticker: string) => ({ ticker, company_name: ticker, currency: "USD", price: 10, market_cap: 1e9, sector: "Industrials" });
@@ -100,6 +100,46 @@ describe("runScreenChunk", () => {
     await vi.runAllTimersAsync();
     await p;
     expect(db.upsertScreenResult).toHaveBeenCalledWith(expect.objectContaining({ ticker: "BRK.B", errorMessage: "No data found" }));
+  });
+});
+
+describe("prices that no longer trade", () => {
+  const runAt = new Date("2026-12-07T18:00:00Z");
+  const tradedOn = (iso: string) => ({ ...dataset("ROKU"), provenance: { price_as_of: iso } });
+
+  async function screenOne(lastTrade: string) {
+    provider.getCompanySnapshot.mockResolvedValue(tradedOn(lastTrade));
+    const p = runScreenChunk({
+      companies: [{ ticker: "ROKU", sector: "Communication Services" }],
+      offset: 0,
+      limit: 30,
+      screenerIndex: "RUSSELLMID",
+      screenerAt: runAt,
+      stopWhenBlocked: true,
+    });
+    await vi.runAllTimersAsync();
+    return p;
+  }
+
+  it("records a company whose last trade is weeks old as an error, not a rating", async () => {
+    expect(await screenOne("2026-11-06T21:00:00Z")).toMatchObject({ processed: 1, errors: 1, blocked: false });
+    expect(db.appendScreenSnapshot).not.toHaveBeenCalled();
+    expect(db.upsertScreenResult).toHaveBeenCalledWith(
+      expect.objectContaining({ ticker: "ROKU", errorMessage: expect.stringContaining("No trade on Yahoo Finance since 2026-11-06") }),
+    );
+  });
+
+  it("rates a company that traded within the last two weeks", async () => {
+    expect(await screenOne("2026-11-24T21:00:00Z")).toMatchObject({ processed: 1, errors: 0 });
+    expect(db.appendScreenSnapshot).toHaveBeenCalledTimes(1);
+  });
+
+  it("judges only what the source recorded", () => {
+    expect(staleTradeDate(dataset("X") as never, runAt)).toBeNull();
+    expect(staleTradeDate(tradedOn("not a date") as never, runAt)).toBeNull();
+    // Exactly two weeks old is still current; a moment more is not.
+    expect(staleTradeDate(tradedOn("2026-11-23T18:00:00Z") as never, runAt)).toBeNull();
+    expect(staleTradeDate(tradedOn("2026-11-23T17:59:59Z") as never, runAt)).toEqual(new Date("2026-11-23T17:59:59Z"));
   });
 });
 
