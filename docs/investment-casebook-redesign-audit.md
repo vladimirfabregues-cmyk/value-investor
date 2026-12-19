@@ -197,7 +197,6 @@ framework or unify Tailwind versions as part of this work.
   (`lib/finance/scoring.ts`) → `buildVerdictExplanation` (`lib/finance/verdict-explanation.ts`)
   → generated prose (`lib/finance/prose.ts`, `verdict-explanation-prose.ts`). Supporting math:
   `dcf.ts`, `ratios.ts`, `valuation-range.ts`, `valuation-gap.ts`, `normalize.ts`, `series.ts`.
-  (`lib/claude/instructions.ts` holds a persona prompt string but is not on the deterministic path.)
 - **Persistence:** Prisma/Postgres — models `Analysis`, `ScreenResult`, `ScreenSnapshot`
   (`prisma/schema.prisma`); seed in `prisma/seed.mjs` + `prisma/seed-data/*`.
 
