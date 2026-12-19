@@ -114,19 +114,38 @@ const yf = new YahooFinance({ suppressNotices: ["yahooSurvey"] });
 const fxCache = new Map<string, { rate: number; ts: number }>();
 const FX_TTL_MS = 6 * 60 * 60 * 1000;
 
+/**
+ * Yahoo's rate for the pair `${from}${to}=X` (units of `to` per unit of
+ * `from`), or null when Yahoo keeps no such pair. A throttled or failed
+ * request says nothing about the pair, so it is passed on as it came.
+ */
+async function quoteFxPair(from: string, to: string): Promise<number | null> {
+  try {
+    const result = (await yf.quoteSummary(
+      `${from}${to}=X`,
+      { modules: ["price"] as never },
+      { validateResult: false },
+    )) as { price?: { regularMarketPrice?: number } };
+    const rate = result.price?.regularMarketPrice;
+    return rate && Number.isFinite(rate) && rate > 0 ? rate : null;
+  } catch (err) {
+    if (classifyYahooError(err).kind === "not_found") return null;
+    throw err;
+  }
+}
+
 async function getFxRate(from: string, to: string): Promise<number> {
   if (from === to) return 1;
   const key = `${from}${to}`;
   const cached = fxCache.get(key);
   if (cached && Date.now() - cached.ts < FX_TTL_MS) return cached.rate;
 
-  const result = (await yf.quoteSummary(
-    `${from}${to}=X`,
-    { modules: ["price"] as never },
-    { validateResult: false },
-  )) as { price?: { regularMarketPrice?: number } };
-  const rate = result.price?.regularMarketPrice;
-  if (!rate || !Number.isFinite(rate) || rate <= 0) {
+  // Yahoo lists some crosses one way round only: it has GBPGEL=X but no
+  // GELGBP=X, so a lari-reporting London listing needs 1 / GBPGEL.
+  const direct = await quoteFxPair(from, to);
+  const reverse = direct === null ? await quoteFxPair(to, from) : null;
+  const rate = direct ?? (reverse === null ? null : 1 / reverse);
+  if (rate === null) {
     // Failing loudly beats silently mixing currencies (a ~27% valuation error for USD/GBP).
     throw new FinanceProviderError(
       "PROVIDER_CONFIGURATION_ERROR",

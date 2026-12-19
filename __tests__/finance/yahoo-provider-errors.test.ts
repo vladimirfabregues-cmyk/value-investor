@@ -68,3 +68,50 @@ describe("YahooFinanceProvider failures", () => {
     }
   });
 });
+
+describe("YahooFinanceProvider statement currency", () => {
+  const provider = new YahooFinanceProvider();
+  const notFound = (symbol: string) => new Error(`Quote not found for symbol: ${symbol}`);
+  /** A London listing in pence whose statements are in `currency`, plus the FX pairs Yahoo keeps. */
+  function london(ticker: string, currency: string, pairs: Record<string, number | (() => unknown)>) {
+    yf.quoteSummary.mockImplementation(async (symbol: string) => {
+      if (symbol === ticker) {
+        return { price: { regularMarketPrice: 12220, currency: "GBp" }, financialData: { financialCurrency: currency, totalRevenue: 3_362_100 } };
+      }
+      const pair = pairs[symbol];
+      if (typeof pair === "number") return { price: { regularMarketPrice: pair } };
+      if (pair) throw pair();
+      throw notFound(symbol);
+    });
+  }
+  const askedFor = (symbol: string) => yf.quoteSummary.mock.calls.some((call) => call[0] === symbol);
+
+  it("uses the reverse pair when Yahoo lists the cross only the other way round", async () => {
+    // Lion Finance Group: listed in pence, reports in Georgian lari; Yahoo has GBPGEL=X but no GELGBP=X.
+    london("BGEO.L", "GEL", { "GBPGEL=X": 3.3621 });
+    const dataset = await provider.getCompanySnapshot("BGEO.L");
+    expect(dataset.latest.revenue).toBeCloseTo(1_000_000, 0);
+    expect(askedFor("GELGBP=X") && askedFor("GBPGEL=X")).toBe(true);
+  });
+
+  it("uses the direct pair when Yahoo has it", async () => {
+    london("SHEL.L", "USD", { "USDGBP=X": 0.75, "GBPUSD=X": 1.25 });
+    const dataset = await provider.getCompanySnapshot("SHEL.L");
+    expect(dataset.latest.revenue).toBeCloseTo(3_362_100 * 0.75, 0);
+    expect(askedFor("GBPUSD=X")).toBe(false);
+  });
+
+  it("does not take a refused rate request for a missing pair", async () => {
+    london("KAP.L", "KZT", { "KZTGBP=X": () => httpError(429, "Too Many Requests"), "GBPKZT=X": 600 });
+    const err = await failure(provider.getCompanySnapshot("KAP.L"));
+    expect(err).toMatchObject({ code: 429 });
+    expect(askedFor("GBPKZT=X")).toBe(false);
+  });
+
+  it("still fails loudly when Yahoo has the pair neither way", async () => {
+    london("ZZZ.L", "XAF", {});
+    const err = await failure(provider.getCompanySnapshot("ZZZ.L"));
+    expect(err).toMatchObject({ code: "PROVIDER_CONFIGURATION_ERROR" });
+    expect((err as Error).message).toContain("XAF→GBP");
+  });
+});
