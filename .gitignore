@@ -50,3 +50,6 @@ __tests__/finance/_*.test.ts
 
 # typescript incremental build cache
 tsconfig.tsbuildinfo
+
+# management-candour evidence packs (SEC filings downloaded by scripts/candour/gather.mjs)
+.candour-cache/

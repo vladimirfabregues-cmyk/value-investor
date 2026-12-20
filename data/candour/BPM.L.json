@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "ticker": "BPM.L",
+  "company": "B.P. Marsh & Partners PLC",
+  "coverage": "NOT_COVERED",
+  "notCoveredReason": "Not an SEC filer: its annual reports are not on EDGAR, the only source this agent reads, so management candour could not be assessed. This is missing evidence, not a negative finding.",
+  "assessedAt": "2026-12-19",
+  "documents": [],
+  "verification": {
+    "checkedAt": "2026-12-19",
+    "packBuiltAt": null,
+    "quotes": 0,
+    "exact": 0,
+    "approximate": 0,
+    "ocr": 0,
+    "unchecked": 0,
+    "facts": 0
+  }
+}

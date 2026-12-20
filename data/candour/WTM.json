@@ -1,0 +1,394 @@
+{
+  "schemaVersion": 1,
+  "ticker": "WTM",
+  "company": "WHITE MOUNTAINS INSURANCE GROUP LTD",
+  "coverage": "SEC_FILINGS",
+  "assessedAt": "2026-12-19",
+  "latestAnnualReport": "10k-2025",
+  "headline": "Owner-minded letters that report value per share against a stated hurdle and admit shortfalls, promises mostly kept and pay tied to per-share value; but setbacks are seldom owned as mistakes, and a sprawling, estimate-heavy business takes work to judge.",
+  "answers": {
+    "letter": {
+      "verdict": "YES",
+      "summary": "The 2025 letter, from the new chief executive Liam Caffrey, opens \"Dear Fellow Shareholders\" and, like Manning Rountree's letters for 2022 to 2024, runs to about five pages written to owners in short, plain sentences. It leads with book value per share ($2,188, up 25%), says management aims to compound per-share value, sets returns against the long-standing target of the 10-year Treasury yield plus 700 basis points, and goes through each business with its key figures, weak spots included. The 2024 letter was as frank, calling the year \"okay\" and short of target. The drawbacks are deal and insurance jargon (MOIC, IRR, surplus notes) and several adjusted measures, flagged as non-GAAP and reconciled only at the back of the report; until 2024 the headline figure was adjusted rather than GAAP book value per share.",
+      "evidence": [
+        {
+          "doc": "ars-2025",
+          "quote": "Dear Fellow Shareholders: 2025 was one of the best years on record at White Mountains. Book value per share grew 25%, ending the year at $2,188.",
+          "page": 4
+        },
+        {
+          "doc": "ars-2025",
+          "quote": "We pride ourselves on being opportunistic, focusing on what matters, and intelligently stewarding our operating companies and shareholders’ capital. In doing so, we aim to compound our per share values over long periods of time.",
+          "page": 5
+        },
+        {
+          "doc": "ars-2024",
+          "quote": "2024 was an okay year for your Company. We grew ABVPSNGM 8%, ending the year at $1,834. A sound result but a bit short of our long-term target of the yield on the 10YT + 700 bps (or 11% for 2024).",
+          "page": 4
+        },
+        {
+          "doc": "ars-2025",
+          "quote": "The sale of Bamboo to CVC Capital was the key driver of our performance in 2025, producing a book value per share gain of roughly $320, MOIC of 4.1x, and IRR of 113% over a two-year hold period. Boffo!",
+          "page": 5
+        }
+      ]
+    },
+    "mistakes": {
+      "verdict": "PARTLY",
+      "summary": "The letters do name setbacks with figures: the 2021 fall in book value per share (in the board's letter; that year's chief executive letter is not on EDGAR), the roughly $100 million mark-down of MediaAlpha in 2022, the 2024 shortfall against the return target, Kudu's lower 2024 returns, PassportCard's war-hit travel premiums and HG Global's 4% growth in 2025, and the 2025 letter puts part of the portfolio's underperformance down to management's own positioning. But none of the letters calls anything a mistake, most shortfalls are put down to interest rates, the auto-insurance cycle, war or wildfires, and the 2021 decline came paired with a figure excluding MediaAlpha. The 2025 letter does not mention costs the 10-K records: six points of adverse reserve development on Ukraine-related aviation losses and $78 million of California wildfire losses at Ark, or Distinguished's $17 million pre-tax loss in its first four months. Successes get the warmer treatment: the Bamboo sale earns a paragraph and a \"Boffo!\".",
+      "evidence": [
+        {
+          "doc": "ars-2025",
+          "quote": "However, growth in book value was only 4%, muted by a downward adjustment to the fair value of the surplus notes and the reversal of a Bermuda deferred tax asset. Ultimately, it is this metric that we care about the most, and we are focused on moving it higher.",
+          "page": 6
+        },
+        {
+          "doc": "ars-2025",
+          "quote": "The Equity Portfolio underperformed the S&P 500 due to our private equity and market neutral positions, as well as the sell-down of our parent company common equity holdings in the first half of the year to fund new capital deployments.",
+          "page": 8
+        },
+        {
+          "doc": "proxy-2022",
+          "quote": "We finished 2021 with book value per share of $1,176 and adjusted book value per share of $1,190, decreases of 7% and 6% from the prior year, respectively. Excluding the mark-to-market decline in our investment in MediaAlpha, adjusted book value per share increased 4% for the year, reflecting positive results from our operating businesses.",
+          "page": 3
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "Ark’s combined ratio included seven points of net favorable prior year development in 2025, driven primarily by property and specialty lines of business. This included six points of unfavorable development related to aviation losses from the conflict in Ukraine and Russia.",
+          "page": 48
+        }
+      ]
+    },
+    "promises": {
+      "verdict": "YES",
+      "summary": "White Mountains makes few forecasts: the 2020 and 2021 10-Ks and the 2021 results release contain no numerical outlook, so the checkable commitments come from the 2022 proxy and the 2022 annual report letter (published in 2023). The 2022 proxy repeated the aim of earning the 10-year Treasury yield plus 700 basis points once the 2015–2017 sale proceeds were redeployed; book value per share then rose from $1,259 at end-2020 to $2,188 at end-2025 (XBRL), about 11.7% a year, against a hurdle the 2025 report puts at 9.9% a year, and the 2024 letter admitted that year fell short. Of the 2022 letter's expectations for 2023, the step back at BAM, the redeployment at Kudu and the step forward at Ark came true, while growth at MediaAlpha and PassportCard did not, and the 2023 letter said so and why. The 2022 letter's text is garbled in the filing, so its quotes were read from the PDF and are not machine-checked.",
+      "evidence": [
+        {
+          "doc": "proxy-2022",
+          "quote": "Over the past several years, we have consistently communicated our intention to deploy the large amount of capital from these dispositions patiently and sensibly, and eventually get our target back to the 10YT + 700 basis points level.",
+          "page": 38
+        },
+        {
+          "doc": "proxy-2026",
+          "quote": "Importantly, the 11.5% target was roughly equal to the Company’s long-term return target of the yield on the 10-year Treasury plus 700 basis points, consistent with the Company’s practice for several years.",
+          "page": 42
+        },
+        {
+          "doc": "ars-2023",
+          "quote": "As foreshadowed in last year’s letter, BAM took a step back from a record 2022. Gross written premiums and member surplus contributions for 2023 were $131 million.",
+          "page": 5
+        },
+        {
+          "doc": "ars-2023",
+          "quote": "While adding rate and restoring underwriting profitability, carriers have held back on advertising spend, negatively impacting volumes at MediaAlpha. We believe the cycle has (finally) turned in our favor. We expect strong growth at MediaAlpha in 2024.",
+          "page": 6
+        }
+      ]
+    },
+    "consistency": {
+      "verdict": "YES",
+      "summary": "Segments have changed most years, but each change follows a purchase, sale or deconsolidation and the 10-K explains it: Ark arrived in 2021, NSM became discontinued operations on its 2022 sale with prior years reclassified, WM Outrigger Re was folded into Ark's segment from 2023, BAM was deconsolidated in July 2024, and Bamboo was a segment from 2024 until its sale in December 2025, when Distinguished had just joined. The headline measure moved from adjusted to GAAP book value per share in 2025, explained by BAM's deconsolidation, and the annual report sets GAAP and adjusted growth side by side (five years: 11.8% against 12.8%), so the measure dropped was the more flattering one. The letters repeat the same tables and business measures each year (Ark's combined ratio and tangible book value growth, Kudu's returns, BAM's premiums and par, the portfolio return, owners' capital per share), and non-GAAP measures are reconciled to GAAP in each report.",
+      "evidence": [
+        {
+          "doc": "10k-2025",
+          "quote": "WM Outrigger Re exclusively provides reinsurance protection to Ark. As a result, WM Outrigger Re was aggregated with Ark within the Ark/WM Outrigger segment starting in 2023.",
+          "page": 54
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "On December 5, 2025, White Mountains completed the Bamboo Sale Transaction. As a result, White Mountains deconsolidated the Bamboo Group on December 5, 2025, and Bamboo is no longer a reportable segment.",
+          "page": 54
+        },
+        {
+          "doc": "10k-2022",
+          "quote": "the results of operations for NSM Group have been classified as discontinued operations in the statements of operations and comprehensive income through the closing of the transaction. Prior period amounts have been reclassified to conform to the current period’s presentation.",
+          "page": 20
+        },
+        {
+          "doc": "ars-2025",
+          "quote": "White Mountains stopped reporting Adjusted Book Value Per Share beginning in 2025 subsequent to the deconsolidation of BAM. See the table below for comparison of growth in GAAP book value per share and growth in (Adjusted) Book Value Per Share over a range of return periods.",
+          "page": 22
+        }
+      ]
+    },
+    "pay": {
+      "verdict": "YES",
+      "summary": "The annual bonus and the three-year performance shares both pay out only on growth in \"compensation value per share\" (CVPS): the average of growth in book value per share and in an intrinsic value per share that adds management's estimate of the franchise value of some subsidiaries, which the proxy reconciles (in 2025 that adjustment lowered CVPS growth to 22.8%, against 25.4% for book value). Pay has followed it both ways, with no bonus for 2021 when CVPS fell 1.2% and the 200% maximum for 2025; there is no size, revenue or adjusted-earnings measure, and salaries are capped at $600,000. The design matches the 2022 proxy, with hurdles raised in line with the 10-year Treasury yield plus 700 basis points. The proxy states there were no related-person transactions in 2025, and the main perk, personal use of company aircraft, is disclosed by person (about $279,000 for the retiring chief executive and $365,000 for the incoming one in 2025) with no tax gross-ups.",
+      "evidence": [
+        {
+          "doc": "proxy-2026",
+          "quote": "Annual growth in CVPS determines the level of payout under our formulaic annual bonus program, and annual growth in CVPS over the three-year performance cycle determines the number of shares earned from each grant of performance shares.",
+          "page": 53
+        },
+        {
+          "doc": "proxy-2026",
+          "quote": "For calendar years 2025 and forward, CVPS is the average of growth in book value per share (BVPS) and growth in intrinsic value per share, which is the BVPS including franchise value adjustments to reflect a conservative estimate of the fair value of certain subsidiaries/affiliates carried at book value.",
+          "page": 35
+        },
+        {
+          "doc": "proxy-2026",
+          "quote": "During 2025, there were no Transactions with Related Persons that required Audit Committee approval.",
+          "page": 59
+        },
+        {
+          "doc": "proxy-2026",
+          "quote": "The aggregate incremental cost to the Company is included, for proxy reporting purposes, as compensation to the NEO. For tax purposes, we comply with IRS regulations. We do not “gross-up” our NEOs for their taxes associated with perquisites, including with respect to personal use of our aircraft.",
+          "page": 45
+        }
+      ]
+    },
+    "business": {
+      "verdict": "PARTLY",
+      "summary": "The 10-K explains each business clearly: Ark is a Lloyd's and Bermuda specialty insurer living on premiums and investment income, HG Global reinsures first losses on municipal bonds insured by BAM and holds BAM's surplus notes, Kudu takes revenue-sharing stakes in boutique asset managers, and Distinguished earns commissions without taking insurance risk. What is hard to judge is the whole. The parent's model is to buy businesses and sell them when exit prices are attractive, so results swing on lumpy sale gains (Bamboo added about $320 a share in 2025), and much of book value rests on fair values set with unobservable inputs (Kudu's contracts, the BAM surplus notes) or on quoted stakes such as MediaAlpha, on top of catastrophe and reserve risk at Ark. Whether that lies within a reader's circle of competence is for the reader to decide.",
+      "evidence": [
+        {
+          "doc": "10k-2025",
+          "quote": "White Mountains is engaged in the business of making opportunistic and value-oriented acquisitions of businesses and assets in the insurance, financial services and related sectors, operating these businesses and assets through its subsidiaries and, if and when attractive exit valuations become available, disposing of these businesses and assets.",
+          "page": 3
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "Ark derives substantially all of its revenues from earned premiums, investment income and net realized and unrealized investment gains (losses).",
+          "page": 6
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "The increase in book value per share was driven primarily by the net gain on sale of the Bamboo Group of approximately $320 per share (based on 2.54 million shares outstanding at December 5, 2025).",
+          "page": 47
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "The determination of the fair value of these Level 3 instruments involves significant management judgment and the use of valuation analyses and unobservable inputs that are inherently subjective and uncertain.",
+          "page": 89
+        }
+      ]
+    }
+  },
+  "promiseChecks": [
+    {
+      "madeIn": "2022",
+      "doc": "proxy-2022",
+      "quote": "Over the past several years, we have consistently communicated our intention to deploy the large amount of capital from these dispositions patiently and sensibly, and eventually get our target back to the 10YT + 700 basis points level.",
+      "target": "Redeploy the 2015–2017 sale proceeds and return to the long-standing target of the 10-year Treasury yield plus 700 basis points",
+      "outcome": "KEPT",
+      "actual": "Book value per share rose from $1,259.18 at end-2020 to $2,187.95 at end-2025, about 11.7% a year; the 2025 report shows five-year growth of 12.8% in (adjusted) book value per share against 9.9% for the hurdle, and the incentive target is again set at that level (11.5% for 2025–2027). Single years fell short: book value per share fell to $1,175.73 in 2021, and the 2024 letter said that year missed the target.",
+      "actualFacts": [
+        {
+          "concept": "keyFigures.bookValuePerShare",
+          "periodEnd": "2020-12-31",
+          "value": 1259.18
+        },
+        {
+          "concept": "keyFigures.bookValuePerShare",
+          "periodEnd": "2021-12-31",
+          "value": 1175.73
+        },
+        {
+          "concept": "keyFigures.bookValuePerShare",
+          "periodEnd": "2025-12-31",
+          "value": 2187.95
+        }
+      ],
+      "actualEvidence": [
+        {
+          "doc": "ars-2025",
+          "quote": "Return Periods Ended December 31, 2025 1-year 5-year 10-year 20-year Since IPO White Mountains (A)BVPSNGM 1 25.4% 12.8% 12.8% 10.3% 13.6% White Mountains MVPS 6.9% 15.8% 11.2% 7.2% 12.2% S&P 500 17.9% 14.4% 14.8% 11.0% 11.7% 10YT + 700 bps2 11.6% 9.9% 9.6% 9.9% 11.7%",
+          "page": 6
+        },
+        {
+          "doc": "proxy-2026",
+          "quote": "Importantly, the 11.5% target was roughly equal to the Company’s long-term return target of the yield on the 10-year Treasury plus 700 basis points, consistent with the Company’s practice for several years.",
+          "page": 42
+        },
+        {
+          "doc": "ars-2024",
+          "quote": "A sound result but a bit short of our long-term target of the yield on the 10YT + 700 bps (or 11% for 2024).",
+          "page": 4
+        }
+      ],
+      "page": 38
+    },
+    {
+      "madeIn": "2023",
+      "doc": "ars-2022",
+      "page": 8,
+      "quote": "Your company is in great shape as we enter 2023. We may see a modest step back at BAM, coming off a record year.",
+      "target": "A modest step back at BAM in 2023 after a record 2022",
+      "outcome": "KEPT",
+      "actual": "BAM's gross written premiums and member surplus contributions fell to $131 million in 2023 from $147 million in 2022, and the 2023 letter recalled the forecast.",
+      "actualEvidence": [
+        {
+          "doc": "ars-2023",
+          "quote": "As foreshadowed in last year’s letter, BAM took a step back from a record 2022. Gross written premiums and member surplus contributions for 2023 were $131 million.",
+          "page": 5
+        },
+        {
+          "doc": "10k-2023",
+          "quote": "In the HG Global/BAM segment, gross written premiums and MSC collected totaled $131 million in 2023 compared to $147 million in 2022.",
+          "page": 44
+        }
+      ],
+      "match": "ocr"
+    },
+    {
+      "madeIn": "2023",
+      "doc": "ars-2022",
+      "page": 8,
+      "quote": "We have work to do to redeploy the fallow capital at Kudu.",
+      "target": "Redeploy Kudu's idle capital after its 2022 sales",
+      "outcome": "KEPT",
+      "actual": "Kudu deployed nearly $175 million in 2023, mainly into five new managers; the 2023 letter reported its returns up on the redeployment, and adjusted EBITDA rose from $42 million in 2022 to $57 million in 2023.",
+      "actualEvidence": [
+        {
+          "doc": "ars-2023",
+          "quote": "Both metrics were up nicely year over year, reflecting good performance in the underlying portfolio and successful redeployment of fallow capital.",
+          "page": 5
+        },
+        {
+          "doc": "ars-2023",
+          "quote": "During the year, Kudu deployed nearly $175 million of capital, primarily into five new portfolio companies.",
+          "page": 5
+        },
+        {
+          "doc": "10k-2023",
+          "quote": "Kudu reported total revenues of $177 million, pre-tax income of $137 million and adjusted EBITDA of $57 million in 2023 compared to total revenues of $119 million, pre-tax income of $89 million and adjusted EBITDA of $42 million in 2022.",
+          "page": 44
+        }
+      ],
+      "match": "ocr"
+    },
+    {
+      "madeIn": "2023",
+      "doc": "ars-2022",
+      "page": 8,
+      "quote": "We anticipate another step forward at Ark and at PassportCard/DavidShield.",
+      "target": "Another step forward in 2023 at Ark and at PassportCard/DavidShield",
+      "outcome": "PARTLY_KEPT",
+      "actual": "Ark grew gross written premiums 31% to $1.9 billion in 2023 at an 82% combined ratio; PassportCard/DavidShield's core premiums fell 6% to $217 million after the Israel-Hamas war cut Israeli travel, which the 2023 letter reported.",
+      "actualEvidence": [
+        {
+          "doc": "ars-2023",
+          "quote": "Ark posted another outstanding year. The combined ratio was 82%. Gross written premiums reached $1.9 billion, up 31% year over year (and up over 3x since 2020).",
+          "page": 4
+        },
+        {
+          "doc": "ars-2023",
+          "quote": "2023 was tracking to be another record year for PassportCard/DavidShield. Then, on October 7, the Israel-Hamas war broke out. Leisure travel originating in Israel slowed dramatically in 4Q, impacting the full year results. Core premiums were $217 million, down 6% year over.",
+          "page": 6
+        }
+      ],
+      "match": "ocr"
+    },
+    {
+      "madeIn": "2023",
+      "doc": "ars-2022",
+      "page": 6,
+      "quote": "We believe we have seen the bottom. We expect an increase in ad spend and a return to growth at MediaAlpha over the course of 2023.",
+      "target": "Higher insurer ad spend and a return to growth at MediaAlpha during 2023",
+      "outcome": "MISSED",
+      "actual": "Carriers kept holding back advertising in 2023 and MediaAlpha's volumes suffered; the 2023 letter said so and moved the expectation to 2024, when MediaAlpha posted record results on higher auto-insurer ad spend.",
+      "actualEvidence": [
+        {
+          "doc": "ars-2023",
+          "quote": "While adding rate and restoring underwriting profitability, carriers have held back on advertising spend, negatively impacting volumes at MediaAlpha. We believe the cycle has (finally) turned in our favor. We expect strong growth at MediaAlpha in 2024.",
+          "page": 6
+        },
+        {
+          "doc": "ars-2024",
+          "quote": "The company achieved record results for all key operating metrics, driven by a ramp-up in advertising spend by auto insurance carriers in the core property & casualty vertical, a trend that has plenty of room to run in 2025.",
+          "page": 7
+        }
+      ],
+      "match": "ocr"
+    }
+  ],
+  "business": {
+    "howItMakesMoney": [
+      "Customers pay premiums to Ark, a Lloyd's and Bermuda specialty insurer and reinsurer covering property, specialty, marine and other risks, and to HG Global for reinsuring the first losses on municipal bonds insured by BAM, while boutique asset managers pay Kudu a share of their revenues in return for capital and insurers pay Distinguished commissions for placing business.",
+      "Profit comes from underwriting (Ark's 83% combined ratio in 2025 means claims and costs took 83 cents of each premium dollar), from investing premiums and capital, and, in large irregular amounts, from selling businesses at a gain, as the Bamboo sale added about $320 to book value per share in 2025.",
+      "The main risks are catastrophe, war and reserve losses at Ark, falls in values that rest on management estimates or share prices (Kudu's participation contracts, the BAM surplus notes, the MediaAlpha stake), and overpaying as management redeploys about $1 billion of uninvested capital."
+    ],
+    "toUnderstand": [
+      "How a specialty insurer's profit moves with catastrophes, war losses, reserve estimates and the pricing cycle; Ark is the largest holding, and its owners now see rates falling in most lines.",
+      "How HG Global earns from BAM: a share of municipal-bond insurance premiums for bearing first losses of up to 15% of par, plus interest and principal on BAM surplus notes whose carrying value is a discounted-cash-flow estimate.",
+      "How Kudu's revenue and earnings participation contracts in boutique asset managers produce cash, and how their fair values, set with unobservable inputs, move with fees and markets.",
+      "How much of book value growth depends on irregular buy-and-sell gains (NSM in 2022, Bamboo in 2025) and on redeploying about $1 billion of capital in what management calls a challenging environment for deployment.",
+      "How book value, adjusted book value and management's own intrinsic-value estimate per share differ, since the letters and pay are framed in these per-share measures."
+    ]
+  },
+  "documents": [
+    {
+      "id": "ars-2025",
+      "title": "Annual report to shareholders for fiscal 2025 (ARS)",
+      "form": "ARS",
+      "filed": "2026-04-01",
+      "url": "https://www.sec.gov/Archives/edgar/data/776867/000110465926038494/tm263791d2_ars.pdf"
+    },
+    {
+      "id": "ars-2024",
+      "title": "Annual report to shareholders for fiscal 2024 (ARS)",
+      "form": "ARS",
+      "filed": "2025-04-02",
+      "url": "https://www.sec.gov/Archives/edgar/data/776867/000110465925031128/tm254284d2_ars.pdf"
+    },
+    {
+      "id": "proxy-2022",
+      "title": "Proxy statement filed 2022-04-06 (DEF 14A)",
+      "form": "DEF 14A",
+      "filed": "2022-04-06",
+      "url": "https://www.sec.gov/Archives/edgar/data/776867/000110465922043173/tm223388d1_def14a.htm"
+    },
+    {
+      "id": "10k-2025",
+      "title": "10-K annual report for the year to 2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-27",
+      "url": "https://www.sec.gov/Archives/edgar/data/776867/000162828026012603/wtm-20251231.htm"
+    },
+    {
+      "id": "proxy-2026",
+      "title": "Proxy statement filed 2026-04-01 (DEF 14A)",
+      "form": "DEF 14A",
+      "filed": "2026-04-01",
+      "url": "https://www.sec.gov/Archives/edgar/data/776867/000110465926038487/tm261405d1_def14a.htm"
+    },
+    {
+      "id": "ars-2023",
+      "title": "Annual report to shareholders for fiscal 2023 (ARS)",
+      "form": "ARS",
+      "filed": "2024-04-04",
+      "url": "https://www.sec.gov/Archives/edgar/data/776867/000110465924043319/tm243592d3_ars.pdf"
+    },
+    {
+      "id": "10k-2022",
+      "title": "10-K annual report for the year to 2022-12-31",
+      "form": "10-K",
+      "filed": "2023-02-27",
+      "url": "https://www.sec.gov/Archives/edgar/data/776867/000077686723000004/wtm-20221231.htm"
+    },
+    {
+      "id": "ars-2022",
+      "title": "Annual report to shareholders for fiscal 2022 (ARS)",
+      "form": "ARS",
+      "filed": "2023-04-05",
+      "url": "https://www.sec.gov/Archives/edgar/data/776867/000110465923042216/tm233211d3_ars.pdf"
+    },
+    {
+      "id": "10k-2023",
+      "title": "10-K annual report for the year to 2023-12-31",
+      "form": "10-K",
+      "filed": "2024-02-26",
+      "url": "https://www.sec.gov/Archives/edgar/data/776867/000077686724000005/wtm-20231231.htm"
+    }
+  ],
+  "verification": {
+    "checkedAt": "2026-12-19",
+    "packBuiltAt": "2026-12-19T23:40:59.455Z",
+    "quotes": 41,
+    "exact": 37,
+    "approximate": 0,
+    "ocr": 4,
+    "unchecked": 0,
+    "facts": 3
+  }
+}
