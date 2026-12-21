@@ -1,0 +1,577 @@
+{
+  "schemaVersion": 1,
+  "ticker": "MTG",
+  "company": "MGIC INVESTMENT CORP",
+  "coverage": "SEC_FILINGS",
+  "assessedAt": "2026-12-21",
+  "latestAnnualReport": "10k-2025",
+  "headline": "Steady reporting, near-term forecasts that mostly came true and pay tied mainly to return on equity and book value per share, but one-page letters of highlights that skip setbacks such as 2023's 18% fall in net income and never say how much profit came from reserve releases.",
+  "answers": {
+    "letter": {
+      "verdict": "PARTLY",
+      "summary": "Chief executive Tim Mattke signs a letter of about a page to shareholders each year (roughly 400 to 650 words in 2022-2025), most of it a bulleted list of highlights such as net income, return on equity, capital returned and growth in book value per share. The figures are there in plain words, and the 2025 letter puts the $915 million returned in context as a 124% payout of net income, but little is explained: beyond a 2022 line that insurance in force and persistency drive future revenue, no letter says how the business makes its money, what drove the year's result or what yardstick management judges itself by. None mentions that releases from reserves set in earlier years offset most or all of each year's new losses ($212.5 million against $197.6 million in 2024, $155.2 million against $204.1 million in 2025, by the XBRL); the 2024 letter credits 'favorable credit trends'. The rest is stock language about an 'exceptional team'.",
+      "evidence": [
+        {
+          "doc": "ars-2025",
+          "quote": "Thank you for your investment in MGIC. We are grateful for the continued trust and support of our shareholders, customers, and partners. Sincerely, Tim Mattke Chief Executive Officer",
+          "page": 3
+        },
+        {
+          "doc": "ars-2025",
+          "quote": "Earned $738 million of net income and full year return on equity of 14.3%.",
+          "page": 3
+        },
+        {
+          "doc": "ars-2025",
+          "quote": "Maintained financial strength and capital flexibility while returning $915 million of capital to shareholders through a combination of quarterly common stock dividends and share repurchases and reduced outstanding shares by approximately 12%. This represents a 124% payout ratio of the year’s net income.",
+          "page": 3
+        },
+        {
+          "doc": "ars-2025",
+          "quote": "Increased book value per outstanding share by 13%, reflecting our strong operating performance and robust balance sheet.",
+          "page": 3
+        },
+        {
+          "doc": "ars-2022",
+          "quote": "Increased primary insurance in force (IIF) by 7.6%. Persistency increased to approximately 80%, up from approximately 63% year over year. IIF and Persistency are two key drivers of future revenue.",
+          "page": 3
+        },
+        {
+          "doc": "ars-2024",
+          "quote": "Our 2024 financial results were driven by favorable credit trends, a disciplined approach to risk and capital management and the dedication and talent of our exceptional team.",
+          "page": 3
+        },
+        {
+          "doc": "ars-2025",
+          "quote": "Our achievements are a testament to the dedication and talent of our exceptional team. Their commitment and collaboration make a meaningful difference every day and set us apart.",
+          "page": 3
+        }
+      ]
+    },
+    "mistakes": {
+      "verdict": "NO",
+      "summary": "The letter years, 2022 to 2025, held no losses, write-downs, adverse reserve development or dividend cuts (the XBRL flags no setback), so the test rests on smaller setbacks, and the letters acknowledge none of them. The 2023 letter calls 2023 'another year of excellent financial results' and gives net income of $713 million without saying it fell 18% from $865.3 million or that market share slipped to 16.3% from 18.9%, both recorded in the 10-K, though the 2022 letter had given the comparison when profit rose 36%. The 2025 letter likewise omits that net income fell to $738.3 million from $763.0 million as losses incurred rose. The 2022 letter, alone of the four, says nothing of book value, which grew only about 4% per share that year (to $15.82 from $15.18): a $558.5 million after-tax unrealized loss on bonds, with buybacks and dividends, outweighed $865.3 million of net income and left shareholders' equity $218.6 million lower (XBRL). No letter names a misjudgement.",
+      "evidence": [
+        {
+          "doc": "10k-2023",
+          "quote": "Net income for 2023 was $712.9 million (2022: $865.3 million) and diluted income per share was $2.49 (2022: $2.79). The decrease in net income is primarily due to an increase in losses incurred and a decrease in net premiums earned.",
+          "page": 46
+        },
+        {
+          "doc": "10k-2023",
+          "quote": "Our market share (as measured by NIW) was 16.3% in 2023, compared to 18.9% in 2022.",
+          "page": 16
+        },
+        {
+          "doc": "ars-2023",
+          "quote": "I am pleased that we delivered another year of excellent financial results while returning meaningful capital to our shareholders.",
+          "page": 3
+        },
+        {
+          "doc": "ars-2023",
+          "quote": "Earned $713 million of net income ($2.49 per diluted share) for the year and produced an annualized 15.4% return on equity.",
+          "page": 3
+        },
+        {
+          "doc": "ars-2022",
+          "quote": "Earned $865 million of net income ($2.79 per diluted share) for the year, a 36% increase as compared to $635 million ($1.85 per diluted share) in 2021.",
+          "page": 3
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "Net income for 2025 was $738.3 million (2024: $763.0 million) and diluted income per share was $3.14 (2024: $2.89). The decrease in net income is primarily due to an increase in losses incurred, net, partially offset by a decrease in underwriting and other expenses, net, and a decrease in the provision for income taxes.",
+          "page": 57
+        },
+        {
+          "doc": "ars-2025",
+          "quote": "Earned $738 million of net income and full year return on equity of 14.3%.",
+          "page": 3
+        },
+        {
+          "doc": "ars-2023",
+          "quote": "Increased book value per outstanding share by 18%.",
+          "page": 3
+        }
+      ]
+    },
+    "promises": {
+      "verdict": "YES",
+      "summary": "MGIC publishes no long-range targets for returns, growth or capital, which is no failing; its checkable commitments are the one-year forecasts in each 10-K's business outlook. Those published in February 2021, 2022 and 2023 mostly came true: losses incurred fell in 2021 ($64.6 million against $364.8 million), delinquent loans kept falling in 2022 but more slowly (21% after 42%), insurance in force grew more slowly in 2022 (7.6% after 11.3%), and in 2023 investment income rose to $214.7 million from $167.5 million while expenses fell to $226.0 million from $236.7 million. The forecast that claims paid would rise in 2022 as forbearance ended came only partly true, the count of paid claims edging up while dollars paid stayed flat, and the next 10-K said so plainly; paid losses rose only from 2023, to $54.5 million in 2025 (XBRL).",
+      "evidence": [
+        {
+          "doc": "10k-2020",
+          "quote": "We expect 2021 losses incurred to be lower than the comparable amount for 2020 as we expect to receive fewer new delinquency notices in 2021.",
+          "page": 48
+        },
+        {
+          "doc": "10k-2021",
+          "quote": "Losses incurred, net in 2021 were $64.6 million, a decrease of $300.2 million over the prior year losses incurred of $364.8 million.",
+          "page": 47
+        },
+        {
+          "doc": "10k-2021",
+          "quote": "We expect our delinquency inventory to continue to decrease in 2022, but at a slower rate than what we experienced in 2021.",
+          "page": 47
+        },
+        {
+          "doc": "10k-2022",
+          "quote": "Our primary delinquency inventory was 26,387 at December 31, 2022, representing a decrease of 21% from December 31, 2021.",
+          "page": 64
+        },
+        {
+          "doc": "10k-2022",
+          "quote": "Our IIF increased 7.6% in 2022 and is expected to be relatively flat in 2023.",
+          "page": 45
+        },
+        {
+          "doc": "10k-2023",
+          "quote": "Net investment income in 2023 was $214.7 million, compared with $167.5 million in the prior year.",
+          "page": 46
+        },
+        {
+          "doc": "10k-2023",
+          "quote": "Underwriting and other expenses, net for 2023 decreased to $226.0 million from $236.7 million in 2022.",
+          "page": 69
+        },
+        {
+          "doc": "10k-2022",
+          "quote": "Net losses and LAE paid were flat in 2022 compared to 2021, while direct losses paid decreased slightly in 2022 compared to 2021.",
+          "page": 63
+        }
+      ]
+    },
+    "consistency": {
+      "verdict": "YES",
+      "summary": "Reporting is steady. MGIC has reported one business, mortgage insurance, throughout: the XBRL tags no segments for 2020-2023, and when the new segment-disclosure standard was adopted in 2024 the 10-K named a single 'Mortgage Insurance' segment whose results are the consolidated ones. The 2021 and 2025 results releases headline the same pair of measures, GAAP net income and non-GAAP adjusted net operating income, the latter defined in nearly the same words both years (the 2025 wording drops a separate mention of impairment losses). When the pay measure, adjusted book value per share, changed method in 2024 the proxy said so and restated earlier years, and it openly corrected a misreported 2023 target; the only drift is in which comparisons the letters choose to show (see mistakes).",
+      "evidence": [
+        {
+          "doc": "10k-2025",
+          "quote": "We operate as a single reportable segment, which is defined as Mortgage Insurance. This segment generates revenue through mortgage insurance and reinsurance provided under the GSEs credit risk transfer programs. The results of our Mortgage Insurance segment are reported within our financial statements as the consolidated financial results for MGIC Investment Corporation and Subsidiaries.",
+          "page": 114
+        },
+        {
+          "doc": "10k-2024",
+          "quote": "The Company adopted ASU 2023-07 during the year ended December 31, 2024.",
+          "page": 93
+        },
+        {
+          "doc": "results-2021",
+          "quote": "Full Year 2021 Net Income of $635.0 million or $1.85 per Diluted Share Full Year 2021 Adjusted Net Operating Income (Non-GAAP) of $658.6 million or $1.91 per Diluted Share",
+          "page": 2
+        },
+        {
+          "doc": "results-2025",
+          "quote": "Full Year 2025 Net Income of $738.3 million or $3.14 per Diluted Share Full Year 2025 Adjusted Net Operating Income (Non-GAAP) of $738.4 million or $3.14 per Diluted Share",
+          "page": 2
+        },
+        {
+          "doc": "results-2021",
+          "quote": "Adjusted net operating income (loss) is defined as GAAP net income (loss) excluding the after-tax effects of net realized investment gains (losses), gain and losses on debt extinguishment, net impairment losses recognized in earnings, and infrequent or unusual non-operating items where applicable.",
+          "page": 6
+        },
+        {
+          "doc": "results-2025",
+          "quote": "Adjusted net operating income (loss) is defined as GAAP net income (loss) excluding the after-tax effects of net realized investment gains (losses), gain and losses on debt extinguishment and infrequent or unusual non-operating items where applicable.",
+          "page": 5
+        },
+        {
+          "doc": "proxy-2026",
+          "quote": "Prior to 2024, we did not consider Common Stock issued from share-based compensation plans in our calculation of ABVS. The values for all years shown in this column have been calculated in accordance with this updated methodology.",
+          "page": 68
+        },
+        {
+          "doc": "proxy-2026",
+          "quote": "As reported in our 2025 Proxy Statement, the required compound annual growth in ABV rate for threshold, target and maximum vesting of the 2023 long-term equity awards was incorrectly reported in the Company's 2024 Proxy Statement. The corrected values are reflected herein.",
+          "page": 51
+        }
+      ]
+    },
+    "pay": {
+      "verdict": "YES",
+      "summary": "Most of the chief executive's pay at risk rides on per-share value and returns. Long-term equity, 65% of his 2025 target pay, vests mainly on three-year growth in adjusted book value per share: all of the 2021 grant did, but from 2025 40% vests on service alone. The annual bonus puts 45% on return on equity, 30% on size (new insurance written, which counts only if expected to beat a hurdle return on capital, and insurance in force) and 25% on qualitative goals, and the proxy says plainly that 2025's above-target return came mainly from reserve releases. Perquisites are small ($0 to $10,136 in 2025, mostly club dues and medical checks); the related-person section sets out only the approval policy, and the one director-linked dealing disclosed is ordinary-course payments to Moody's.",
+      "evidence": [
+        {
+          "doc": "proxy-2026",
+          "quote": "Long-term equity awards at their target grant date fair value represented 65% of the 2025 target TDC opportunity of our CEO, and, on average, 52% of the 2025 target TDC opportunities of the other NEOs.",
+          "page": 50
+        },
+        {
+          "doc": "proxy-2026",
+          "quote": "Sixty percent of our long-term equity awards are earned based on growth in the Company's adjusted book value per share over a three-year performance period. The remaining 40% of our long-term equity awards vest ratably over three years.",
+          "page": 44
+        },
+        {
+          "doc": "proxy-2022",
+          "quote": "To align our long-term equity awards with the interests of shareholders, 100% of the long-term equity awards granted in March 2021 to our NEOs are performance-based and cliff vest after three years based on achievement of a three-year cumulative adjusted book value (ABV) per share growth goal.",
+          "page": 9
+        },
+        {
+          "doc": "proxy-2026",
+          "quote": "Return on Equity (weighted 45%). Funding at the target level required an 12.5% ROE and funding at the maximum level required a 17.0% ROE. New Insurance Written (weighted 15%). NIW received credit for bonus purposes only if its expected risk-adjusted return on capital exceeded the Company's hurdle rate. Insurance In Force (weighted 15%).",
+          "page": 36
+        },
+        {
+          "doc": "proxy-2026",
+          "quote": "Strategic performance had a total weight of 25% and includes qualitative measures relating to transformation of our business operations, managing our amount and form of capital, and demonstrating our commitment to corporate sustainability.",
+          "page": 36
+        },
+        {
+          "doc": "proxy-2026",
+          "quote": "Ultimately, our actual 2025 ROE results exceeded the target, primarily due to the re-estimation of loss reserves on previously received delinquency notices.",
+          "page": 47
+        },
+        {
+          "doc": "proxy-2026",
+          "quote": "To maintain focus on performance-oriented compensation and to align with shareholder interests, the Company provides only de minimis perquisites to our NEOs, ranging from $0 to $10,136 in 2025. Benefits consisted primarily of club membership dues and executive physical expenses.",
+          "page": 52
+        },
+        {
+          "doc": "proxy-2026",
+          "quote": "In making its independence determinations, the Board considered payments we made to Moody’s Analytics (of which Dr. Zandi is an executive officer) for research and subscription services for Moody’s Economy.com and related publications, and payments to Moody’s Investors Service for credit rating services.",
+          "page": 13
+        }
+      ]
+    },
+    "business": {
+      "verdict": "YES",
+      "summary": "The 10-K lays the model out plainly: Fannie Mae and Freddie Mac need credit protection to buy a loan above 80% of a home's value, private mortgage insurance supplies it, most of MGIC's insurance is paid for by the borrower, and premiums follow the insurance in force. In 2025 that produced $965.8 million of net premiums earned and $246.3 million of investment income against $48.9 million of losses incurred, a figure held down by $155.2 million of releases from earlier years' reserves (XBRL). The risks are as plain: recession, unemployment or falling house prices raise defaults, losses on loans that are still current are not booked until they go delinquent, and MGIC competes with five other private insurers and the FHA and VA.",
+      "evidence": [
+        {
+          "doc": "10k-2025",
+          "quote": "PMI covers losses from homeowner defaults on residential mortgage loans, reducing, and in some instances eliminating, the loss to the insured institution.",
+          "page": 8
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "The GSEs’ charters generally require credit enhancement for a low down payment mortgage loan (a loan in an amount that exceeds 80% of a home’s value) in order for such loan to be eligible for purchase by the GSEs. Private mortgage insurance generally has been purchased by lenders in primary mortgage market transactions to satisfy this credit enhancement requirement.",
+          "page": 31
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "The borrower’s mortgage loan instrument may require the borrower to pay the mortgage insurance premium. Our industry refers to the related mortgage insurance as “borrower-paid” or BPMI.",
+          "page": 12
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "Most of our primary IIF is BPMI.",
+          "page": 12
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "Premiums written and earned during a given period are primarily driven by the insurance in force during all or a portion of the period.",
+          "page": 49
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "Events such as recession, unemployment, reduction in household income, decreases in home prices, inflation, shifts in the comparative cost of renting versus owning a home, and changes in family status may affect a borrower’s ability or willingness to make mortgage payments. Such events are outside of our control, difficult to predict, and generally increase loan delinquencies and claims.",
+          "page": 27
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "Losses that may occur from loans that are not delinquent are not reflected in our financial statements, except when a \"premium deficiency\" is recorded.",
+          "page": 30
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "We compete against five other private mortgage insurers, as well as governmental agencies, principally the FHA and VA.",
+          "page": 45
+        }
+      ]
+    }
+  },
+  "promiseChecks": [
+    {
+      "doc": "10k-2020",
+      "quote": "We expect 2021 losses incurred to be lower than the comparable amount for 2020 as we expect to receive fewer new delinquency notices in 2021.",
+      "target": "Losses incurred in 2021 below 2020's $364.8 million",
+      "outcome": "KEPT",
+      "actual": "Losses incurred fell to $64.6 million in 2021 from $364.8 million in 2020.",
+      "actualFacts": [
+        {
+          "concept": "us-gaap:PolicyholderBenefitsAndClaimsIncurredNet",
+          "periodEnd": "2020-12-31",
+          "value": 364774000
+        },
+        {
+          "concept": "us-gaap:PolicyholderBenefitsAndClaimsIncurredNet",
+          "periodEnd": "2021-12-31",
+          "value": 64577000
+        }
+      ],
+      "actualEvidence": [
+        {
+          "doc": "10k-2021",
+          "quote": "Losses incurred, net in 2021 were $64.6 million, a decrease of $300.2 million over the prior year losses incurred of $364.8 million.",
+          "page": 47
+        }
+      ],
+      "madeIn": "2021",
+      "page": 48
+    },
+    {
+      "doc": "10k-2021",
+      "quote": "We expect our delinquency inventory to continue to decrease in 2022, but at a slower rate than what we experienced in 2021.",
+      "target": "Delinquent loans to keep falling in 2022, but more slowly than in 2021",
+      "outcome": "KEPT",
+      "actual": "The primary delinquency inventory fell 21% in 2022, to 26,387 loans, after falling 42% in 2021, from 57,710 to 33,290.",
+      "actualEvidence": [
+        {
+          "doc": "results-2021",
+          "quote": "Primary delinquency inventory of 33,290 loans at December 31, 2021 decreased from 37,379 loans at September 30, 2021, and 57,710 loans at December 31, 2020.",
+          "page": 3
+        },
+        {
+          "doc": "10k-2022",
+          "quote": "Our primary delinquency inventory was 26,387 at December 31, 2022, representing a decrease of 21% from December 31, 2021.",
+          "page": 64
+        }
+      ],
+      "madeIn": "2022",
+      "page": 47
+    },
+    {
+      "doc": "10k-2021",
+      "quote": "Our IIF increased 11.3% in 2021. We expect our IIF to grow in 2022, but at a slower rate than what we experienced in 2021.",
+      "target": "Insurance in force to grow in 2022, but by less than 2021's 11.3%",
+      "outcome": "KEPT",
+      "actual": "Insurance in force grew 7.6% in 2022, to $295.3 billion.",
+      "actualEvidence": [
+        {
+          "doc": "10k-2022",
+          "quote": "Our IIF increased 7.6% in 2022 and is expected to be relatively flat in 2023.",
+          "page": 45
+        },
+        {
+          "doc": "10k-2022",
+          "quote": "As of December 31, 2022, our direct primary IIF was $295.3 billion and our direct primary RIF was $76.5 billion.",
+          "page": 8
+        }
+      ],
+      "madeIn": "2022",
+      "page": 46
+    },
+    {
+      "doc": "10k-2021",
+      "quote": "As foreclosure moratoriums and forbearance plans end, we expect to see an increase in claims received and claims paid.",
+      "target": "Claims received and paid to rise in 2022 as COVID forbearance and foreclosure moratoriums ended",
+      "outcome": "PARTLY_KEPT",
+      "actual": "The number of paid claims edged up to 1,305 from 1,223, but dollars paid did not rise: net losses and LAE paid were flat (cash paid for losses $32.3 million against $33.5 million), which the 10-K for 2022 reported plainly. Paid losses rose only from 2023, reaching $54.5 million in 2025.",
+      "actualFacts": [
+        {
+          "concept": "us-gaap:PaymentsForLossesAndLossAdjustmentExpense",
+          "periodEnd": "2021-12-31",
+          "value": 33455000
+        },
+        {
+          "concept": "us-gaap:PaymentsForLossesAndLossAdjustmentExpense",
+          "periodEnd": "2022-12-31",
+          "value": 32304000
+        },
+        {
+          "concept": "us-gaap:PaymentsForLossesAndLossAdjustmentExpense",
+          "periodEnd": "2025-12-31",
+          "value": 54455000
+        }
+      ],
+      "actualEvidence": [
+        {
+          "doc": "10k-2022",
+          "quote": "Net losses and LAE paid were flat in 2022 compared to 2021, while direct losses paid decreased slightly in 2022 compared to 2021.",
+          "page": 63
+        },
+        {
+          "doc": "10k-2022",
+          "quote": "2022 | 2021 | 2020",
+          "page": 11
+        },
+        {
+          "doc": "10k-2022",
+          "quote": "Paid claims | (1,305) | (1,223) | (2,245)",
+          "page": 100
+        }
+      ],
+      "madeIn": "2022",
+      "page": 47
+    },
+    {
+      "doc": "10k-2022",
+      "quote": "We expect net investment income in 2023 to increase in comparison to 2022, primarily due to higher average investment yields.",
+      "target": "Net investment income to rise in 2023 on higher yields",
+      "outcome": "KEPT",
+      "actual": "Net investment income rose 28% to $214.7 million in 2023 from $167.5 million, on an 80 basis point rise in the average investment yield.",
+      "actualFacts": [
+        {
+          "concept": "us-gaap:NetInvestmentIncome",
+          "periodEnd": "2022-12-31",
+          "value": 167476000
+        },
+        {
+          "concept": "us-gaap:NetInvestmentIncome",
+          "periodEnd": "2023-12-31",
+          "value": 214740000
+        }
+      ],
+      "actualEvidence": [
+        {
+          "doc": "10k-2023",
+          "quote": "Net investment income in 2023 was $214.7 million, compared with $167.5 million in the prior year. The increase in net investment income was due to an increase of 80 basis points in the average investment yield.",
+          "page": 46
+        }
+      ],
+      "madeIn": "2023",
+      "page": 45
+    },
+    {
+      "doc": "10k-2022",
+      "quote": "We expect underwriting and operating expenses, net to be modestly lower in 2023 compared to 2022.",
+      "target": "Underwriting and operating expenses modestly lower in 2023",
+      "outcome": "KEPT",
+      "actual": "Underwriting and other expenses fell 5% to $226.0 million in 2023 from $236.7 million.",
+      "actualFacts": [
+        {
+          "concept": "us-gaap:OtherUnderwritingExpense",
+          "periodEnd": "2022-12-31",
+          "value": 236697000
+        },
+        {
+          "concept": "us-gaap:OtherUnderwritingExpense",
+          "periodEnd": "2023-12-31",
+          "value": 226004000
+        }
+      ],
+      "actualEvidence": [
+        {
+          "doc": "10k-2023",
+          "quote": "Underwriting and other expenses, net for 2023 decreased to $226.0 million from $236.7 million in 2022.",
+          "page": 69
+        }
+      ],
+      "madeIn": "2023",
+      "page": 45
+    }
+  ],
+  "business": {
+    "howItMakesMoney": [
+      "Lenders buy MGIC's insurance, mostly paid for by the home buyer, to cover part of the loss if a borrower who put down less than 20% defaults, which is what lets Fannie Mae and Freddie Mac buy those low-down-payment loans.",
+      "Profit is the premiums earned on the insured book for as long as the loans stay insured ($1,141.3 million direct in 2025, less $190.0 million passed to reinsurers that share the risk) plus $246.3 million of investment income, minus claims on loans that default and running costs.",
+      "The main thing that can go wrong is a recession with rising unemployment and falling house prices, which would push up defaults and claims across the book at once, with the losses reaching earnings only as loans go delinquent."
+    ],
+    "toUnderstand": [
+      "How mortgage defaults and claim sizes move with unemployment and house prices, and why profits in good years run ahead of losses, since reserves are set only once a loan is delinquent.",
+      "How much reported profit has rested on re-estimating old reserves: releases ran from $404.1 million in 2022 to $155.2 million in 2025 (XBRL), against $150 million to $204 million a year of losses on new delinquencies.",
+      "How much the business depends on Fannie Mae and Freddie Mac, whose charters create the demand and whose PMIERs capital rules, and any reform of the two, set how much capital MGIC must hold.",
+      "How competition with five other private insurers and the FHA and VA, through risk-based and customised pricing, sets premium rates and market share.",
+      "What reinsurance buys and costs: $190.0 million of premiums ceded in 2025 for capital relief under PMIERs and cover against severe losses."
+    ]
+  },
+  "documents": [
+    {
+      "id": "ars-2025",
+      "title": "Annual report to shareholders for fiscal 2025 (ARS)",
+      "form": "ARS",
+      "filed": "2026-03-20",
+      "url": "https://www.sec.gov/Archives/edgar/data/876437/000087643726000014/a2025-12x31xannualxreport.htm"
+    },
+    {
+      "id": "ars-2022",
+      "title": "Annual report to shareholders for fiscal 2022 (ARS)",
+      "form": "ARS",
+      "filed": "2023-03-24",
+      "url": "https://www.sec.gov/Archives/edgar/data/876437/000087643723000018/mtg-123122annualreport.pdf"
+    },
+    {
+      "id": "ars-2024",
+      "title": "Annual report to shareholders for fiscal 2024 (ARS)",
+      "form": "ARS",
+      "filed": "2025-03-21",
+      "url": "https://www.sec.gov/Archives/edgar/data/876437/000087643725000060/a2024-12x31xannualxreport.pdf"
+    },
+    {
+      "id": "10k-2023",
+      "title": "10-K annual report for the year to 2023-12-31",
+      "form": "10-K",
+      "filed": "2024-02-21",
+      "url": "https://www.sec.gov/Archives/edgar/data/876437/000087643724000024/mtg-20231231.htm"
+    },
+    {
+      "id": "ars-2023",
+      "title": "Annual report to shareholders for fiscal 2023 (ARS)",
+      "form": "ARS",
+      "filed": "2024-03-22",
+      "url": "https://www.sec.gov/Archives/edgar/data/876437/000087643724000056/mtg-123123annualreport.pdf"
+    },
+    {
+      "id": "10k-2025",
+      "title": "10-K annual report for the year to 2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-25",
+      "url": "https://www.sec.gov/Archives/edgar/data/876437/000087643726000010/mtg-20251231.htm"
+    },
+    {
+      "id": "10k-2020",
+      "title": "10-K annual report for the year to 2020-12-31",
+      "form": "10-K",
+      "filed": "2021-02-23",
+      "url": "https://www.sec.gov/Archives/edgar/data/876437/000087643721000012/mtg-20201231.htm"
+    },
+    {
+      "id": "10k-2021",
+      "title": "10-K annual report for the year to 2021-12-31",
+      "form": "10-K",
+      "filed": "2022-02-23",
+      "url": "https://www.sec.gov/Archives/edgar/data/876437/000087643722000013/mtg-20211231.htm"
+    },
+    {
+      "id": "10k-2022",
+      "title": "10-K annual report for the year to 2022-12-31",
+      "form": "10-K",
+      "filed": "2023-02-22",
+      "url": "https://www.sec.gov/Archives/edgar/data/876437/000087643723000013/mtg-20221231.htm"
+    },
+    {
+      "id": "10k-2024",
+      "title": "10-K annual report for the year to 2024-12-31",
+      "form": "10-K",
+      "filed": "2025-02-26",
+      "url": "https://www.sec.gov/Archives/edgar/data/876437/000087643725000036/mtg-20241231.htm"
+    },
+    {
+      "id": "results-2021",
+      "title": "Full-year 2021 results release (8-K exhibit EX-99)",
+      "form": "EX-99",
+      "filed": "2022-02-02",
+      "url": "https://www.sec.gov/Archives/edgar/data/876437/000087643722000005/a123121exhibit99q42021er.htm"
+    },
+    {
+      "id": "results-2025",
+      "title": "Full-year 2025 results release (8-K exhibit EX-99)",
+      "form": "EX-99",
+      "filed": "2026-02-02",
+      "url": "https://www.sec.gov/Archives/edgar/data/876437/000087643726000006/a123125exhibit99q42025er.htm"
+    },
+    {
+      "id": "proxy-2026",
+      "title": "Proxy statement filed 2026-03-20 (DEF 14A)",
+      "form": "DEF 14A",
+      "filed": "2026-03-20",
+      "url": "https://www.sec.gov/Archives/edgar/data/876437/000087643726000013/mtg-20260319.htm"
+    },
+    {
+      "id": "proxy-2022",
+      "title": "Proxy statement filed 2022-03-25 (DEF 14A)",
+      "form": "DEF 14A",
+      "filed": "2022-03-25",
+      "url": "https://www.sec.gov/Archives/edgar/data/876437/000087643722000021/a2022defproxystatement.htm"
+    }
+  ],
+  "verification": {
+    "checkedAt": "2026-12-21",
+    "packBuiltAt": "2026-12-21T00:43:24.957Z",
+    "quotes": 63,
+    "exact": 63,
+    "approximate": 0,
+    "ocr": 0,
+    "unchecked": 0,
+    "facts": 9
+  }
+}
