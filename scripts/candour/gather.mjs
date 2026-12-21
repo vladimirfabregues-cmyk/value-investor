@@ -66,7 +66,7 @@ const CACHE = join(ROOT, ".candour-cache");
 const UA = process.env.SEC_USER_AGENT?.trim() || "ValueDesk research@valuedeskapp.com";
 const YEARS_OF_ANNUAL_REPORTS = 6;
 /** Bump when text extraction changes, so packs built the old way are rebuilt, not reused. */
-const PACK_FORMAT = 3;
+const PACK_FORMAT = 4;
 /** A pack this recent is reused rather than downloaded again, unless --refresh is given. */
 const REUSE_PACK_FOR = 24 * 3_600_000;
 /** Garbled PDF pages are read by OCR among the first pages only, where the letter is: the rest is the 10-K, in the pack as HTML. */

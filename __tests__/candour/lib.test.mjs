@@ -272,6 +272,17 @@ describe("PDF text repairs", () => {
     expect(garbledPage("A M E R I C A N C O A S T A L I N S U R A N C E C O R P O R A T I O N 2 0 2 3 A N N U A L R E P O R T ".repeat(2))).toBe(false);
   });
 
+  it("catches a page that reads well except for the lines set in a font without a character map", () => {
+    // Lines of a 2025 shareholder letter: most came out fine, one in six did not.
+    const good = "During 2025, American Coastal continued to demonstrate that we are a unique, high-performing specialty underwriter";
+    const bad = ["8œi ›£ [Ì Ƃ 3 ˆÃ Õ ̃}iÀÜÀˆÌˆ ̃} «ÀœwÌ[iˆˆÌÞ° Ƃ“iÀˆs[ ̃ œ[ÃÌ[ 3 ̃ÃÕÀ[ ̃si œ“«[ ̃Þ", "ad chrsqhatsdc dpt`kkx `lnmf ntq dloknxddr+ dwbktchmf ntq m`ldc dwdbtshud neƂbdqr+ hm sgd"];
+    const page = [good, good, bad[0], good, good, good, good, bad[1], good, good, good, good].join("\n");
+    expect(garbledPage(page)).toBe(true);
+    // One odd line, accented names or short labels whose letters pair unusually do not make a page garbled.
+    expect(garbledPage([good, good, bad[0], good, good, good, good, good, good, good, good, good].join("\n"))).toBe(false);
+    expect(garbledPage(Array(12).fill("PassportCard/DavidShield | 170.0 | 5.7 | Société Générale and Zürich Re | 150.0").join("\n"))).toBe(false);
+  });
+
   it("writes page lists as ranges", () => {
     expect(pageRanges([3, 4, 5, 9, 11, 12])).toBe("3-5, 9, 11-12");
   });

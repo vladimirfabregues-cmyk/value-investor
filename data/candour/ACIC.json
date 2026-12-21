@@ -1,0 +1,553 @@
+{
+  "schemaVersion": 1,
+  "ticker": "ACIC",
+  "company": "AMERICAN COASTAL INSURANCE Corp",
+  "coverage": "SEC_FILINGS",
+  "assessedAt": "2026-12-20",
+  "latestAnnualReport": "10k-2025",
+  "headline": "Owner-minded letters that explain the insurance cycle but give few figures and never state 2022's $470 million loss; a 2022 profit promise badly missed; steady reporting; return-based pay that adds back hurricane losses; a simple but hurricane-exposed Florida business.",
+  "answers": {
+    "letter": {
+      "verdict": "PARTLY",
+      "summary": "The letters come from the chief executive (Dan Peed for 2022 and 2023, Brad Martz for 2024 and 2025) and run one to two pages. The 2025 letter reads most like a note to partners: it explains the soft and hard phases of the insurance cycle, says 'a lack of hurricane activity' helped drive the year's earnings growth, shows what three Milton-sized hurricanes would have cost, and promises to put the bottom line ahead of the top line. But the letters are thin on the figures that matter: none gives book value per share or any other per-share figure, the 2025 letter omits the year's actual profit, combined ratio and return on equity, and the 2023 letter contains no financial figures at all. The 2024 letter's headline '57.4% return on beginning equity' is the figure the 2026 proxy reports as 2024 Core ROBE, a non-GAAP measure that adds back named-storm losses, and the letter does not say so.",
+      "evidence": [
+        {
+          "doc": "ars-2025",
+          "quote": "During 2025, American Coastal continued to demonstrate that we are a unique, high-performing specialty underwriter capable of producing strong returns on capital. A lack of hurricane activity helped drive earnings growth year-over-year.",
+          "page": 2,
+          "match": "ocr"
+        },
+        {
+          "doc": "ars-2025",
+          "quote": "As disclosed in this Annual Report, ACIC’s business is cyclical, characterized by periods of increased competition on price, terms and conditions, and excess underwriting capacity, or “soft” markets, followed by periods of increasing premium rates and shortages of underwriting capacity, or “hard” markets.",
+          "page": 2,
+          "match": "ocr"
+        },
+        {
+          "doc": "ars-2025",
+          "quote": "However, if 2025 had seen three landfalling hurricanes in Florida of similar size to Hurricane Milton in 2024, our 2025 pre-tax earnings would have only seen a reduction to $91 million (resulting a 29% risk-adjusted return on beginning equity), illustrating that catastrophe losses are expected to be earnings events, not capital events",
+          "page": 2,
+          "match": "ocr"
+        },
+        {
+          "doc": "ars-2025",
+          "quote": "growth without adequate margin should make shareholders very uncomfortable in an underwriting risk business like ours. We seek to prioritize the bottom line over the top line and that stewardship should optimize our performance over time.",
+          "page": 2,
+          "match": "ocr"
+        },
+        {
+          "doc": "ars-2024",
+          "quote": "ACIC produced an exceptional 57.4% return on beginning equity and a 34% return on average equity during 2024.",
+          "page": 2
+        },
+        {
+          "doc": "proxy-2026",
+          "quote": "Core Income After-Tax Return on Equity (“Core ROBE”), which is a non-GAAP financial measure that is computed by dividing core income by the Company’s beginning stockholders’ equity for the period. Core income (loss) is computed by adding amortization, net of tax, and current accident year net incurred losses and loss adjustment expenses resulting from named and numbered storms",
+          "page": 47
+        }
+      ]
+    },
+    "mistakes": {
+      "verdict": "PARTLY",
+      "summary": "For 2022 the filings record a $469.9 million net loss that left stockholders' equity at minus $182.0 million, the failure of the personal-lines subsidiary UPC and a share price below Nasdaq's $1 minimum; in 2023 a control failure understated first-quarter net income by $6.4 million and led to a restatement. The 2022 letter does recount UPC's failure with some figures, including Hurricane Ian's gross loss estimate rising from $1 billion to $1.54 billion and the conclusion that UPC was insolvent. But it opens with commercial earnings of $79 million 'excluding Hurricane Ian', never gives the net loss, the deficit or the share price, and, like the later letters, calls no decision a mistake. The 2023 letter does not mention the restatement or the control failure behind it, while the 2024 letter is franker about its own year, putting a $23 million rise in losses down to an active hurricane season.",
+      "evidence": [
+        {
+          "doc": "10k-2022",
+          "quote": "Net loss attributable to UIHC for the year ended December 31, 2022 increased by $411,936,000 to $469,855,000, compared to $57,919,000 for the year ended December 31, 2021.",
+          "page": 39
+        },
+        {
+          "doc": "nasdaq-2022",
+          "quote": "based on the closing bid price of the Company's common stock for the last 30 consecutive business days, the Company no longer complies with the minimum bid price requirement for continued listing on The Nasdaq Global Market. Nasdaq Listing Rule 5450(a)(1) requires listed securities to maintain a minimum bid price of $1.00 per share",
+          "page": 2
+        },
+        {
+          "doc": "10k-2023",
+          "quote": "management’s review control did not detect an error in the accounting related to the recording of the discontinued operations and as a result, net income was understated by $6.4 million. The Company restated its consolidated interim financial statements as of and for the three months ended March 31, 2023 to reflect the correction of this error.",
+          "page": 113
+        },
+        {
+          "doc": "ars-2022",
+          "quote": "UIHC experienced tremendous adversity and change in 2022 along with a stark reminder that the property insurance market is hard, both literally and figuratively. Our commercial lines segment continued to gain strength and underwriting profit momentum by earning over $79 million before income taxes excluding Hurricane Ian.",
+          "page": 2,
+          "match": "ocr"
+        },
+        {
+          "doc": "ars-2022",
+          "quote": "a loss reserve analysis completed in January 2023 by the Company’s independent actuarial firm concluded ultimate gross losses from Hurricane Ian should increase from our initial estimate of $1 billion to approximately $1.54 billion. Given the decision to strengthen loss reserves related to Hurricane Ian as of December 31, 2022, we concluded that UPC was insolvent",
+          "page": 2,
+          "match": "ocr"
+        },
+        {
+          "doc": "ars-2024",
+          "quote": "American Coastal had a phenomenal year in 2024 with pre-tax income of $102 million, up 6% compared to 2023, despite net loss & LAE incurred increasing $23 million due to an active named windstorm season headlined by Hurricanes Debby, Helene, and Milton.",
+          "page": 2
+        }
+      ]
+    },
+    "promises": {
+      "verdict": "PARTLY",
+      "summary": "The checkable commitments from 2021 to 2023 are in the 10-Ks, the February 2022 results release and the 2022 letter; of the six checked below, three were kept, two missed and one met only on paper. The release promised 'a return to underwriting profitability in 2022 and target returns on equity in 2023': instead 2022 ended with a $469.9 million net loss after Hurricane Ian exhausted the personal-lines reinsurance, and 2023's high return came largely from a $238.4 million gain on disposing of UPC, 'driven by the negative equity position of UPC', with book value per share at $3.61 against $7.20 at end-2021. The $0.06 quarterly dividend the 2020 10-K expected for 2021 was paid, but the one the 2021 10-K expected for 2022 stopped after the first quarter. The 2022 letter's expectations came true, with continuing operations earning $85.2 million, $76.3 million and $106.8 million in 2023 to 2025 and Interboro sold on April 1, 2025, but no later letter looks back at the 2022 misses.",
+      "evidence": [
+        {
+          "doc": "results-2021",
+          "quote": "Going forward, we plan to continue our focus on underwriting execution including rate increases, risk selection and exposure management, all expected to drive a return to underwriting profitability in 2022 and target returns on equity in 2023.",
+          "page": 2
+        },
+        {
+          "doc": "10k-2022",
+          "quote": "The increase in net losses was primarily driven by an increase in loss & LAE expense for the year, as a result of Hurricane Ian making landfall in Florida as a category four hurricane and exhausting our personal lines reinsurance coverage for the event.",
+          "page": 39
+        },
+        {
+          "doc": "10k-2023",
+          "quote": "As of February 28, 2023, the Company completed the disposal of its former subsidiary, UPC. This divestiture resulted in a gain of $238,440,000 for the year ended December 31, 2023. This gain was driven by the negative equity position of UPC.",
+          "page": 73
+        },
+        {
+          "doc": "10k-2022",
+          "quote": "During 2022, we paid a dividend of $0.06 per share of our common stock during the first quarter. While we did not pay a dividend during any other period in 2022, any future dividend payments will be at the discretion of our Board of Directors",
+          "page": 32
+        },
+        {
+          "doc": "ars-2022",
+          "quote": "ACIC remains extremely well positioned with its #1 market share of the Florida condominium association admitted marketplace to deliver significant improvement to UIHC’s financial results in 2023 and beyond.",
+          "page": 2,
+          "match": "ocr"
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "Forza’s application to acquire IIC was approved by the New York Department of Financial Services (“NYDFS”) on February 13, 2025, and the sale closed on April 1, 2025. The Company received cash proceeds totaling $25,679,000 from the sale resulting in a loss on disposal of $247,000, net of tax impacts.",
+          "page": 5
+        }
+      ]
+    },
+    "consistency": {
+      "verdict": "YES",
+      "summary": "Segments changed twice, each time with the business and with an explanation: the 2021 10-K split the single segment into personal and commercial lines because management had begun allocating capital differently (the XBRL shows 2020 on the new basis), UPC's results were moved to discontinued operations for all periods once it left the group, and from 2024 the 10-K reports one commercial segment because Interboro (IIC) was being sold. The results releases for 2021 and 2025 carry the same headline set (premiums written and earned, net and core income per share, book value per share, return on equity and core return on equity, combined and underlying combined ratios, and the ceding ratio), with core income defined the same way and reconciled to GAAP. When the 2025 10-K changed its expense presentation to match peers, it said so and recast 2023. The letters, by contrast, pick different figures each year and keep no standing scorecard.",
+      "evidence": [
+        {
+          "doc": "10k-2021",
+          "quote": "Based on the outlined events that have taken place in 2021, and the fact that our CODM is now analyzing information and allocating capital and resources differently than in prior years, we believe that it is appropriate to present our commercial lines and personal lines business as two segments moving forward.",
+          "page": 71
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "the results of UPC and activities related directly to supporting the business conducted by UPC are classified as discontinued operations for all periods presented. This activity was included in our personal lines operating segment in previous filings.",
+          "page": 63
+        },
+        {
+          "doc": "10k-2024",
+          "quote": "As described in Note 1, as a result of entering into definitive agreements to sell IIC, we now disclose one reportable operating segment, which consists of our commercial lines business.",
+          "page": 62
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "This was done in an effort to align more closely with our peer group for comparability. Accordingly, we have recast our Consolidated Statements of Comprehensive Income for the year ended December 31, 2023 to align with this format.",
+          "page": 30
+        },
+        {
+          "doc": "results-2021",
+          "quote": "Core income (loss), and core income (loss) per diluted share, both of which are measures that are not based on GAAP, are reconciled above to net income (loss) and net income (loss) per diluted share, respectively, the most directly comparable GAAP measures.",
+          "page": 1
+        },
+        {
+          "doc": "results-2025",
+          "quote": "Core income and core income per diluted share, both of which are measures that are not based on generally accepted accounting principles (“GAAP”), are reconciled above to net income and net income per diluted share, respectively, the most directly comparable GAAP measures.",
+          "page": 1
+        }
+      ]
+    },
+    "pay": {
+      "verdict": "PARTLY",
+      "summary": "The 2025 annual bonus rests 35% on the GAAP combined ratio, 35% on core after-tax return on equity and 30% on individual performance, and long-term performance shares vest one tranche a year on GAAP return on average equity against peers. These are return and underwriting-margin measures rather than size, but the bonus return measure adds back losses from named storms, the main recurring cost of a Florida property insurer, the performance shares are judged one year at a time, and nothing uses book value per share. The 2021 plan was weaker: it weighted personal-lines rate increases equally with that return measure, and for a year with a $57.9 million net loss it still paid for above-target rate increases and above-target individual ratings while the return measure missed. Disclosure is clear and the extras modest: the proxy reports no related-person transaction since 2024 other than arrangements from the 2017 AmCo merger, 'All Other Compensation' lists only the 401(k) match, life insurance, health-savings contributions, dividends on awards and retention payments, and the pay-versus-performance table shows chief executive pay of $2.81 million for 2025 against $211,150 for 2024.",
+      "evidence": [
+        {
+          "doc": "proxy-2026",
+          "quote": "Financial Goals: Represent 70% of target award value equally weighted between the combined ratio and core income after-tax return on equity; Individual Qualitative Performance: Represents 30% of target award value.",
+          "page": 29
+        },
+        {
+          "doc": "proxy-2026",
+          "quote": "For the purposes of incentive compensation goal calculations, the core income after tax return on equity shall be further adjusted to remove the after-tax effect of losses from named or numbered tropical windstorms as designated by the National Hurricane Center and earthquakes.",
+          "page": 29
+        },
+        {
+          "doc": "proxy-2026",
+          "quote": "Each PSU grant consists of three annual tranches that individually are eligible to vest based on the applicable year's performance against target. For the fiscal 2025 PSUs, the Committee utilized the Company's GAAP Return on Average Equity (“GAAP ROAE”) versus that of its peers as the performance metric.",
+          "page": 30
+        },
+        {
+          "doc": "proxy-2022",
+          "quote": "Fiscal 2021 rate increases were approximately 11.5%, 5.5% above target rate increases. Fiscal 2021 core income after-tax return on equity was 23.3% below target. The Committee also determined, in consultation with independent consultant Pay Governance LLC, that each of the NEO's individual performance warranted above-target payment of the qualitative metric",
+          "page": 28
+        },
+        {
+          "doc": "proxy-2026",
+          "quote": "Since January 1, 2024, we have not been a participant in any related person transaction within the meaning of Item 404(a) of Regulation S-K, other than as follows. On April 3, 2017, we acquired AmCo through a series of mergers",
+          "page": 52
+        },
+        {
+          "doc": "proxy-2026",
+          "quote": "Represents Company match under our 401(k) plan, group term life insurance, employer contributions to health savings accounts, the value of all dividends, including dividend equivalent units (DEUs), the value of incremental DEUs earned on PSU tranches vested at 150% during 2025, and dividends paid on unvested shares of restricted stock awards, and retention agreement payments.",
+          "page": 36
+        }
+      ]
+    },
+    "business": {
+      "verdict": "YES",
+      "summary": "The 10-K makes the economics plain: one segment writing commercial property insurance for condominium associations, apartments and assisted-living facilities in Florida, with the condo book coming entirely through AmRisc, an unaffiliated agency with an exclusive Florida agreement. Profit turns on pricing, hurricanes and reinsurance: reinsurers took $341 million of the $648 million of premiums earned in 2025 (XBRL), and the catastrophe programme is sized to about a 1-in-203-year storm on blended models. What cannot be known in advance is the tail and the cycle (the next hurricane season, reinsurance prices, how far rates fall as the market softens), and the 2025 letter adds a move into excess and surplus lines nationwide through fronting carriers. Whether that lies within a reader's circle of competence is for the reader to decide.",
+      "evidence": [
+        {
+          "doc": "10k-2025",
+          "quote": "We provide commercial multi-peril property insurance for residential condominium associations, apartments and assisted living facilities in Florida. We include coverage to policyholders for loss or damage to buildings, inventory or equipment caused by covered causes of loss such as fire, wind, hail, water, theft and vandalism.",
+          "page": 6
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "Our condominium policies are marketed and distributed by AmRisc through a network of independent agencies managed by AmRisc that specialize in commercial residential insurance. AmRisc is an unaffiliated third party and represents 100% of our condominium revenue based on our exclusive agreement in Florida.",
+          "page": 6
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "AmCoastal’s program provides sufficient coverage for approximately a 1-in-203-year return period, indicating that the probability of a single occurrence exceeding protection purchased is roughly 0.5% estimated by blending the AIR 10, AIR 11.5, RMS 22 and RMS 23 catastrophe models",
+          "page": 36
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "During the year ended December 31, 2025, no named storms made landfall in our geographic footprint.",
+          "page": 30
+        },
+        {
+          "doc": "ars-2025",
+          "quote": "Average account premium rate decreases accelerated in 2025, symptomatic of a rapidly softening market in commercial residential property insurance, yet ACIC was able to improve its reinsurance protection each year and earn excellent returns on equity.",
+          "page": 2,
+          "match": "ocr"
+        },
+        {
+          "doc": "ars-2025",
+          "quote": "In lieu of waiting for a new E&S carrier subsidiary to be licensed, capitalized, and rated, we decided to transform this risk to our balance sheet immediately through fronting partners who already have these capabilities.",
+          "page": 3,
+          "match": "ocr"
+        }
+      ]
+    }
+  },
+  "promiseChecks": [
+    {
+      "doc": "10k-2020",
+      "quote": "During 2020, we paid a regular quarterly dividend of $0.06 per share of our common stock. While we expect to continue to pay a regular quarterly dividend of $0.06 per share in 2021",
+      "target": "Keep paying the regular $0.06 quarterly dividend through 2021",
+      "outcome": "KEPT",
+      "actual": "All four $0.06 quarterly dividends were paid in 2021; cash dividends came to $10.35 million.",
+      "actualFacts": [
+        {
+          "concept": "us-gaap:DividendsCommonStockCash",
+          "periodEnd": "2021-12-31",
+          "value": 10350000
+        }
+      ],
+      "actualEvidence": [
+        {
+          "doc": "10k-2021",
+          "quote": "During 2021, we paid a regular quarterly dividend of $0.06 per share of our common stock.",
+          "page": 32
+        }
+      ],
+      "madeIn": "2021",
+      "page": 29
+    },
+    {
+      "doc": "10k-2021",
+      "quote": "During 2021, we paid a regular quarterly dividend of $0.06 per share of our common stock. While we expect to continue to pay a regular quarterly dividend of $0.06 per share in 2022",
+      "target": "Keep paying the regular $0.06 quarterly dividend through 2022",
+      "outcome": "MISSED",
+      "actual": "Only the first-quarter dividend was paid, so cash dividends fell from $10.35 million in 2021 to $2.59 million in 2022; the 2022 10-K records the stop without giving a reason. The same 2021 10-K that expected the dividend to continue had valued options granted in the third quarter of 2021 on the assumption that no dividends would be paid in future quarters.",
+      "actualFacts": [
+        {
+          "concept": "us-gaap:DividendsCommonStockCash",
+          "periodEnd": "2021-12-31",
+          "value": 10350000
+        },
+        {
+          "concept": "us-gaap:DividendsCommonStockCash",
+          "periodEnd": "2022-12-31",
+          "value": 2589000
+        }
+      ],
+      "actualEvidence": [
+        {
+          "doc": "10k-2022",
+          "quote": "During 2022, we paid a dividend of $0.06 per share of our common stock during the first quarter. While we did not pay a dividend during any other period in 2022, any future dividend payments will be at the discretion of our Board of Directors",
+          "page": 32
+        },
+        {
+          "doc": "10k-2021",
+          "quote": "The expected annual dividend yield of our options granted in the third quarter of 2021 is based on no dividends being paid in future quarters.",
+          "page": 111
+        }
+      ],
+      "madeIn": "2022",
+      "page": 32
+    },
+    {
+      "doc": "results-2021",
+      "quote": "Going forward, we plan to continue our focus on underwriting execution including rate increases, risk selection and exposure management, all expected to drive a return to underwriting profitability in 2022 and target returns on equity in 2023.",
+      "target": "Return to underwriting profitability in 2022",
+      "outcome": "MISSED",
+      "actual": "2022 ended with a combined ratio of 194.7% and a net loss of $469.9 million after Hurricane Ian exhausted the personal-lines reinsurance, leaving stockholders' equity at minus $182.0 million; even the business that remained once UPC was moved to discontinued operations ran at a 106.2% combined ratio (XBRL, as recast).",
+      "actualFacts": [
+        {
+          "concept": "us-gaap:NetIncomeLoss",
+          "periodEnd": "2022-12-31",
+          "value": -469855000
+        },
+        {
+          "concept": "us-gaap:StockholdersEquity",
+          "periodEnd": "2022-12-31",
+          "value": -182039000
+        },
+        {
+          "concept": "us-gaap:CombinedRatio",
+          "periodEnd": "2022-12-31",
+          "value": 1.062
+        }
+      ],
+      "actualEvidence": [
+        {
+          "doc": "10k-2022",
+          "quote": "Consolidated Net Loss Year Ended December 31, 2022 | 2021 | 2020",
+          "page": 37
+        },
+        {
+          "doc": "10k-2022",
+          "quote": "Combined ratio (3)(5) 194.7 | % | 120.3 | % | 126.5 | %",
+          "page": 37
+        },
+        {
+          "doc": "10k-2022",
+          "quote": "The increase in net losses was primarily driven by an increase in loss & LAE expense for the year, as a result of Hurricane Ian making landfall in Florida as a category four hurricane and exhausting our personal lines reinsurance coverage for the event.",
+          "page": 39
+        }
+      ],
+      "madeIn": "2022",
+      "page": 2
+    },
+    {
+      "doc": "results-2021",
+      "quote": "Going forward, we plan to continue our focus on underwriting execution including rate increases, risk selection and exposure management, all expected to drive a return to underwriting profitability in 2022 and target returns on equity in 2023.",
+      "target": "Earn target returns on equity in 2023",
+      "outcome": "PARTLY_KEPT",
+      "actual": "Returns in 2023 were far above any ordinary target (net income of $309.9 million on equity that began the year at minus $182.0 million; the 2026 proxy puts 2023 Core ROBE at 92.2%), but the largest part was a $238.4 million gain on disposing of UPC, driven by UPC's negative equity, and book value per share at end-2023 was $3.61, half the $7.20 of end-2021, when the promise was made.",
+      "actualFacts": [
+        {
+          "concept": "us-gaap:NetIncomeLoss",
+          "periodEnd": "2023-12-31",
+          "value": 309911000
+        },
+        {
+          "concept": "us-gaap:StockholdersEquity",
+          "periodEnd": "2022-12-31",
+          "value": -182039000
+        },
+        {
+          "concept": "keyFigures.bookValuePerShare",
+          "periodEnd": "2021-12-31",
+          "value": 7.2
+        },
+        {
+          "concept": "keyFigures.bookValuePerShare",
+          "periodEnd": "2023-12-31",
+          "value": 3.61
+        }
+      ],
+      "actualEvidence": [
+        {
+          "doc": "10k-2023",
+          "quote": "As of February 28, 2023, the Company completed the disposal of its former subsidiary, UPC. This divestiture resulted in a gain of $238,440,000 for the year ended December 31, 2023. This gain was driven by the negative equity position of UPC.",
+          "page": 73
+        }
+      ],
+      "madeIn": "2022",
+      "page": 2
+    },
+    {
+      "doc": "ars-2022",
+      "quote": "ACIC remains extremely well positioned with its #1 market share of the Florida condominium association admitted marketplace to deliver significant improvement to UIHC’s financial results in 2023 and beyond.",
+      "target": "Significant improvement in results from 2023 onwards",
+      "outcome": "KEPT",
+      "actual": "Income from continuing operations was $85.2 million in 2023, $76.3 million in 2024 and $106.8 million in 2025, after net losses in each year from 2019 to 2022, and the personal-lines losses did not recur: discontinued operations lost $0.6 million in 2024 and earned $42,000 in 2025.",
+      "actualFacts": [
+        {
+          "concept": "us-gaap:IncomeLossFromContinuingOperations",
+          "periodEnd": "2023-12-31",
+          "value": 85204000
+        },
+        {
+          "concept": "us-gaap:IncomeLossFromContinuingOperations",
+          "periodEnd": "2024-12-31",
+          "value": 76319000
+        },
+        {
+          "concept": "us-gaap:IncomeLossFromContinuingOperations",
+          "periodEnd": "2025-12-31",
+          "value": 106795000
+        },
+        {
+          "concept": "us-gaap:DiscontinuedOperationIncomeLossFromDiscontinuedOperationDuringPhaseOutPeriodNetOfTax",
+          "periodEnd": "2024-12-31",
+          "value": -601000
+        },
+        {
+          "concept": "us-gaap:DiscontinuedOperationIncomeLossFromDiscontinuedOperationDuringPhaseOutPeriodNetOfTax",
+          "periodEnd": "2025-12-31",
+          "value": 42000
+        }
+      ],
+      "madeIn": "2023",
+      "page": 2,
+      "match": "ocr"
+    },
+    {
+      "doc": "ars-2022",
+      "quote": "The Company previously announced plans to explore strategic options for IIC and our intent is to divest IIC at the right time and valuation to improve UIHC’s liquidity and complete our exit from the personal lines business.",
+      "target": "Sell Interboro (IIC) and complete the exit from personal lines",
+      "outcome": "KEPT",
+      "actual": "The sale to Forza closed on April 1, 2025, two years after the letter, for cash of $25.7 million and an after-tax loss on disposal of $247,000, leaving a single commercial segment.",
+      "actualEvidence": [
+        {
+          "doc": "10k-2025",
+          "quote": "Forza’s application to acquire IIC was approved by the New York Department of Financial Services (“NYDFS”) on February 13, 2025, and the sale closed on April 1, 2025. The Company received cash proceeds totaling $25,679,000 from the sale resulting in a loss on disposal of $247,000, net of tax impacts.",
+          "page": 5
+        }
+      ],
+      "madeIn": "2023",
+      "page": 2,
+      "match": "ocr"
+    }
+  ],
+  "business": {
+    "howItMakesMoney": [
+      "Condominium associations, apartment owners and assisted-living facilities in Florida pay American Coastal premiums for commercial property insurance against wind, fire, water and other damage, with the condo business coming entirely through AmRisc, an unaffiliated agency with an exclusive Florida agreement.",
+      "Profit is what is left after the reinsurers' share (they took $341 million of the $648 million of premiums earned in 2025), claims and expenses, plus income on invested funds; in 2025, when no named storm made landfall in its territory, net income was $106.8 million.",
+      "The main risk is a severe Florida hurricane season, or a run of storms, that exceeds a reinsurance programme sized to about a 1-in-203-year event or makes reinsurance dearer, together with a softening market in which rates fall faster than costs."
+    ],
+    "toUnderstand": [
+      "How Florida hurricane frequency and severity turn into retained losses, and how far to trust the blended catastrophe models behind a reinsurance programme sized to roughly a 1-in-203-year storm.",
+      "How reinsurance prices and terms, which absorbed about half of gross earned premiums in 2025, move profits, and what happens when protection runs out, as it did for the former personal-lines subsidiary UPC after Hurricane Ian in 2022.",
+      "Where the Florida commercial property cycle stands: average rates fell faster in 2025 as the market softened, and how much premium the company will give up to protect its margins.",
+      "The dependence on AmRisc, an unaffiliated managing general agent that produces 100% of the condo business under an exclusive agreement.",
+      "Whether taking on part of AmRisc's nationwide excess and surplus lines book through fronting carriers, ahead of an E&S company of its own, can earn the margins of the Florida condo book."
+    ]
+  },
+  "documents": [
+    {
+      "id": "ars-2025",
+      "title": "Annual report to shareholders for fiscal 2025 (ARS)",
+      "form": "ARS",
+      "filed": "2026-04-01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1401521/000140152126000024/2025_glossy_annual_repor.pdf"
+    },
+    {
+      "id": "ars-2024",
+      "title": "Annual report to shareholders for fiscal 2024 (ARS)",
+      "form": "ARS",
+      "filed": "2025-04-02",
+      "url": "https://www.sec.gov/Archives/edgar/data/1401521/000140152125000045/acic2024annualreport.htm"
+    },
+    {
+      "id": "proxy-2026",
+      "title": "Proxy statement filed 2026-04-01 (DEF 14A)",
+      "form": "DEF 14A",
+      "filed": "2026-04-01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1401521/000140152126000023/acic-20260401.htm"
+    },
+    {
+      "id": "10k-2022",
+      "title": "10-K annual report for the year to 2022-12-31",
+      "form": "10-K",
+      "filed": "2023-04-17",
+      "url": "https://www.sec.gov/Archives/edgar/data/1401521/000140152123000023/uihc-20221231.htm"
+    },
+    {
+      "id": "nasdaq-2022",
+      "title": "8-K of 2022-10-18: Nasdaq listing notice (Item 3.01)",
+      "form": "8-K",
+      "filed": "2022-10-18",
+      "url": "https://www.sec.gov/Archives/edgar/data/1401521/000140152122000114/uihc-20221017.htm"
+    },
+    {
+      "id": "10k-2023",
+      "title": "10-K annual report for the year to 2023-12-31",
+      "form": "10-K",
+      "filed": "2024-03-15",
+      "url": "https://www.sec.gov/Archives/edgar/data/1401521/000140152124000024/uihc-20231231.htm"
+    },
+    {
+      "id": "ars-2022",
+      "title": "Annual report to shareholders for fiscal 2022 (ARS)",
+      "form": "ARS",
+      "filed": "2023-04-21",
+      "url": "https://www.sec.gov/Archives/edgar/data/1401521/000140152123000040/uihc2022annualreport.pdf"
+    },
+    {
+      "id": "results-2021",
+      "title": "Full-year 2021 results release (8-K exhibit EX-99.1)",
+      "form": "EX-99.1",
+      "filed": "2022-02-23",
+      "url": "https://www.sec.gov/Archives/edgar/data/1401521/000140152122000006/exh991er31dec21.htm"
+    },
+    {
+      "id": "10k-2025",
+      "title": "10-K annual report for the year to 2025-12-31",
+      "form": "10-K",
+      "filed": "2026-03-09",
+      "url": "https://www.sec.gov/Archives/edgar/data/1401521/000140152126000015/acic-20251231.htm"
+    },
+    {
+      "id": "10k-2021",
+      "title": "10-K annual report for the year to 2021-12-31",
+      "form": "10-K",
+      "filed": "2022-03-15",
+      "url": "https://www.sec.gov/Archives/edgar/data/1401521/000140152122000010/uihc-20211231.htm"
+    },
+    {
+      "id": "10k-2024",
+      "title": "10-K annual report for the year to 2024-12-31",
+      "form": "10-K",
+      "filed": "2025-03-10",
+      "url": "https://www.sec.gov/Archives/edgar/data/1401521/000140152125000032/acic-20241231.htm"
+    },
+    {
+      "id": "results-2025",
+      "title": "Full-year 2025 results release (8-K exhibit EX-99.1)",
+      "form": "EX-99.1",
+      "filed": "2026-02-19",
+      "url": "https://www.sec.gov/Archives/edgar/data/1401521/000140152126000008/acic-ex99_1.htm"
+    },
+    {
+      "id": "proxy-2022",
+      "title": "Proxy statement filed 2022-03-21 (DEF 14A)",
+      "form": "DEF 14A",
+      "filed": "2022-03-21",
+      "url": "https://www.sec.gov/Archives/edgar/data/1401521/000140152122000020/uihcproxy2022.htm"
+    },
+    {
+      "id": "10k-2020",
+      "title": "10-K annual report for the year to 2020-12-31",
+      "form": "10-K",
+      "filed": "2021-03-09",
+      "url": "https://www.sec.gov/Archives/edgar/data/1401521/000140152121000013/uihc-20201231.htm"
+    }
+  ],
+  "verification": {
+    "checkedAt": "2026-12-21",
+    "packBuiltAt": "2026-12-21T00:00:44.439Z",
+    "quotes": 50,
+    "exact": 39,
+    "approximate": 0,
+    "ocr": 11,
+    "unchecked": 0,
+    "facts": 15
+  }
+}

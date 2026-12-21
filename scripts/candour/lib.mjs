@@ -236,25 +236,68 @@ function soupShare(tokens) {
   return soup / tokens.length;
 }
 
+/** Pairs of adjacent letters within words, lower case. */
+function letterPairs(s) {
+  const pairs = [];
+  for (const w of s.match(/\p{L}{2,}/gu) ?? []) {
+    const lower = w.toLowerCase();
+    for (let i = 0; i < lower.length - 1; i++) pairs.push(lower.slice(i, i + 2));
+  }
+  return pairs;
+}
+
+/** Characters from U+0080 to U+036F that English filings do not use (accented letters and common signs aside), and ‹ ›. */
+const ODD_IN_LINE = /[\u0080-\u036f\u2039\u203a]/u;
+const FINE_IN_LINE = /[éèêëàâäáãåçôöóòõùûüúîïíìñÉÈÊÀÂÇÔÖÜÎÑ°£®©§¶½¼¾×¥¢µ\u00a0]/u;
+
+/**
+ * Whether one line came out garbled: many characters English text never uses
+ * ("8œi ›£ [Ì Ƃ 3 ˆÃ Õ ̃}iÀÜÀˆÌˆ ̃}"), or a long line whose letter pairs are not
+ * English (a font that shifts every letter: "ad chrsqhatsdc dpt`kkx").
+ */
+function garbledLine(line) {
+  if ((line.match(/\S+/g) ?? []).length < 4) return false;
+  const chars = [...line];
+  const letters = chars.filter((c) => /\p{L}/u.test(c)).length;
+  const odd = chars.filter((c) => ODD_IN_LINE.test(c) && !FINE_IN_LINE.test(c)).length;
+  if (letters >= 8 && odd / letters > 0.15) return true;
+  const pairs = letterPairs(line);
+  return pairs.length >= 30 && pairs.filter((p) => TOP_BIGRAMS.has(p)).length / pairs.length < 0.2;
+}
+
+/**
+ * Share of a page's lines (of four words or more) that came out garbled: a
+ * second font without a character map can spoil one line in six of a letter
+ * that otherwise reads well. 0 unless at least two of five or more lines are.
+ */
+function garbledLineShare(page) {
+  const lines = page.split("\n").filter((l) => (l.match(/\S+/g) ?? []).length >= 4);
+  if (lines.length < 5) return 0;
+  const bad = lines.filter(garbledLine).length;
+  return bad >= 2 ? bad / lines.length : 0;
+}
+
 /**
  * Whether a page's text came out garbled (fonts without a character map).
  * In English, prose and table labels alike, about half of all letter pairs
  * are among the fifty commonest; garbled glyphs give 0.07–0.13. Glyphs that
  * came out as digits and symbols are caught by their share of tokens that
- * are neither words nor figures, and pages with hardly any letters by their
- * share of stray symbols.
+ * are neither words nor figures, pages with hardly any letters by their
+ * share of stray symbols, and pages garbled only in part by their share of
+ * garbled lines (a tenth or more: on the 9,500 pages of seven companies'
+ * filings, only the two that lose whole sentences reach it).
  */
 export function garbledPage(page) {
   const tokens = page.match(/\S+/g) ?? [];
   if (tokens.length < 40) return false;
   if (soupShare(tokens) > 0.45) return true;
-  const pairs = [];
-  for (const w of page.match(/\p{L}{2,}/gu) ?? []) {
-    const lower = w.toLowerCase();
-    for (let i = 0; i < lower.length - 1; i++) pairs.push(lower.slice(i, i + 2));
+  const pairs = letterPairs(page);
+  if (pairs.length >= 30) {
+    if (pairs.filter((p) => TOP_BIGRAMS.has(p)).length / pairs.length < 0.25) return true;
+  } else if (tokens.filter((t) => ODD_CHAR.test(t)).length / tokens.length > 0.2) {
+    return true;
   }
-  if (pairs.length >= 30) return pairs.filter((p) => TOP_BIGRAMS.has(p)).length / pairs.length < 0.25;
-  return tokens.filter((t) => ODD_CHAR.test(t)).length / tokens.length > 0.2;
+  return garbledLineShare(page) >= 0.1;
 }
 
 /** 1-based numbers of the garbled pages in text whose pages are separated by \f. */
