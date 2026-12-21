@@ -7,6 +7,12 @@ const ETF_ZONE_URL = process.env.ETF_ZONE_URL ?? "https://etf-comparateur.vercel
 
 const nextConfig: NextConfig = {
   typedRoutes: true,
+  // The management-candour results are read from disk at request time (lib/candour/load.ts),
+  // which file tracing cannot follow: ship the folder with the two functions that read it.
+  outputFileTracingIncludes: {
+    "/value/screen": ["./data/candour/*.json"],
+    "/api/screen/candour": ["./data/candour/*.json"],
+  },
   async rewrites() {
     return [
       { source: "/etf", destination: `${ETF_ZONE_URL}/etf` },

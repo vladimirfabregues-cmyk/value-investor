@@ -6,6 +6,7 @@ import { AlertTriangle, Clock, Download, TrendingUp, TrendingDown, X } from "luc
 
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSeparator, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { CandourStrip, useCandourIndex } from "@/components/screen/candour";
 import { ChecklistDistribution, ChecklistSummary } from "@/components/screen/checklist";
 import { VerdictModal } from "@/components/screen/verdict-modal";
 import { isChecklistFilter, isProfileFilter, OUTCOME_FILTERS, PROFILE_FILTERS, type ChecklistFilter } from "@/lib/checklist/filters";
@@ -308,6 +309,8 @@ function FunnelStage({
 
 export function ScreenView({ initialResults, initialMeta }: ScreenViewProps) {
   const { t, locale } = useTranslation();
+  // Management-candour readings by ticker: only the strong buys that were read.
+  const candour = useCandourIndex();
   const verdictLabel = useVerdictLabel();
   const [activeIndex, setActiveIndex] = useState<ActiveIndex>("RUSSELL2000");
   const [results, setResults] = useState<ScreenResultRecord[]>(initialResults);
@@ -884,6 +887,17 @@ export function ScreenView({ initialResults, initialMeta }: ScreenViewProps) {
                       <ChecklistSummary row={row} />
                     </div>
 
+                    {candour[row.ticker] && (
+                      <div className="mt-1">
+                        <VerdictModal row={row} focus="candour">
+                          {/* Padded to a comfortable tap target; the marks themselves are small. */}
+                          <button type="button" className="cursor-pointer rounded-md py-1.5 pr-2 transition-opacity hover:opacity-80">
+                            <CandourStrip summary={candour[row.ticker]} />
+                          </button>
+                        </VerdictModal>
+                      </div>
+                    )}
+
                     {row.verdictCaps && (
                       <p className="mt-2 text-[11px] leading-4 text-amber-300/90">
                         {t("screen.capped", { list: row.verdictCaps.split(",").map((c) => capLabel(c, t)).join(" · ") })}
@@ -963,6 +977,13 @@ export function ScreenView({ initialResults, initialMeta }: ScreenViewProps) {
                             </VerdictModal>
                           ) : (
                             <ChecklistSummary row={row} />
+                          )}
+                          {candour[row.ticker] && (
+                            <VerdictModal row={row} focus="candour">
+                              <button type="button" className="mt-1 block cursor-pointer rounded-md text-left transition-opacity hover:opacity-80">
+                                <CandourStrip summary={candour[row.ticker]} />
+                              </button>
+                            </VerdictModal>
                           )}
                         </td>
                         <td className="px-4 py-2.5">

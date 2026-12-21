@@ -203,7 +203,7 @@ function loadDetail(ticker: string): Promise<ChecklistDetail | null> {
   return request;
 }
 
-function Disclosure({ title, children }: { title: string; children: React.ReactNode }) {
+export function Disclosure({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <details className="group rounded-xl border border-white/[0.06] bg-white/[0.015]">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-3.5 py-2.5 text-xs font-medium text-foreground/85 [&::-webkit-details-marker]:hidden">

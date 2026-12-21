@@ -2,29 +2,13 @@ import { z } from "zod";
 
 /**
  * Management candour: six questions a Buffett-style reader asks of a company's
- * own reports. The answers are written by the management-candour agent
- * (.claude/agents/management-candour.md) from SEC filings and checked by
- * scripts/candour/verify.mjs: every quote must appear in the filing it cites.
- * They are a reading of the reports, not a calculation, and never feed the
- * screener's score or verdict.
+ * own reports (listed in ./questions.ts). The answers are written by the
+ * management-candour agent (.claude/agents/management-candour.md) from SEC
+ * filings and checked by scripts/candour/verify.mjs: every quote must appear in
+ * the filing it cites. They are a reading of the reports, not a calculation,
+ * and never feed the screener's score or verdict.
  */
-export const CANDOUR_QUESTIONS = [
-  { id: "letter", question: "Does the shareholder letter read as if written to a partner, in plain language?" },
-  { id: "mistakes", question: "Are mistakes named, with figures, as fully as successes?" },
-  { id: "promises", question: "Did the promises made three to five years ago come true?" },
-  { id: "consistency", question: "Are the same performance measures and segments reported year after year?" },
-  {
-    id: "pay",
-    question:
-      "Is pay tied to per-share value and returns on capital rather than size or adjusted profit, and are related-party deals and perks disclosed?",
-  },
-  {
-    id: "business",
-    question: "Can you explain in three sentences how the business makes money, and is it within your circle of competence?",
-  },
-] as const;
-
-export type CandourQuestionId = (typeof CANDOUR_QUESTIONS)[number]["id"];
+export { CANDOUR_QUESTIONS, type CandourQuestionId } from "@/lib/candour/questions";
 
 /** NOT_ENOUGH_EVIDENCE means the filings could not settle it: missing evidence, never a negative. */
 export const CandourVerdict = z.enum(["YES", "PARTLY", "NO", "NOT_ENOUGH_EVIDENCE"]);

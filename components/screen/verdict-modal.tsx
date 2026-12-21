@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { AlertTriangle, ArrowRight, ExternalLink, Loader2 } from "lucide-react";
 
+import { CandourSection, useCandour } from "@/components/screen/candour";
 import { ChecklistChip, ChecklistSection } from "@/components/screen/checklist";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription } from "@/components/ui/dialog";
 import { describeValuationGap } from "@/lib/finance/valuation-gap";
@@ -18,7 +19,7 @@ interface VerdictModalProps {
   row: ScreenResultRecord;
   children: React.ReactNode;
   /** Scroll to this section once the dialog opens (e.g. when opened from the checklist column). */
-  focus?: "checklist";
+  focus?: "checklist" | "candour";
 }
 
 // Verdict styling only; label + summary come from i18n keyed by verdict.
@@ -104,11 +105,14 @@ export function VerdictModal({ row, children, focus }: VerdictModalProps) {
   const [newsLoading, setNewsLoading] = useState(false);
   const [open, setOpen] = useState(false);
   const checklistRef = useRef<HTMLDivElement>(null);
+  const candourRef = useRef<HTMLDivElement>(null);
+  const candour = useCandour(row.ticker);
 
-  // Opened from the checklist column: bring that section into view.
+  // Opened from the checklist column or the candour marks: bring that section into view.
   useEffect(() => {
-    if (!open || focus !== "checklist") return;
-    const timer = setTimeout(() => checklistRef.current?.scrollIntoView({ block: "start", behavior: "smooth" }), 80);
+    if (!open || !focus) return;
+    const section = focus === "candour" ? candourRef : checklistRef;
+    const timer = setTimeout(() => section.current?.scrollIntoView({ block: "start", behavior: "smooth" }), 80);
     return () => clearTimeout(timer);
   }, [open, focus]);
 
@@ -216,6 +220,13 @@ export function VerdictModal({ row, children, focus }: VerdictModalProps) {
           <div ref={checklistRef} className="scroll-mt-4">
             <ChecklistSection row={row} />
           </div>
+
+          {/* ── Management candour: a reading of the company's own reports, beside the checklist and never part of the score ── */}
+          {candour && (
+            <div ref={candourRef} className="scroll-mt-4">
+              <CandourSection ticker={row.ticker} summary={candour} />
+            </div>
+          )}
 
           {/* ── Valuation ratios ── */}
           <div>
