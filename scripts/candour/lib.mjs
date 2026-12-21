@@ -250,13 +250,19 @@ function letterPairs(s) {
 const ODD_IN_LINE = /[\u0080-\u036f\u2039\u203a]/u;
 const FINE_IN_LINE = /[éèêëàâäáãåçôöóòõùûüúîïíìñÉÈÊÀÂÇÔÖÜÎÑ°£®©§¶½¼¾×¥¢µ\u00a0]/u;
 
+/** A word with ~ | { } ^ or ` among its letters ("mzrk~t", "|y|l~sG"): a shifted glyph, never English. */
+const SHIFTED_WORD = /\p{L}[~|{}^`]|[~|{}^`]\p{L}/u;
+
 /**
  * Whether one line came out garbled: many characters English text never uses
- * ("8œi ›£ [Ì Ƃ 3 ˆÃ Õ ̃}iÀÜÀˆÌˆ ̃}"), or a long line whose letter pairs are not
- * English (a font that shifts every letter: "ad chrsqhatsdc dpt`kkx").
+ * ("8œi ›£ [Ì Ƃ 3 ˆÃ Õ ̃}iÀÜÀˆÌˆ ̃}"), words with stray symbols among their
+ * letters ("highFquzlity ~zrnings z|ross mzrk~t"), or a long line whose letter
+ * pairs are not English (a font that shifts every letter: "ad chrsqhatsdc").
  */
 function garbledLine(line) {
-  if ((line.match(/\S+/g) ?? []).length < 4) return false;
+  const tokens = line.match(/\S+/g) ?? [];
+  if (tokens.length < 4) return false;
+  if (tokens.filter((t) => SHIFTED_WORD.test(t)).length >= 2) return true;
   const chars = [...line];
   const letters = chars.filter((c) => /\p{L}/u.test(c)).length;
   const odd = chars.filter((c) => ODD_IN_LINE.test(c) && !FINE_IN_LINE.test(c)).length;

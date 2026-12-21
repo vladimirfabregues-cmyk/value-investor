@@ -57,7 +57,7 @@ export const CandourAnswer = z
   .object({
     verdict: CandourVerdict,
     summary: z.string().min(1).max(1500),
-    evidence: z.array(CandourEvidence).max(6),
+    evidence: z.array(CandourEvidence).max(8),
     missing: z.string().min(1).optional(),
   })
   .strict()

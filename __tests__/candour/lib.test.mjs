@@ -278,6 +278,9 @@ describe("PDF text repairs", () => {
     const bad = ["8œi ›£ [Ì Ƃ 3 ˆÃ Õ ̃}iÀÜÀˆÌˆ ̃} «ÀœwÌ[iˆˆÌÞ° Ƃ“iÀˆs[ ̃ œ[ÃÌ[ 3 ̃ÃÕÀ[ ̃si œ“«[ ̃Þ", "ad chrsqhatsdc dpt`kkx `lnmf ntq dloknxddr+ dwbktchmf ntq m`ldc dwdbtshud neƂbdqr+ hm sgd"];
     const page = [good, good, bad[0], good, good, good, good, bad[1], good, good, good, good].join("\n");
     expect(garbledPage(page)).toBe(true);
+    // Letters swapped for ASCII symbols, from another 2025 letter, are caught too.
+    const shifted = "highFquzlity ~zrnings z|ross mzrk~t |y|l~sG and to our shzr~hol}~rsG";
+    expect(garbledPage([good, shifted, good, good, good, good, shifted, good, good, good, good, good].join("\n"))).toBe(true);
     // One odd line, accented names or short labels whose letters pair unusually do not make a page garbled.
     expect(garbledPage([good, good, bad[0], good, good, good, good, good, good, good, good, good].join("\n"))).toBe(false);
     expect(garbledPage(Array(12).fill("PassportCard/DavidShield | 170.0 | 5.7 | Société Générale and Zürich Re | 150.0").join("\n"))).toBe(false);

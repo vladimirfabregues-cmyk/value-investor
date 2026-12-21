@@ -1,0 +1,507 @@
+{
+  "schemaVersion": 1,
+  "ticker": "ESNT",
+  "company": "Essent Group Ltd.",
+  "coverage": "SEC_FILINGS",
+  "assessedAt": "2026-12-21",
+  "latestAnnualReport": "10k-2025",
+  "headline": "Steady GAAP-only reporting and kept commitments, but upbeat letters that skip setbacks such as 2022's $433 million unrealized investment loss, and a pay record that includes dropping the performance test from the 2019 and 2020 awards.",
+  "answers": {
+    "letter": {
+      "verdict": "PARTLY",
+      "summary": "Mark Casale, chairman and chief executive, writes to shareholders each year and explains the economics in terms a non-specialist can follow: credit performance as the main driver of results, how investment yield feeds return on equity, and growth in book value per share as the measure of success, all in GAAP figures with no adjusted earnings. But the letters read more like polished corporate communications than a report to partners: the tone is uniformly upbeat ('strong financial results'), stock phrases and ESG paragraphs take space, and terms such as the 'PMIERs sufficiency ratio' go unexplained. The 2025 letter, the shortest of the four at 1,309 words, is the most promotional and drops the year-on-year earnings comparison that the three earlier letters gave.",
+      "evidence": [
+        {
+          "doc": "ars-2024",
+          "quote": "With an MI franchise levered to the economy and housing, credit performance remains the primary driver of our results.",
+          "page": 2
+        },
+        {
+          "doc": "ars-2022",
+          "quote": "Every 1 point increase in the investment yield translates to roughly a 1 point increase in return on equity (ROE).",
+          "page": 2
+        },
+        {
+          "doc": "ars-2025",
+          "quote": "We continue to believe that long-term success is best measured by growth in book value per share.",
+          "page": 4
+        },
+        {
+          "doc": "ars-2024",
+          "quote": "I am pleased to report that Essent delivered strong financial results in 2024.",
+          "page": 2
+        },
+        {
+          "doc": "ars-2025",
+          "quote": "We ended the year with a robust capital position, including GAAP equity of $5.8 billion, a PMIERs sufficiency ratio of 169%, and 98% of mortgage insurance in force (IIF) subject to some form of reinsurance.",
+          "page": 2
+        },
+        {
+          "doc": "ars-2025",
+          "quote": "our priorities remain clear: to maintain the strength of our core business, to return capital to shareholders in a value-accretive fashion, to invest prudently in complementary opportunities, and to continue creating durable value for our customers, employees, and shareholders.",
+          "page": 2
+        }
+      ]
+    },
+    "mistakes": {
+      "verdict": "PARTLY",
+      "summary": "The letters give some unfavourable figures: the 2023 letter reminds readers that 2022 profit included a $175 million reserve release, and the 2024 letter reports the default rate rising to 2.27% from 1.80% and says why. But no letter admits a misjudgement, and the larger setbacks are left out or dressed up. The 2022 letter calls higher rates 'a tailwind' for the investment portfolio yet never mentions the $433.5 million after-tax unrealized investment loss recorded in XBRL that held growth in book value per share, its own yardstick, to 7.0%; the 2025 letter never says net income fell from $729.4 million to $690.0 million or that the provision for losses rose from $81.2 million to $149.3 million, though its highlights do show a higher combined ratio. The title business is a 'modest pre-tax loss', with no figure, in 2024 and 'meaningful progress' in 2025, a year in which the 10-K records falling title premiums.",
+      "evidence": [
+        {
+          "doc": "ars-2023",
+          "quote": "As a reminder, our financial results for 2022 included a loss provision benefit of $175 million as a result of favorable development primarily from cures of defaults from the COVID era.",
+          "page": 2
+        },
+        {
+          "doc": "ars-2024",
+          "quote": "Our MI portfolio default rate ended 2024 at 2.27% compared to 1.80% at the end of 2023, reflecting the aging of our IIF and normalization of credit performance.",
+          "page": 2
+        },
+        {
+          "doc": "ars-2022",
+          "quote": "Higher rates are also a tailwind for our ~$5 billion investment portfolio.",
+          "page": 2
+        },
+        {
+          "doc": "ars-2024",
+          "quote": "Essent Title incurred a modest pre-tax loss in a challenging operating environment with elevated mortgage rates and limited origination volume.",
+          "page": 3
+        },
+        {
+          "doc": "ars-2025",
+          "quote": "Our title insurance operations made meaningful progress in 2025 as we continued to strengthen operational capabilities and pursue new avenues for growth.",
+          "page": 4
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "Net premiums earned in 2025 decreased compared to 2024 as a result of a decline in title insurance policies issued.",
+          "page": 76
+        }
+      ]
+    },
+    "promises": {
+      "verdict": "YES",
+      "summary": "Management publishes no return or growth targets, which is no failing, so the checkable commitments from 2022 and 2023 are modest, and they were kept. The 2022 letter's plan to review the dividend annually was followed by an increase every year (to $0.35 a quarter by February 2026), the title acquisition it announced closed in July 2023 for $93 million, the 2022 proxy's pledge not to alter performance conditions on awards already granted has held, and the warnings in the 10-K filed in February 2022 that loss provisions would rise and the average premium rate would fall both came true. The larger hope, that title insurance would become 'a complementary economic engine', cannot be judged yet because title results are not reported separately, and the 2024 letter expected no material earnings from it in the near term.",
+      "evidence": [
+        {
+          "doc": "ars-2022",
+          "quote": "Moving forward, we plan to review our common dividend annually.",
+          "page": 3
+        },
+        {
+          "doc": "ars-2025",
+          "quote": "In February 2026, we announced a 13% increase in our quarterly dividend to $0.35 per share, reflecting confidence in the durability and stability of our cash flows.",
+          "page": 4
+        },
+        {
+          "doc": "proxy-2022",
+          "quote": "We have heard our investors clearly, and we did not subsequently modify the performance conditions of any inflight equity awards, and we do not intend to modify the performance conditions of inflight equity awards in future years.",
+          "page": 44
+        },
+        {
+          "doc": "ars-2023",
+          "quote": "In July 2023, we closed on the acquisition of a title insurance business for $93 million, which provides a platform for us to leverage our capital, lender network and risk analytics in an adjacent sector with a large addressable market.",
+          "page": 4
+        },
+        {
+          "doc": "ars-2022",
+          "quote": "Title insurance has the potential to be a complementary economic engine to fuel Essent's long-term growth and diversification.",
+          "page": 3
+        },
+        {
+          "doc": "ars-2024",
+          "quote": "While we continue to maintain a long-term view for the title business, given it is levered to rates, we do not expect it to have a material impact on earnings in the near term.",
+          "page": 3
+        }
+      ]
+    },
+    "consistency": {
+      "verdict": "YES",
+      "summary": "Reporting is steady. The 2020 10-K reported a single segment; when third-party reinsurance became a separate Reinsurance segment in the 2025 10-K, the change was explained and prior years recast. The results releases lead with GAAP net income and diluted earnings per share in 2021 and 2025 alike, with no adjusted-earnings measure to reconcile. The only drift is in the letters: the 2025 letter switched without comment from the consolidated combined ratio (35.2% for 2024) to the mortgage-insurance segment's (26.3% for 2024 on the new basis), though because it shows the recast prior year the rise to 32.9% is still plain.",
+      "evidence": [
+        {
+          "doc": "10k-2020",
+          "quote": "The Company operates as a single segment for reporting purposes as substantially all business operations, assets and liabilities relate to the private mortgage insurance business and management reviews operating results for the Company as a whole to make operating decisions and assess performance.",
+          "page": 93
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "To reflect this change, the GSE and other mortgage risk share operating segment is no longer aggregated with mortgage insurance and all third-party reinsurance is now disclosed as a separate reportable segment: Reinsurance. All prior period segment information has been recast to conform to the new segment presentation.",
+          "page": 7
+        },
+        {
+          "doc": "results-2021",
+          "quote": "For the full year 2021, net income was $681.8 million or $6.11 per diluted share, compared to $413.0 million or $3.88 per diluted share for 2020.",
+          "page": 1
+        },
+        {
+          "doc": "results-2025",
+          "quote": "For the full year 2025, net income was $690.0 million or $6.90 per diluted share, compared to $729.4 million or $6.85 per diluted share for 2024.",
+          "page": 1
+        },
+        {
+          "doc": "ars-2024",
+          "quote": "A combined ratio of 35.2%, compared to 27.9% for 2023",
+          "page": 3
+        },
+        {
+          "doc": "ars-2025",
+          "quote": "Mortgage Insurance combined ratio of 32.9%, compared to 26.3% for 2024",
+          "page": 3
+        }
+      ]
+    },
+    "pay": {
+      "verdict": "PARTLY",
+      "summary": "The chief executive's main incentive is a long-term award worth 600% of salary, three-quarters of which vests on three-year growth in book value per share and relative total shareholder return, and the proxy's company-selected measure is growth in book value per share: the right yardstick. The annual bonus is looser, resting on earnings per share, revenue and 'unit economics', with the 2025 targets set at or below what was achieved in 2024. The record also shows the compensation committee removing the book-value condition from the 2019 and 2020 performance awards in February 2021, so they vested with service alone. Related-party dealings are disclosed with amounts (the chief executive's son, a vice president, was paid about $272,000 in 2025), and perks are small: financial planning of $45,000 for the chief executive and the standard 401(k) match.",
+      "evidence": [
+        {
+          "doc": "proxy-2026",
+          "quote": "Mr. Casale—600% of his annual base salary, with 75% of such award being subject to performance- and time-based vesting and 25% being subject to time-based vesting over a three-year period;",
+          "page": 43
+        },
+        {
+          "doc": "proxy-2026",
+          "quote": "The performance-vested restricted common shares and restricted common share units, which were issued at the maximum 200% of target, become earned upon the Company’s achievement of a combination of compounded annual book value per share growth percentage and relative total shareholder return percentage",
+          "page": 43
+        },
+        {
+          "doc": "proxy-2026",
+          "quote": "in February 2025, the Compensation Committee set the target earnings per share, consolidated revenue and group unit economics goals for the year at levels which were equal to, or slightly lower than, the actual earnings per share and group unit economics achieved in 2024",
+          "page": 42
+        },
+        {
+          "doc": "proxy-2022",
+          "quote": "In February 2021, the performance-based share awards granted in 2019 and 2020 to certain members of senior management, including each of our named executive officers, were amended to provide that such awards would no longer be subject to the achievement of the appliable performance metric, compounded annual book value per share growth, and would be subject to only service-based vesting.",
+          "page": 56
+        },
+        {
+          "doc": "proxy-2026",
+          "quote": "Mark Anthony Casale, Jr., the son of Mark A. Casale, our President and Chief Executive Officer, has been employed by us as our Vice President, Corporate Development since April 2024. For 2025, Mark Anthony Casale, Jr. received compensation of approximately $272,000.",
+          "page": 67
+        },
+        {
+          "doc": "proxy-2026",
+          "quote": "The amounts reported in this column for 2025 include: (a) financial planning services fees of $45,000, $4,100, $3,500 and $25,000 paid on behalf of each of Messrs. Casale, Curran and Weinstock and Ms. Gibbons, respectively; and (b) matching 401(k) contributions of $23,500 on behalf of each of Messrs. Casale, Curran, Bhasin and Weinstock and Ms. Gibbons.",
+          "page": 46
+        }
+      ]
+    },
+    "business": {
+      "verdict": "YES",
+      "summary": "The 10-K lays the model out plainly: Fannie Mae and Freddie Mac cannot buy low-down-payment loans without credit protection, private mortgage insurance supplies it, the borrower usually pays, and revenue depends on how long policies stay in force. In 2025 that produced $983.7 million of net premiums and $236.5 million of investment income against a $149.3 million provision for losses. The main risk is just as clear: a weaker economy raises defaults and lowers house prices, and because reserves are set only once a loan is in default, a downturn reaches earnings with a lag. The newest complication is Essent Re's move into property and casualty reinsurance through Lloyd's from 2026, a risk outside mortgage credit.",
+      "evidence": [
+        {
+          "doc": "10k-2025",
+          "quote": "The GSEs are restricted by their charters from purchasing or guaranteeing low down payment loans, defined as loans with less than a 20% down payment, that are not covered by certain credit protections. Private mortgage insurance satisfies the GSEs' credit protection requirements for low down payment loans.",
+          "page": 8
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "Premium payments for primary mortgage insurance coverage are typically made by the borrower.",
+          "page": 10
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "Generally, in each year, most of our mortgage insurance premiums are from policies that have been written in prior years. As a result, the length of time mortgage insurance policies remains in force, which is also generally referred to as persistency, is a significant determinant of our revenues.",
+          "page": 38
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "Deterioration in economic conditions generally increases the likelihood that borrowers will not have sufficient income to pay their mortgages and can also adversely affect housing values, which in turn can decrease the willingness of borrowers with sufficient resources to make mortgage payments when the mortgage balance exceeds the value of the home.",
+          "page": 38
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "However, consistent with industry standards for mortgage insurers, we do not establish loss reserves for future claims on insured loans which are not currently in default.",
+          "page": 84
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "In the fourth quarter of 2025, Essent Re entered the Lloyd's of London market to reinsure certain property and casualty risks beginning in the first quarter of 2026.",
+          "page": 7
+        }
+      ]
+    }
+  },
+  "promiseChecks": [
+    {
+      "doc": "10k-2021",
+      "quote": "As a result, based on historical industry performance, we expect the number of defaults and claims we experience, as well as our provision for losses and loss adjustment expenses (\"LAE\"), to increase as our portfolio seasons.",
+      "target": "Defaults, claims and the loss provision to rise as the young insured book ages",
+      "outcome": "KEPT",
+      "actual": "After a 2022 benefit of $174.7 million, when COVID-era defaults cured, the provision for losses rose from $31.1 million in 2021 to $149.3 million in 2025, claims paid from $5.4 million to $50.8 million, and the default rate from 2.16% at the end of 2021 to 2.50% at the end of 2025.",
+      "actualFacts": [
+        {
+          "concept": "us-gaap:LiabilityForUnpaidClaimsAndClaimsAdjustmentExpenseIncurredClaims1",
+          "periodEnd": "2021-12-31",
+          "value": 31057000
+        },
+        {
+          "concept": "us-gaap:LiabilityForUnpaidClaimsAndClaimsAdjustmentExpenseIncurredClaims1",
+          "periodEnd": "2022-12-31",
+          "value": -174704000
+        },
+        {
+          "concept": "us-gaap:LiabilityForUnpaidClaimsAndClaimsAdjustmentExpenseIncurredClaims1",
+          "periodEnd": "2025-12-31",
+          "value": 149337000
+        },
+        {
+          "concept": "us-gaap:PaymentsForLossesAndLossAdjustmentExpense",
+          "periodEnd": "2021-12-31",
+          "value": 5432000
+        },
+        {
+          "concept": "us-gaap:PaymentsForLossesAndLossAdjustmentExpense",
+          "periodEnd": "2025-12-31",
+          "value": 50846000
+        }
+      ],
+      "actualEvidence": [
+        {
+          "doc": "results-2021",
+          "quote": "The percentage of loans in default as of December 31, 2021 was 2.16%, compared to 2.47% as of September 30, 2021 and 3.93% as of December 31, 2020.",
+          "page": 1
+        },
+        {
+          "doc": "ars-2025",
+          "quote": "Percentage of Mortgage Insurance loans in default were 2.50%, compared to 2.27% at the end of 2024",
+          "page": 3
+        }
+      ],
+      "madeIn": "2022",
+      "page": 65
+    },
+    {
+      "doc": "10k-2021",
+      "quote": "We anticipate that the continued use of third-party reinsurance along with changes to the level of future cancellations of non-refundable single premium policies and mix of IIF will reduce our average net premium rate in future periods.",
+      "target": "Average net premium rate to fall from 0.41% in 2021",
+      "outcome": "KEPT",
+      "actual": "The average net premium rate fell from 0.41% in 2021 to 0.35% in each of 2023, 2024 and 2025.",
+      "actualEvidence": [
+        {
+          "doc": "10k-2021",
+          "quote": "For the years ended December 31, 2021, 2020 and 2019, our average net premium rate was 0.41%, 0.46% and 0.49%, respectively.",
+          "page": 68
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "The average net premium rate was 0.35% for each of the three years ended December 31, 2025.",
+          "page": 70
+        }
+      ],
+      "madeIn": "2022",
+      "page": 68
+    },
+    {
+      "doc": "proxy-2022",
+      "quote": "We have heard our investors clearly, and we did not subsequently modify the performance conditions of any inflight equity awards, and we do not intend to modify the performance conditions of inflight equity awards in future years.",
+      "target": "No further changes to the performance conditions of awards already granted",
+      "outcome": "KEPT",
+      "actual": "No later amendment is disclosed in the 10-Ks for 2022 to 2025 or in the 2026 proxy; the award for 2023-2025 was certified at 193% under its stated grid of book-value growth and relative return, and shareholder support for pay recovered to about 95.7% in 2025.",
+      "actualEvidence": [
+        {
+          "doc": "proxy-2026",
+          "quote": "the Compensation Committee certified in February 2026 that the performance targets for the three-year performance period commencing January 1, 2023 had been achieved at the 193% level.",
+          "page": 36
+        },
+        {
+          "doc": "proxy-2026",
+          "quote": "At our 2025 Annual General Meeting of Shareholders, our “say on pay” proposal resulted in a favorable vote from approximately 95.7% of the shares cast.",
+          "page": 36
+        }
+      ],
+      "madeIn": "2022",
+      "page": 44
+    },
+    {
+      "doc": "ars-2022",
+      "quote": "Moving forward, we plan to review our common dividend annually.",
+      "target": "Review the common dividend every year",
+      "outcome": "KEPT",
+      "actual": "The quarterly dividend was raised each year, to $0.28 for March 2024, $0.31 for March 2025 and $0.35 in February 2026; dividends declared per share rose from $0.86 in 2022 to $1.24 in 2025.",
+      "actualFacts": [
+        {
+          "concept": "us-gaap:CommonStockDividendsPerShareDeclared",
+          "periodEnd": "2022-12-31",
+          "value": 0.86
+        },
+        {
+          "concept": "us-gaap:CommonStockDividendsPerShareDeclared",
+          "periodEnd": "2025-12-31",
+          "value": 1.24
+        }
+      ],
+      "actualEvidence": [
+        {
+          "doc": "ars-2023",
+          "quote": "Our Board approved a 12% increase of Essent’s quarterly dividend to $0.28 per share for March 2024.",
+          "page": 4
+        },
+        {
+          "doc": "ars-2024",
+          "quote": "Our Board approved an 11% increase in Essent’s quarterly dividend to $0.31 per share for March 2025, marking the sixth consecutive year that we have increased our dividend to shareholders.",
+          "page": 4
+        },
+        {
+          "doc": "ars-2025",
+          "quote": "In February 2026, we announced a 13% increase in our quarterly dividend to $0.35 per share, reflecting confidence in the durability and stability of our cash flows.",
+          "page": 4
+        }
+      ],
+      "madeIn": "2023",
+      "page": 3
+    },
+    {
+      "doc": "ars-2022",
+      "quote": "The pending acquisition grants us access to a new line of business and will add a team of seasoned title professionals to Essent.",
+      "target": "Complete the title insurance acquisition announced in February 2023",
+      "outcome": "KEPT",
+      "actual": "The acquisition closed in July 2023 for $93 million.",
+      "actualEvidence": [
+        {
+          "doc": "ars-2023",
+          "quote": "In July 2023, we closed on the acquisition of a title insurance business for $93 million, which provides a platform for us to leverage our capital, lender network and risk analytics in an adjacent sector with a large addressable market.",
+          "page": 4
+        }
+      ],
+      "madeIn": "2023",
+      "page": 3
+    },
+    {
+      "doc": "ars-2022",
+      "quote": "Title insurance has the potential to be a complementary economic engine to fuel Essent's long-term growth and diversification.",
+      "target": "Title insurance to become a complementary source of growth and earnings",
+      "outcome": "CANNOT_CHECK",
+      "actual": "Too early to judge, and title results are not reported separately (they sit in Corporate & Other). What is disclosed points the wrong way so far: a 'modest pre-tax loss' in 2024, no material earnings expected in the near term, and title premiums down from $66.2 million in 2024 to $56.4 million in 2025.",
+      "actualEvidence": [
+        {
+          "doc": "ars-2024",
+          "quote": "Essent Title incurred a modest pre-tax loss in a challenging operating environment with elevated mortgage rates and limited origination volume.",
+          "page": 3
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "Net premiums earned reported in Corporate & Other relate to premiums earned by our title insurance operations. Net premiums earned in 2025 decreased compared to 2024 as a result of a decline in title insurance policies issued.",
+          "page": 76
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "(In thousands) | 2025 | 2024 | 2023",
+          "page": 66
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "Net premiums earned | $ | 56,366 | $ | 66,206 | $ | 37,969",
+          "page": 76
+        }
+      ],
+      "madeIn": "2023",
+      "page": 3
+    }
+  ],
+  "business": {
+    "howItMakesMoney": [
+      "Home buyers who put down less than 20% pay Essent a premium, usually monthly through their lender, to insure part of the mortgage against default, which is what allows the loan to be sold to Fannie Mae or Freddie Mac.",
+      "Profit is those premiums, which keep coming for as long as the insured loans stay on the books, plus income on the investment portfolio, minus claims on loans that default and running costs: in 2025, $983.7 million of net premiums and $236.5 million of investment income against a $149.3 million provision for losses.",
+      "The main thing that can go wrong is a recession with rising unemployment and falling house prices, which would push up defaults and claims across the insured book at once, with losses showing only after loans default."
+    ],
+    "toUnderstand": [
+      "How mortgage defaults and claim sizes move with unemployment and house prices, and why claims tend to peak in the third to sixth year after a loan is made.",
+      "How interest rates cut both ways: high rates shrink new business but keep existing policies, and their premiums, on the books longer and lift investment income.",
+      "How loss reserves are set only for loans already in default, so reported profit rests on estimates of how many defaults cure and can swing with releases such as the $175 million in 2022.",
+      "How much the business depends on Fannie Mae and Freddie Mac, whose charters create the demand and whose PMIERs capital rules set how much capital Essent must hold.",
+      "What reinsurance and the newer lines change: the cost and protection of quota-share and insurance-linked-note cover, and the different risks of title insurance and Lloyd's property and casualty reinsurance."
+    ]
+  },
+  "documents": [
+    {
+      "id": "ars-2024",
+      "title": "Annual report to shareholders for fiscal 2024 (ARS)",
+      "form": "ARS",
+      "filed": "2025-03-25",
+      "url": "https://www.sec.gov/Archives/edgar/data/1448893/000110465925027819/tm258687d2_ars.pdf"
+    },
+    {
+      "id": "ars-2022",
+      "title": "Annual report to shareholders for fiscal 2022 (ARS)",
+      "form": "ARS",
+      "filed": "2023-04-06",
+      "url": "https://www.sec.gov/Archives/edgar/data/1448893/000110465923042770/tm239509d2_ars.pdf"
+    },
+    {
+      "id": "ars-2025",
+      "title": "Annual report to shareholders for fiscal 2025 (ARS)",
+      "form": "ARS",
+      "filed": "2026-03-26",
+      "url": "https://www.sec.gov/Archives/edgar/data/1448893/000110465926035252/tm266492d2_ars.pdf"
+    },
+    {
+      "id": "ars-2023",
+      "title": "Annual report to shareholders for fiscal 2023 (ARS)",
+      "form": "ARS",
+      "filed": "2024-03-29",
+      "url": "https://www.sec.gov/Archives/edgar/data/1448893/000110465924041166/tm248397d2_ars.pdf"
+    },
+    {
+      "id": "10k-2025",
+      "title": "10-K annual report for the year to 2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-18",
+      "url": "https://www.sec.gov/Archives/edgar/data/1448893/000144889326000009/esnt-20251231.htm"
+    },
+    {
+      "id": "proxy-2022",
+      "title": "Proxy statement filed 2022-03-25 (DEF 14A)",
+      "form": "DEF 14A",
+      "filed": "2022-03-25",
+      "url": "https://www.sec.gov/Archives/edgar/data/1448893/000110465922038161/tm223555-1_def14a.htm"
+    },
+    {
+      "id": "10k-2020",
+      "title": "10-K annual report for the year to 2020-12-31",
+      "form": "10-K",
+      "filed": "2021-02-26",
+      "url": "https://www.sec.gov/Archives/edgar/data/1448893/000144889321000021/esnt-20201231.htm"
+    },
+    {
+      "id": "results-2021",
+      "title": "Full-year 2021 results release (8-K exhibit EX-99.1)",
+      "form": "EX-99.1",
+      "filed": "2022-02-11",
+      "url": "https://www.sec.gov/Archives/edgar/data/1448893/000144889322000012/a123121financialsupplement.htm"
+    },
+    {
+      "id": "results-2025",
+      "title": "Full-year 2025 results release (8-K exhibit EX-99.1)",
+      "form": "EX-99.1",
+      "filed": "2026-02-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/1448893/000144889326000003/a2025financialsupplement.htm"
+    },
+    {
+      "id": "proxy-2026",
+      "title": "Proxy statement filed 2026-03-26 (DEF 14A)",
+      "form": "DEF 14A",
+      "filed": "2026-03-26",
+      "url": "https://www.sec.gov/Archives/edgar/data/1448893/000110465926035242/tm261547-1_def14a.htm"
+    },
+    {
+      "id": "10k-2021",
+      "title": "10-K annual report for the year to 2021-12-31",
+      "form": "10-K",
+      "filed": "2022-02-16",
+      "url": "https://www.sec.gov/Archives/edgar/data/1448893/000144889322000016/esnt-20211231.htm"
+    }
+  ],
+  "verification": {
+    "checkedAt": "2026-12-21",
+    "packBuiltAt": "2026-12-21T00:02:47.551Z",
+    "quotes": 56,
+    "exact": 56,
+    "approximate": 0,
+    "ocr": 0,
+    "unchecked": 0,
+    "facts": 7
+  }
+}

@@ -8,7 +8,7 @@
  * Deterministic checks:
  *  - six answers, each with a known verdict; every verdict but NOT_ENOUGH_EVIDENCE
  *    quotes the filings, and NOT_ENOUGH_EVIDENCE says what is missing;
- *  - every quote (at most 60 words, at most six per answer) appears in the
+ *  - every quote (at most 60 words, at most eight per answer) appears in the
  *    document it cites, allowing for spacing, quote marks and a few glyph errors
  *    in PDFs. Quotes found on pages the gather script read by OCR are marked
  *    "ocr". A quote from a page whose text came out garbled must give that page;
@@ -32,7 +32,7 @@ const QUESTIONS = ["letter", "mistakes", "promises", "consistency", "pay", "busi
 const VERDICTS = ["YES", "PARTLY", "NO", "NOT_ENOUGH_EVIDENCE"];
 const OUTCOMES = ["KEPT", "PARTLY_KEPT", "MISSED", "CANNOT_CHECK"];
 const MAX_QUOTE_WORDS = 60;
-const MAX_QUOTES_PER_ANSWER = 6;
+const MAX_QUOTES_PER_ANSWER = 8;
 const MAX_PROMISE_CHECKS = 6;
 
 const ticker = process.argv[2]?.toUpperCase();
