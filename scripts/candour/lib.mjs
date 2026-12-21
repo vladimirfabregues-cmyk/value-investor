@@ -552,7 +552,11 @@ export function annualFacts(companyFacts, { fiscalYearEnd, keep = 7 } = {}) {
             continue;
           }
           const prev = byEnd.get(it.end);
-          if (!prev || it.filed > prev.filed) byEnd.set(it.end, it);
+          if (!prev) byEnd.set(it.end, { latest: it, first: it });
+          else {
+            if (it.filed > prev.latest.filed) prev.latest = it;
+            if (it.filed < prev.first.filed) prev.first = it;
+          }
         }
         if (!byEnd.size) continue;
         const ends = [...byEnd.keys()].sort().slice(-keep);
@@ -562,8 +566,11 @@ export function annualFacts(companyFacts, { fiscalYearEnd, keep = 7 } = {}) {
           unit,
           values: Object.fromEntries(
             ends.map((end) => {
-              const it = byEnd.get(end);
-              return [end, { val: it.val, form: it.form, filed: it.filed, accn: it.accn }];
+              const { latest: it, first } = byEnd.get(end);
+              const v = { val: it.val, form: it.form, filed: it.filed, accn: it.accn };
+              // A later filing restated the figure, or re-tagged it wrongly in a comparative column: keep both.
+              if (first.val !== it.val) v.firstReported = { val: first.val, filed: first.filed, accn: first.accn };
+              return [end, v];
             }),
           ),
         };
@@ -603,6 +610,12 @@ export function keyFigures(annual) {
   const rows = ends.map((end, i) => {
     const row = { periodEnd: end };
     for (const k of Object.keys(KEY_SERIES)) row[k] = val(k, end);
+    const first = Object.fromEntries(
+      Object.keys(KEY_SERIES)
+        .map((k) => [k, series[k]?.values[end]?.firstReported?.val])
+        .filter(([, v]) => v !== undefined),
+    );
+    if (Object.keys(first).length) row.firstReported = first;
     const eq = val("equity", end);
     const sh = val("sharesOutstanding", end);
     row.bookValuePerShare = eq !== null && sh ? Math.round((eq / sh) * 100) / 100 : null;
@@ -681,6 +694,16 @@ export function recordedSetbacks({ events = [], annual = {} }) {
       if (test(before, after)) out.push({ source: "XBRL", date: ends[i], concept: s.concept, what, value: after, previous: before, accn: s.values[ends[i]].accn });
     }
   };
+  // A goodwill impairment larger than the goodwill on the books at the start of the year is a mis-tagged figure.
+  const goodwill = firstSeries(annual, ["us-gaap:Goodwill"]);
+  for (const s of out) {
+    if (s.concept !== "us-gaap:GoodwillImpairmentLoss" || !goodwill) continue;
+    const before = Object.keys(goodwill.values).filter((end) => end < s.date).sort().pop();
+    const opening = before ? goodwill.values[before].val : null;
+    if (opening !== null && s.value > opening * 1.01) {
+      s.what += ` larger than the goodwill on the books at ${before} (${opening}), so the tag is probably wrong: check the 10-K`;
+    }
+  }
   steps("us-gaap:CommonStockDividendsPerShareDeclared", (a, b) => a > 0 && b < a * 0.995, "Dividend per share lower than the year before");
   steps("us-gaap:CommonStockSharesOutstanding", (a, b) => a > 0 && b > a * 1.05, "Shares outstanding up more than 5% in a year");
   return out.sort((a, b) => b.date.localeCompare(a.date));

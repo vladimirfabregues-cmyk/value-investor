@@ -186,9 +186,9 @@ describe("company facts", () => {
   };
   const annual = annualFacts(cf, { fiscalYearEnd: "1231" });
 
-  it("keeps full years and year-end balances, with restated figures replacing the originals", () => {
+  it("keeps full years and year-end balances, with restated figures replacing the originals, which are kept as first reported", () => {
     expect(annual["us-gaap:NetIncomeLoss"].values).toEqual({
-      "2024-12-31": { val: 90, form: "10-K", filed: "2026-02-20", accn: "b" },
+      "2024-12-31": { val: 90, form: "10-K", filed: "2026-02-20", accn: "b", firstReported: { val: 100, filed: "2025-02-20", accn: "a" } },
       "2025-12-31": { val: -50, form: "10-K", filed: "2026-02-20", accn: "b" },
     });
     expect(Object.keys(annual["us-gaap:StockholdersEquity"].values)).toEqual(["2024-12-31", "2025-12-31"]);
@@ -201,6 +201,17 @@ describe("company facts", () => {
     expect(last.returnOnEquityPct).toBe(-4.8);
     expect(k.sources.netIncome).toBe("us-gaap:NetIncomeLoss");
     expect(k.computed.bookValuePerShare).toMatch(/equity/);
+    expect(k.rows[0].firstReported).toEqual({ netIncome: 100 });
+    expect(last.firstReported).toBeUndefined();
+  });
+
+  it("flags a goodwill impairment larger than the goodwill left on the books as a probable mis-tag", () => {
+    const tagged = {
+      "us-gaap:Goodwill": { values: { "2022-12-31": { val: 0, accn: "x" } } },
+      "us-gaap:GoodwillImpairmentLoss": { values: { "2023-12-31": { val: 92000000, accn: "y" } } },
+    };
+    const [s] = recordedSetbacks({ annual: tagged });
+    expect(s.what).toMatch(/^Goodwill impairment larger than the goodwill on the books at 2022-12-31 \(0\), so the tag is probably wrong/);
   });
 
   it("lists the setbacks the filings record", () => {

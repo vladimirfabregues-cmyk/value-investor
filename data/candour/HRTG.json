@@ -1,0 +1,529 @@
+{
+  "schemaVersion": 1,
+  "ticker": "HRTG",
+  "company": "Heritage Insurance Holdings, Inc.",
+  "coverage": "SEC_FILINGS",
+  "assessedAt": "2026-12-21",
+  "latestAnnualReport": "10k-2025",
+  "headline": "Heritage largely did what it said during its 2022-23 turnaround and reports steadily, but its short, upbeat letters skip the setbacks its filings record, and bonus targets have been set below results already achieved.",
+  "answers": {
+    "letter": {
+      "verdict": "PARTLY",
+      "summary": "Ernie Garateix, the chief executive, writes a short letter to shareholders (538 to 881 words) at the front of the annual reports for 2023 to 2025; the 2022 annual report on EDGAR is the bare 10-K, and earlier ones are not on EDGAR. The 2025 letter is the most useful: it gives net income and the net combined ratio for each of the last three years, a 49.1% return on average equity and $6.32 of earnings per share, and explains that reinsurance cost is a big part of the rates customers pay. But no letter mentions book value per share, the usual yardstick for an insurer, or dividends and buybacks, and terms such as 'net combined ratio' and 'tier one and some tier two geographies' go unexplained. The 2023 letter is mostly boilerplate ('strategic clarity', 'pursue growth opportunities with precision') wrapped around two figures, and the 2024 letter talks of 'a pivot of our strategy to one of controlled growth'.",
+      "evidence": [
+        {
+          "doc": "ars-2025",
+          "quote": "We generated net income of $45.3 million in 2023, $61.5 million in 2024, and $195.6 million in 2025 while delivering a net combined raƟo of 96.3%, 94.2%, and 73.1% for the same periods, respecƟvely. In 2025, we achieved a record return on average equity of 49.1% and diluted earnings per share of $6.32.",
+          "page": 1
+        },
+        {
+          "doc": "ars-2025",
+          "quote": "Importantly, we believe that favorable reinsurance availability and pricing will benefit the Company and our policyholders since reinsurance cost is a significant component of our rates.",
+          "page": 2
+        },
+        {
+          "doc": "ars-2025",
+          "quote": "Our production in Texas will focus predominantly on tier one and some tier two geographies and will leverage our existing agent relationships as well as some new distribution partners.",
+          "page": 1
+        },
+        {
+          "doc": "ars-2024",
+          "quote": "This is a pivot of our strategy to one of controlled growth anchored by a con°nued focus on risk management and stringent underwri°ng.",
+          "page": 1
+        },
+        {
+          "doc": "ars-2023",
+          "quote": "Our operational achievements this past year were underscored by a strategic clarity that bolstered our financial position and enabled us to pursue growth opportunities with precision.",
+          "page": 1
+        },
+        {
+          "doc": "ars-2023",
+          "quote": "Although I am pleased with our 2023 results, which include a return on average equity of 25.8% and earnings per diluted share of $1.73, our mission continues.",
+          "page": 1
+        }
+      ]
+    },
+    "mistakes": {
+      "verdict": "NO",
+      "summary": "The three letters on EDGAR (fiscal 2023 to 2025) give a figure for only one setback, the $105.0 million of catastrophe costs in 2024, and set it beside that year's profit as a sign of strength. The other setbacks the filings record are missing: $25.4 million of adverse reserve development in 2024 on Hurricane Irma claims, borne in full; the California wildfires, which cost about $32 million in 2025, a year for which the letter cites 'the lack of catastrophe losses in our markets'; and an 18% rise in the share count in 2023, from 25.5 million to 30.2 million. The 2025 letter reviews the years 'since I became CEO at the end of 2020' but counts net income only from 2023, leaving out the net losses of $74.7 million in 2021 and $154.4 million in 2022, which included goodwill write-offs of $60.5 million and $92.0 million and cut book value per share from $15.94 at the end of 2020 to $5.13. No letter admits a misjudgement.",
+      "evidence": [
+        {
+          "doc": "ars-2025",
+          "quote": "Heritage has undergone an intenƟonal and disciplined reshaping of the foundaƟon of our business since I became CEO at the end of 2020.",
+          "page": 1
+        },
+        {
+          "doc": "ars-2025",
+          "quote": "I am pleased with the Įnancial results that our eīorts have achieved. We generated net income of $45.3 million in 2023, $61.5 million in 2024, and $195.6 million in 2025",
+          "page": 1
+        },
+        {
+          "doc": "ars-2024",
+          "quote": "During 2024, Heritage incurred $105.0 million of net catastrophe related costs on a pre-tax basis, while delivering earnings per diluted share of $2.01 and a return on equity of 24.1%.",
+          "page": 1
+        },
+        {
+          "doc": "10k-2024",
+          "quote": "For the year 2024, we experienced $25.4 million of adverse prior year development compared to $1.6 million of favorable development for the year 2023. The 2024 net unfavorable loss development stemmed primarily from losses associated with Hurricane Irma, for which the losses were fully retained.",
+          "page": 40
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "We also have in-force premiums from policies in the State of California, which was impacted by wildfires during the first quarter of 2025 for which our incurred losses of reinsurance approximated $32.0 million for the calendar year 2025.",
+          "page": 20
+        },
+        {
+          "doc": "ars-2025",
+          "quote": "Given the improved litigation environment in Florida, the lack of catastrophe losses in our markets in 2025, and increased reinsurance capacity, we are optimistic that reinsurance pricing will continue to improve in 2026.",
+          "page": 2
+        }
+      ]
+    },
+    "promises": {
+      "verdict": "YES",
+      "summary": "Management publishes no return or combined-ratio targets, which is no failing, so the commitments that can be checked from 2022 and 2023 are operational, and most were kept. The 10-K filed in March 2023 promised to keep shrinking Florida, to hold off growing Florida personal lines until the December 2022 claims reforms showed results, to take excess and surplus (E&S) cover to South Carolina in 2023 and, through its initiatives, to deliver consistent quarterly earnings: Florida personal lines policies fell 16.3% in 2023, new personal lines business resumed only in the third quarter of 2024, South Carolina E&S appears in the 2023 10-K, and 11 of the 12 quarters from 2023 to 2025 were profitable. The misses: the policy and billing system promised for early 2024 was fully working for personal lines only in 2025, each 10-K moving the date without calling it a delay; and the chief executive's March 2022 expectation of 'continued positive momentum in 2022' was followed by a $154.4 million net loss.",
+      "evidence": [
+        {
+          "doc": "results-2021",
+          "quote": "I’m pleased with our progress and expect continued positive momentum in 2022 and beyond.",
+          "page": 1
+        },
+        {
+          "doc": "10k-2022",
+          "quote": "Our goal is to reduce exposure in Florida given historical abusive claims practices.",
+          "page": 30
+        },
+        {
+          "doc": "10k-2022",
+          "quote": "The special legislative session of December 2022 included a number of additional provisions aimed at driving down claims abuses and stabilizing the Florida property insurance market. We plan to evaluate the impact of this legislation before growing exposures in the Florida personal lines market.",
+          "page": 30
+        },
+        {
+          "doc": "10k-2022",
+          "quote": "Expanding E&S to South Carolina during second quarter of 2023.",
+          "page": 31
+        },
+        {
+          "doc": "10k-2022",
+          "quote": "Through December 31, 2022, the Company had invested approximately $6.9 million for software development and implementation services for a new policy, billing and claims system for which one component is anticipated to be completed and placed in service during the third quarter of 2023 with the remaining components anticipated to be placed in service in early 2024.",
+          "page": 70
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "We completed a transition to a new claims system used by each of our insurance company subsidiaries during 2023 and began our transition to a new policy and billing system in the third quarter of 2024, which was fully operational for our personal lines products in 2025.",
+          "page": 7
+        }
+      ]
+    },
+    "consistency": {
+      "verdict": "YES",
+      "summary": "Reporting has been steady. XBRL tags no segments in the 2020 to 2024 10-Ks and the 2025 10-K describes one operating and reportable segment, residential property insurance, so the single 'Reportable' segment tagged that year is the same business. The results releases of 2021 and 2025 lead with the same underwriting ratios, defined the same way. The 2021 and 2022 releases added adjusted (non-GAAP) earnings that strip out the goodwill write-offs, reconciled to GAAP; the 2025 release, with no write-off to remove, reports GAAP figures only. The one blemish is carelessness: the 2023 10-K gives the 2023 net combined ratio as both 95.6% and 96.3%.",
+      "evidence": [
+        {
+          "doc": "10k-2025",
+          "quote": "The Company's business is reported as one operating and reportable segment, which is residential property insurance.",
+          "page": 106
+        },
+        {
+          "doc": "results-2021",
+          "quote": "Net combined ratio represents the sum of net losses and LAE, PAC and G&A expenses as a percentage of net premiums earned.",
+          "page": 2
+        },
+        {
+          "doc": "results-2025-full",
+          "quote": "Net combined ratio represents the sum of net losses and LAE, PAC, and G&A expenses as a percentage of net premiums earned.",
+          "page": 3
+        },
+        {
+          "doc": "results-2022",
+          "quote": "Non-GAAP adjusted net income is calculated by adding back the non-recurring, non-cash charges of $90.8 million and $60.5 million, net of taxes, related to impairment of goodwill for the years ended December 31, 2022 and 2021, respectively.",
+          "page": 8
+        },
+        {
+          "doc": "10k-2023",
+          "quote": "Net combined ratio of 95.6%, an 18.7 point improvement from 114.3% in the prior year, primarily driven by lower net loss and net expense ratios as described above.",
+          "page": 38
+        },
+        {
+          "doc": "10k-2023",
+          "quote": "The net combined ratio was 96.3% for the year ended December 31, 2023, an 18.7 point improvement from 114.3% in the prior year.",
+          "page": 41
+        }
+      ]
+    },
+    "pay": {
+      "verdict": "PARTLY",
+      "summary": "The measures are mostly the right kind. The chief executive's 2025 bonus rested 60% on the net operating ratio (in effect the combined ratio net of investment income), 20% on return on average equity and 20% on judgement, and his performance shares vest on three-year growth in book value per share, adjusted to exclude dividends and unrealised investment gains and losses, and on three-year total shareholder return. The weakness is the bar: the 2025 return-on-equity target of 19% was set below what the company had earned in 2024 (24.1% on reported equity), the proxy concedes that 'unexpectedly low' weather losses helped bring maximum payouts, and for 2021, a year with a $74.7 million net loss, the committee paid half the threshold award on the main measure although that measure missed its threshold. With the shares' recovery, compensation actually paid to the chief executive was $25.3 million in 2025, against $5.3 million in the Summary Compensation Table. Disclosure is clean: the only related-party dealing is the employment of the chairman's son as an analyst, and perks are a car allowance, the proxy saying there are no other material perquisites.",
+      "evidence": [
+        {
+          "doc": "proxy-2026",
+          "quote": "For Mr. Garateix, the performance criteria, targets and actual performance for 2025, and the payouts as a percentage of target for such performance, were as follows: Weighting Metric Threshold Target Maximum Actual Payout 60% Net operating ratio* 99% 90% 86% 67% 158% 20% ROAE** 14% 19% 23% 49% 158% 20% Qualitative 158%",
+          "page": 31
+        },
+        {
+          "doc": "proxy-2026",
+          "quote": "The performance criteria for the 2025 awards was weighted 50% based on our 3-year adjusted book value per share growth, which excludes cumulative dividends declared and accumulated other comprehensive income, and 50% based on our three-year total shareholder return, measured over the performance period of January 1, 2025 through December 31, 2027.",
+          "page": 32
+        },
+        {
+          "doc": "proxy-2026",
+          "quote": "we experienced unexpectedly low net weather and catastrophe losses totaling $77.5 million for the 2025 fiscal year, a decrease of $69.2 million from 2024. This was a factor that contributed to the achievement of the maximum payout levels for performance in 2025.",
+          "page": 30
+        },
+        {
+          "doc": "proxy-2022",
+          "quote": "Although the Company’s performance related to net operating ratio for 2021 was slightly below the threshold level, given the significant improvement in the net operating ratio during the year and the Company’s performance against its strategic objectives, the Compensation Committee determined to provide a payout equal to 50% of the threshold payout.",
+          "page": 32
+        },
+        {
+          "doc": "proxy-2026",
+          "quote": "Kevin Widdicombe, the son of Richard Widdicombe, our Chairman, joined the Company in July 2013 as a Risk Modeling Analyst.",
+          "page": 43
+        },
+        {
+          "doc": "proxy-2026",
+          "quote": "Mr. Garateix also received an automobile allowance during 2025. We do not provide our named executive officers with any other material perquisites or similar personal benefits.",
+          "page": 33
+        }
+      ]
+    },
+    "business": {
+      "verdict": "YES",
+      "summary": "The 10-K makes the model plain. Heritage sells property insurance to homeowners, condominium owners and owners of commercial residential buildings, almost all in coastal states, through independent agents: about $1.4 billion of annualized premium on 357,275 policies at the end of 2025. Reinsurance is its largest cost after claims: in 2025 it paid away $636.9 million, 44.5% of the $1.43 billion of premiums it earned, kept $794.2 million, bore $313.2 million of claims and earned $37.2 million on its investments. Profit therefore turns on rates, reinsurance prices and above all the weather, swinging from a $154.4 million net loss in 2022 to $195.6 million of net income in 2025; the filings set out each of these clearly, though none can say when the next severe storm will strike.",
+      "evidence": [
+        {
+          "doc": "10k-2025",
+          "quote": "We write insurance policies that cover homeowners, condominium owners and commercial residential buildings for losses that result from, among other things, catastrophes.",
+          "page": 19
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "As of December 31, 2025, we had 345,121 personal residential policies in force, representing $1.2 billion of annualized premium, 3,059 commercial residential policies in force, representing $265.0 million of annualized premium, and 9,095 commercial general liability policies in force, representing $9.3 million of annualized premium, for a total of 357, 275 policies and $1.4 billion of annualized premium.",
+          "page": 6
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "We have developed relationships with a large network of independent insurance agents.",
+          "page": 8
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "The ceded premium ratio was 44.5% for the year ended December 31, 2025, a 0.9 point improvement from 45.4% to the prior year, reflecting the growth in gross premiums earned as well as lower reinsurance costs as described above.",
+          "page": 48
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "As of December 31, 2025, nearly all of our premium in force related to business in coastal states, which are especially subject to adverse weather conditions such as hurricanes, tropical storms, and winter storms.",
+          "page": 20
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "an especially severe catastrophe or series of catastrophes could exceed our reinsurance protection and may have a material adverse impact on our results of operations and financial condition.",
+          "page": 20
+        }
+      ]
+    }
+  },
+  "promiseChecks": [
+    {
+      "doc": "results-2021",
+      "quote": "I’m pleased with our progress and expect continued positive momentum in 2022 and beyond.",
+      "target": "Continued improvement in 2022 after the 2021 loss (the chief executive's outlook)",
+      "outcome": "MISSED",
+      "actual": "2022 went the other way: the net loss doubled to $154.4 million, including a $92.0 million goodwill write-off and retained losses from Hurricanes Ian and Nicole, the net combined ratio worsened from 104.6% to 114.3%, and book value per share fell from $12.82 to $5.13. Profits returned only in 2023, with net income of $45.3 million.",
+      "actualFacts": [
+        {
+          "concept": "us-gaap:NetIncomeLoss",
+          "periodEnd": "2022-12-31",
+          "value": -154363000
+        },
+        {
+          "concept": "us-gaap:GoodwillImpairmentLoss",
+          "periodEnd": "2022-12-31",
+          "value": 91959000
+        },
+        {
+          "concept": "keyFigures.bookValuePerShare",
+          "periodEnd": "2021-12-31",
+          "value": 12.82
+        },
+        {
+          "concept": "keyFigures.bookValuePerShare",
+          "periodEnd": "2022-12-31",
+          "value": 5.13
+        },
+        {
+          "concept": "us-gaap:NetIncomeLoss",
+          "periodEnd": "2023-12-31",
+          "value": 45307000
+        }
+      ],
+      "actualEvidence": [
+        {
+          "doc": "10k-2022",
+          "quote": "Net combined ratio of 114.3%, up 9.7 points from 104.6% in the prior year, driven by higher net loss and net expense ratios as described above.",
+          "page": 34
+        },
+        {
+          "doc": "10k-2022",
+          "quote": "The increase primarily stems from retained losses from Hurricanes Ian and Nicole in 2022 as well as an increase in attritional losses.",
+          "page": 34
+        }
+      ],
+      "madeIn": "2022",
+      "page": 1
+    },
+    {
+      "doc": "10k-2022",
+      "quote": "Through December 31, 2022, the Company had invested approximately $6.9 million for software development and implementation services for a new policy, billing and claims system for which one component is anticipated to be completed and placed in service during the third quarter of 2023 with the remaining components anticipated to be placed in service in early 2024.",
+      "target": "New policy, billing and claims system: first part by the third quarter of 2023, the rest in early 2024",
+      "outcome": "PARTLY_KEPT",
+      "actual": "The claims system went into service in the second quarter of 2023, ahead of plan, but the policy and billing system started only in the third quarter of 2024 and was fully operational for personal lines in 2025; commercial lines are now due in 2026. The 2023 10-K moved the date to early 2025 and the 2024 10-K to mid-2025, without calling either a delay.",
+      "actualEvidence": [
+        {
+          "doc": "10k-2023",
+          "quote": "The Company has capitalized certain costs related to a new policy, billing and claims system for which one component with a capitalized cost of $2.1 million was completed and placed into service during the second quarter of 2023. The remaining components are anticipated to be placed into service in early 2025.",
+          "page": 75
+        },
+        {
+          "doc": "10k-2024",
+          "quote": "We completed a transition to a new claims system used by each of our insurance company subsidiaries during 2023 and began our transition to a new policy and billing system in the third quarter of 2024, which we anticipate it to be fully operational by mid-2025.",
+          "page": 6
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "We completed a transition to a new claims system used by each of our insurance company subsidiaries during 2023 and began our transition to a new policy and billing system in the third quarter of 2024, which was fully operational for our personal lines products in 2025.",
+          "page": 7
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "We have begun the development to incorporate our commercial products into the system, which is expected to be completed during 2026.",
+          "page": 7
+        }
+      ],
+      "madeIn": "2023",
+      "page": 70
+    },
+    {
+      "doc": "10k-2022",
+      "quote": "Expanding E&S to South Carolina during second quarter of 2023.",
+      "target": "Offer excess and surplus lines (E&S) policies in South Carolina from the second quarter of 2023",
+      "outcome": "KEPT",
+      "actual": "The 2023 10-K reports E&S policies offered in California, Florida and South Carolina (though its business description still names only California and Florida), and the 2025 10-K lists South Carolina among its E&S states. The filings do not give the launch quarter.",
+      "actualEvidence": [
+        {
+          "doc": "10k-2023",
+          "quote": "Offering Excess & Surplus lines (“E&S”) policies in California, Florida, and South Carolina.",
+          "page": 35
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "We also write personal and commercial residential insurance on an admitted basis in Hawaii and on an excess and surplus lines basis in California, Florida, Hawaii, and South Carolina.",
+          "page": 5
+        }
+      ],
+      "madeIn": "2023",
+      "page": 31
+    },
+    {
+      "doc": "10k-2022",
+      "quote": "Our goal is to reduce exposure in Florida given historical abusive claims practices.",
+      "target": "Shrink exposure in Florida",
+      "outcome": "KEPT",
+      "actual": "In 2023 the number of Florida personal lines policies fell 16.3% and their total insured value 9.4%, while their in-force premium dipped only 0.7%.",
+      "actualEvidence": [
+        {
+          "doc": "10k-2023",
+          "quote": "As part of our exposure management strategy, reduced policy count for Florida personal lines business by 16.3% as compared to the prior year. The disciplined underwriting and rating actions have reduced Florida personal lines TIV by 9.4% while reducing premiums in force by only 0.7% and improved the quality of our Florida book of business.",
+          "page": 34
+        }
+      ],
+      "madeIn": "2023",
+      "page": 30
+    },
+    {
+      "doc": "10k-2022",
+      "quote": "The special legislative session of December 2022 included a number of additional provisions aimed at driving down claims abuses and stabilizing the Florida property insurance market. We plan to evaluate the impact of this legislation before growing exposures in the Florida personal lines market.",
+      "target": "Not grow Florida personal lines again until the December 2022 claims reforms show results",
+      "outcome": "KEPT",
+      "actual": "The 2024 letter reports a marked decline in frivolous lawsuits and says new personal lines business resumed only in the third quarter of 2024, some 18 months after the pledge.",
+      "actualEvidence": [
+        {
+          "doc": "ars-2024",
+          "quote": "In fact, we have seen a marked decline in frivolous lawsuits and believe the impact of this necessary legisla°on will also be favorable to the consumer. Star°ng in the third quarter of 2024, we started wri°ng new personal lines business again and I am op°mis°c with the growth prospects that lie ahead.",
+          "page": 2
+        }
+      ],
+      "madeIn": "2023",
+      "page": 30
+    },
+    {
+      "doc": "10k-2022",
+      "quote": "The following provides an update to our strategic initiatives that we expect will enable us to achieve consistent long-term quarterly earnings and drive shareholder value.",
+      "target": "Consistent quarterly profits from the turnaround initiatives",
+      "outcome": "KEPT",
+      "actual": "Eleven of the twelve quarters from 2023 to 2025 were profitable, the exception a $7.4 million loss in the third quarter of 2023. Net income was $45.3 million in 2023, $61.5 million in 2024 and $195.6 million in 2025, and book value per share rose from $5.13 at the end of 2022 to $16.39 at the end of 2025.",
+      "actualFacts": [
+        {
+          "concept": "us-gaap:NetIncomeLoss",
+          "periodEnd": "2023-12-31",
+          "value": 45307000
+        },
+        {
+          "concept": "us-gaap:NetIncomeLoss",
+          "periodEnd": "2024-12-31",
+          "value": 61539000
+        },
+        {
+          "concept": "us-gaap:NetIncomeLoss",
+          "periodEnd": "2025-12-31",
+          "value": 195594000
+        },
+        {
+          "concept": "keyFigures.bookValuePerShare",
+          "periodEnd": "2022-12-31",
+          "value": 5.13
+        },
+        {
+          "concept": "keyFigures.bookValuePerShare",
+          "periodEnd": "2025-12-31",
+          "value": 16.39
+        }
+      ],
+      "actualEvidence": [
+        {
+          "doc": "10k-2024",
+          "quote": "For the year ended December 31, 2023 First Quarter Second Quarter Third Quarter Fourth Quarter",
+          "page": 98
+        },
+        {
+          "doc": "10k-2024",
+          "quote": "Net income (loss) $ | 14,008 | $ | 7,779 | $ | (7,424) | $ | 30,944",
+          "page": 98
+        },
+        {
+          "doc": "10k-2024",
+          "quote": "Net income | $ | 14,225 | $ | 18,869 | $ | 8,152 | $ | 20,293",
+          "page": 98
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "Net income $ 30,474 $ 48,024 $ 50,421 $ 66,675",
+          "page": 106
+        }
+      ],
+      "madeIn": "2023",
+      "page": 31
+    }
+  ],
+  "business": {
+    "howItMakesMoney": [
+      "Homeowners, condominium owners and owners of commercial residential buildings, almost all in coastal states, pay Heritage premiums, sold through independent agents, to insure their property against storms, fire and other damage: about $1.4 billion a year at the end of 2025.",
+      "It keeps what is left after paying reinsurers to carry most of its catastrophe risk (44.5% of the premiums it earned in 2025), paying claims, agents' commissions and overheads, and adding investment income, so profit depends on adequate rates, reinsurance bought at a sensible price and, above all, the weather.",
+      "The main thing that can go wrong is a severe hurricane or a run of catastrophes in its coastal markets that exceeds its reinsurance protection, or a sharp rise in reinsurance prices that it cannot quickly pass on to policyholders."
+    ],
+    "toUnderstand": [
+      "How catastrophe risk is layered: what Heritage keeps per storm, what the Florida Hurricane Catastrophe Fund, private reinsurers, catastrophe bonds and its own captive reinsurer cover, and how often storms big enough to exhaust that cover strike its coastal states.",
+      "How reinsurance prices move after large industry losses, and how much of each premium they absorb, since reinsurance took 44.5% of the premiums Heritage earned in 2025.",
+      "How Florida's claims litigation and its recent legal reforms drive claim costs, and why old claims, such as those from Hurricane Irma in 2017, can still develop adversely years later.",
+      "How state regulators approve rate increases, and whether rates can keep pace with repair costs and reinsurance prices.",
+      "How far a catastrophe-exposed insurer's earnings swing from year to year, from a $154.4 million net loss in 2022 to $195.6 million of net income in 2025, and what a normal year's catastrophe losses look like."
+    ]
+  },
+  "documents": [
+    {
+      "id": "ars-2025",
+      "title": "Annual report to shareholders for fiscal 2025 (ARS)",
+      "form": "ARS",
+      "filed": "2026-04-30",
+      "url": "https://www.sec.gov/Archives/edgar/data/1598665/000119312526197387/d85490dars.pdf"
+    },
+    {
+      "id": "ars-2024",
+      "title": "Annual report to shareholders for fiscal 2024 (ARS)",
+      "form": "ARS",
+      "filed": "2025-04-25",
+      "url": "https://www.sec.gov/Archives/edgar/data/1598665/000119312525096986/d833268dars.pdf"
+    },
+    {
+      "id": "ars-2023",
+      "title": "Annual report to shareholders for fiscal 2023 (ARS)",
+      "form": "ARS",
+      "filed": "2024-04-25",
+      "url": "https://www.sec.gov/Archives/edgar/data/1598665/000119312524113950/d659371dars.pdf"
+    },
+    {
+      "id": "10k-2024",
+      "title": "10-K annual report for the year to 2024-12-31",
+      "form": "10-K",
+      "filed": "2025-03-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/1598665/000159866525000009/hrtg-20241231.htm"
+    },
+    {
+      "id": "10k-2025",
+      "title": "10-K annual report for the year to 2025-12-31",
+      "form": "10-K",
+      "filed": "2026-03-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/1598665/000119312526103715/hrtg-20251231.htm"
+    },
+    {
+      "id": "results-2021",
+      "title": "Full-year 2021 results release (8-K exhibit EX-99.1)",
+      "form": "EX-99.1",
+      "filed": "2022-03-08",
+      "url": "https://www.sec.gov/Archives/edgar/data/1598665/000119312522068288/d298524dex991.htm"
+    },
+    {
+      "id": "10k-2022",
+      "title": "10-K annual report for the year to 2022-12-31",
+      "form": "10-K",
+      "filed": "2023-03-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/1598665/000095017023007569/hrtg-20221231.htm"
+    },
+    {
+      "id": "results-2025-full",
+      "title": "Fourth-quarter and full-year 2025 results release (8-K exhibit EX-99.1, filed 2026-03-09)",
+      "form": "8-K",
+      "filed": "2026-03-09",
+      "url": "https://www.sec.gov/Archives/edgar/data/1598665/000119312526097583/d89191dex991.htm"
+    },
+    {
+      "id": "results-2022",
+      "title": "Fourth-quarter and full-year 2022 results release (8-K exhibit EX-99.1, filed 2023-03-03)",
+      "form": "8-K",
+      "filed": "2023-03-03",
+      "url": "https://www.sec.gov/Archives/edgar/data/1598665/000119312523058565/d428354dex991.htm"
+    },
+    {
+      "id": "10k-2023",
+      "title": "10-K annual report for the year to 2023-12-31",
+      "form": "10-K",
+      "filed": "2024-03-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/1598665/000095017024030766/hrtg-20231231.htm"
+    },
+    {
+      "id": "proxy-2026",
+      "title": "Proxy statement filed 2026-04-30 (DEF 14A)",
+      "form": "DEF 14A",
+      "filed": "2026-04-30",
+      "url": "https://www.sec.gov/Archives/edgar/data/1598665/000119312526197339/d48564ddef14a.htm"
+    },
+    {
+      "id": "proxy-2022",
+      "title": "Proxy statement filed 2022-04-29 (DEF 14A)",
+      "form": "DEF 14A",
+      "filed": "2022-04-29",
+      "url": "https://www.sec.gov/Archives/edgar/data/1598665/000119312522133773/d354619ddef14a.htm"
+    }
+  ],
+  "verification": {
+    "checkedAt": "2026-12-21",
+    "packBuiltAt": "2026-12-21T00:23:14.304Z",
+    "quotes": 56,
+    "exact": 56,
+    "approximate": 0,
+    "ocr": 0,
+    "unchecked": 0,
+    "facts": 10
+  }
+}

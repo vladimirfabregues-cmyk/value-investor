@@ -120,17 +120,24 @@ function checkEvidence(ev, where) {
 
 function checkFact(f, where) {
   const { concept, periodEnd, value } = f ?? {};
+  // The latest filed value, and the first reported one when a later filing changed it: both are SEC data.
   let actual;
+  let first;
   if (typeof concept === "string" && concept.startsWith("keyFigures.")) {
-    actual = facts.keyFigures?.rows?.find((r) => r.periodEnd === periodEnd)?.[concept.slice("keyFigures.".length)];
+    const field = concept.slice("keyFigures.".length);
+    const row = facts.keyFigures?.rows?.find((r) => r.periodEnd === periodEnd);
+    actual = row?.[field];
+    first = row?.firstReported?.[field];
   } else {
     actual = annual[concept]?.values?.[periodEnd]?.val;
+    first = annual[concept]?.values?.[periodEnd]?.firstReported?.val;
   }
   counts.facts++;
+  const same = (x) => typeof x === "number" && typeof value === "number" && Math.abs(x - value) <= 1e-9 * Math.max(1, Math.abs(x));
   if (actual === undefined || actual === null) {
     problems.push(`${where}: no value for ${concept} at ${periodEnd} in the pack (annual.json or facts.json keyFigures)`);
-  } else if (typeof value !== "number" || Math.abs(actual - value) > 1e-9 * Math.max(1, Math.abs(actual))) {
-    problems.push(`${where}: ${concept} at ${periodEnd} is ${actual} in the pack, not ${value}`);
+  } else if (!same(actual) && !same(first)) {
+    problems.push(`${where}: ${concept} at ${periodEnd} is ${actual} in the pack${first !== undefined ? ` (first reported as ${first})` : ""}, not ${value}`);
   }
 }
 
