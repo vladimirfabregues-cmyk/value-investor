@@ -1,0 +1,477 @@
+{
+  "schemaVersion": 1,
+  "ticker": "NMIH",
+  "company": "NMI Holdings, Inc.",
+  "coverage": "SEC_FILINGS",
+  "assessedAt": "2026-12-21",
+  "latestAnnualReport": "10k-2025",
+  "headline": "NMI Holdings files no shareholder letter, so candour in management's own words cannot be tested; its reporting is consistent, its few 2022 commitments were kept, pay rests mainly on book value per share growth against easy targets, and the mortgage-insurance economics are plainly explained.",
+  "answers": {
+    "letter": {
+      "verdict": "NOT_ENOUGH_EVIDENCE",
+      "summary": "No shareholder letter is in what NMI Holdings has filed. The annual reports on EDGAR for fiscal 2022 to 2025 are the Form 10-K in a cover (the 2022 PDF is a photo cover, the 10-K and a logo back page; the 2023-2025 filings add only two cover images, which the scripts cannot read), and the proxy statements open with a short invitation to the annual meeting from Executive Chairman Bradley Shuster rather than a review of the year. The nearest thing to management addressing owners is the chief executive's paragraph in each results release, which is upbeat in tone ('another year of success') rather than an account of the business's economics.",
+      "evidence": [
+        {
+          "doc": "ars-2025",
+          "quote": "Portions of the registrant's Proxy Statement for the 2024 Annual Meeting of Stockholders are incorporated herein by reference in Part III of this Annual Report on Form 10-K to the extent stated herein.",
+          "page": 1
+        },
+        {
+          "doc": "ars-2022",
+          "quote": "Portions of the registrant's Proxy Statement for the 2023 Annual Meeting of Stockholders are incorporated herein by reference in Part III of this Annual Report on Form 10-K to the extent stated herein.",
+          "page": 3,
+          "match": "ocr"
+        },
+        {
+          "doc": "proxy-2026",
+          "quote": "You are cordially invited to attend the Annual Meeting of Stockholders of NMI Holdings, Inc. (NMI or the Company).",
+          "page": 3
+        },
+        {
+          "doc": "results-2025",
+          "quote": "The fourth quarter capped another year of success for National MI.",
+          "page": 1
+        }
+      ],
+      "missing": "A letter to shareholders: the 2022-2025 annual reports on EDGAR contain the 10-K and cover pages only (the 2023-2025 cover images could not be read with the scripts), the proxy statements carry only a meeting invitation, and no annual report before fiscal 2022 is on EDGAR."
+    },
+    "mistakes": {
+      "verdict": "NOT_ENOUGH_EVIDENCE",
+      "summary": "With no shareholder letter, there is no management account of the year in which to test whether setbacks are named and owned. The filings record few setbacks: the June 2020 sale of 15.9 million new shares for about $220 million, which lifted the share count by about a quarter, and in 2025 an 83% rise in claims expense to $57.6 million as new defaults increased, with return on equity slipping from 17.4% to 16.2%. The 10-K explains the claims rise plainly and shows prior-year reserves still releasing ($57.9 million in 2025), while the chief executive's paragraph in the 2025 results release cites the 16.2% return without noting that it fell.",
+      "evidence": [
+        {
+          "doc": "10k-2020",
+          "quote": "On June 8, 2020, NMIH completed the sale of 15.9 million shares of common stock, including the exercise of a 15% overallotment option, and raised proceeds of approximately $220 million, net of underwriting discounts, commissions and other direct offering expenses.",
+          "page": 61
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "Insurance claims and claim expenses increased during the year ended December 31, 2025 primarily due to an increase in the number of newly defaulted loans that emerged during the year and the establishment of initial reserves against such loans",
+          "page": 70
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "We recognized $57.9 million, $61.7 million and $56.4 million of favorable prior year development during the years ended December 31, 2025, 2024 and 2023, respectively, primarily due to cure activity and ongoing analysis of recent loss development trends.",
+          "page": 104
+        },
+        {
+          "doc": "results-2025",
+          "quote": "In 2025, we delivered strong operating performance, generated significant NIW volume and consistent growth in our insured portfolio, and achieved record financial results and a 16.2% return on equity.",
+          "page": 1
+        }
+      ],
+      "missing": "A shareholder letter or other management narrative on each year's results; none is on EDGAR for any year, so there is nothing in management's own voice to test against the setbacks the filings record."
+    },
+    "promises": {
+      "verdict": "YES",
+      "summary": "NMI makes few forecasts, which is no failing, and the commitments it did make in early 2022 were met. The $125 million buyback announced in February 2022 to run to the end of 2023 was used up by then; the 2022 proxy statement's aim to keep lowering the expense ratio from 32.0% held in every year since, to 19.9% in 2025; and the chief executive's aim to grow earnings and compound book value was borne out, with net income rising from $231.1 million in 2021 to $388.9 million in 2025 and book value per share from $18.25 to $33.98. No missed commitment turned up, so the filings show nothing about how a miss would be acknowledged.",
+      "evidence": [
+        {
+          "doc": "results-2021",
+          "quote": "The company also announced today that its Board of Directors has authorized a $125 million share repurchase plan effective through December 31, 2023.",
+          "page": 1
+        },
+        {
+          "doc": "10k-2023",
+          "quote": "As of December 31, 2023, no repurchase authority remained available under the February 2022 share repurchase program and $176.9 million repurchase authority remained under the July 2023 share repurchase program.",
+          "page": 55
+        },
+        {
+          "doc": "proxy-2022",
+          "quote": "We had a record low expense ratio of 32.0%, down 3.3% compared to the year ended December 31, 2020. We expect to continue to drive efficiency and expense ratio improvement through 2022 (and beyond).",
+          "page": 34
+        },
+        {
+          "doc": "results-2021",
+          "quote": "We are excited to progress along our capital roadmap and provide investors with the ability to directly access value as we continue to perform, grow our earnings and compound book value.",
+          "page": 1
+        }
+      ]
+    },
+    "consistency": {
+      "verdict": "YES",
+      "summary": "NMI has reported one business, mortgage insurance, throughout: the 2023 10-K says it operates as a single segment, and the segment note in the 2024 10-K names that one segment rather than splitting it. Its results releases of February 2022 and February 2026 define and reconcile the same non-GAAP measures (adjusted net income, adjusted diluted EPS, adjusted return on equity, adjusted expense and combined ratios). The one change came in the February 2023 release, which added book value per share excluding unrealized investment gains and losses ($21.76) in a year those losses held GAAP book value per share to $19.31, explaining the exclusion and giving the prior-year figure ($18.23). It has kept to that measure since, even in 2025 when it grew 16% against about 20% for GAAP book value per share ($28.21 to $33.98), and still reports the GAAP figure beside it.",
+      "evidence": [
+        {
+          "doc": "10k-2023",
+          "quote": "We operate as a single segment for the purposes of assessing performance and making operating decisions.",
+          "page": 95
+        },
+        {
+          "doc": "10k-2024",
+          "quote": "We manage our business activities on a consolidated basis under a single reportable operating segment and our Chief Executive Officer (CEO) serves as the Chief Operating Decision Maker (CODM).",
+          "page": 110
+        },
+        {
+          "doc": "results-2021",
+          "quote": "We believe the use of the non-GAAP measures of adjusted income before tax, adjusted net income, adjusted diluted EPS, adjusted return-on-equity, adjusted expense ratio and adjusted combined ratio enhances the comparability of our fundamental financial performance between periods, and provides relevant information to investors.",
+          "page": 4
+        },
+        {
+          "doc": "results-2025",
+          "quote": "We believe the use of the non-GAAP measures of adjusted income before tax, adjusted net income, adjusted diluted EPS, adjusted return-on-equity, adjusted expense ratio, adjusted combined ratio and book value per share (excluding net unrealized gains and losses) enhance the comparability of our fundamental financial performance between periods, and provide relevant information to investors.",
+          "page": 3
+        },
+        {
+          "doc": "results-2022",
+          "quote": "Shareholders’ equity was $1.6 billion at quarter end and book value per share was $19.31. Book value per share excluding the impact of net unrealized gains and losses in the investment portfolio was $21.76, up 4% compared to $20.85 in the third quarter and 19% compared to $18.23 in the fourth quarter of 2021",
+          "page": 1
+        },
+        {
+          "doc": "results-2022",
+          "quote": "These valuation adjustments may not necessarily result in economic gains or losses and not reflective of ongoing operations.",
+          "page": 5
+        },
+        {
+          "doc": "results-2025",
+          "quote": "Shareholders’ equity was $2.6 billion at quarter end and book value per share was $33.98. Book value per share excluding the impact of net unrealized gains and losses in the investment portfolio was $34.58, up 4% compared to $33.32 in the third quarter and 16% compared to $29.80 in the fourth quarter of 2024.",
+          "page": 1
+        }
+      ]
+    },
+    "pay": {
+      "verdict": "YES",
+      "summary": "The chief executive's long-term award is 60% performance units earned on three-year compound growth in adjusted book value per share (excluding unrealized investment gains and losses, dividends and buybacks) and 40% time-vesting units, and his 2025 bonus weighted adjusted return on equity 30%, adjusted net operating income 30%, new insurance written (a size measure) 25% and an adjusted expense ratio 15%. The bar is low, though: the book-value growth target was cut from 13.5% a year for 2021 grants to 10% for 2025 grants while return on equity ran at 16-18%, the 2023 grant paid the 200% maximum on 21.1% growth, and the 2025 bonus target for adjusted return on equity was 12.25% against 16.6% achieved. The 2026 proxy statement says there were no related-party transactions above $120,000 in 2025, and perks are a fixed cash allowance of about $38,400 for the chief executive in place of individual perquisites.",
+      "evidence": [
+        {
+          "doc": "proxy-2026",
+          "quote": "•Equity-based, consisting of a 60:40 mix of PRSUs and RSUs for our CEO and a 50:50 mix of RSUs and PRSUs for each other NEO •RSUs vest over a three-year period •PRSUs are 100% earned based on achievement of cumulative book value per share (BVPS) growth targets over a three-year performance period",
+          "page": 46
+        },
+        {
+          "doc": "proxy-2026",
+          "quote": "Adjusted book value per share, as approved by the Compensation Committee, is defined as total shareholder's equity, excluding the after-tax effects of unrealized gains and losses on investments, cash dividends paid, share repurchases, changes in accounting principles, and changes in tax law, divided by shares outstanding.",
+          "page": 69
+        },
+        {
+          "doc": "proxy-2026",
+          "quote": "2025 PERFORMANCE OBJECTIVES(1) WEIGHTING THRESHOLD TARGET MAXIMUM ACTUAL PERFORMANCE INTERPOLATED ACHIEVEMENT Adjusted Return on Equity 30% 8.0% 12.25% 16.0% 16.6% 180.0% Adjusted Net Operating Income (In Millions) 30% $247.7 $381.6 $504.8 $515.9 180.0% New Insurance Written (In Billions) 25% $35.0 $46.0 $55.0 $48.9 125.8% Adjusted Expense Ratio 15% 23.75% 21.75% 20.50% 19.42% 180.0%",
+          "page": 48
+        },
+        {
+          "doc": "proxy-2026",
+          "quote": "2025 CUMULATIVE BVPS GROWTH TARGETS | THRESHOLD | TARGET | ABOVE | MAXIMUM BVPS1 Growth Percentage2 5.0% 10.0% 12.5% 15.0%",
+          "page": 50
+        },
+        {
+          "doc": "proxy-2022",
+          "quote": "Threshold | Target | Above | Maximum BVPS1 Growth Percentage2 7.5% | 13.5% | 15% | 17.5%",
+          "page": 43
+        },
+        {
+          "doc": "proxy-2026",
+          "quote": "In February 2026, the Compensation Committee determined the extent to which the fiscal year 2023 PRSUs had been earned: a 200% payout based on BVPS Growth Percentage of 21.1% over the three-year performance period.",
+          "page": 50
+        },
+        {
+          "doc": "proxy-2026",
+          "quote": "during the year ended December 31, 2025 there was not, and there is not currently proposed, any transaction or series of transactions to which we were or will be a party in which the amount involved exceeded or will exceed $120,000 and in which a related party had or will have a direct or indirect material interest.",
+          "page": 34
+        },
+        {
+          "doc": "proxy-2026",
+          "quote": "The Company includes in the annual compensation of each NEO a standardized, fixed cash amount to be used at the discretion of the executive officer, in lieu of individualized perquisite programs. In 2025, the additional compensation under this program was approximately $38,400 for Mr. Pollitzer and Mr. Shuster and approximately $30,000 for our other NEOs.",
+          "page": 51
+        }
+      ]
+    },
+    "business": {
+      "verdict": "YES",
+      "summary": "NMI does one thing: through National Mortgage Insurance Corporation it insures lenders and investors against part of the loss when a borrower with a small down payment defaults, cover that Fannie Mae and Freddie Mac require before they will buy such loans. The 10-K sets out the economics plainly: premiums are fixed when a policy is written and earned for as long as the loan stays insured, so new business and persistency drive revenue, while defaults, which follow the economy and house prices, drive claims, and quota-share reinsurance passes part of both to reinsurers. It is also candid that reserves are set only for loans already in default, so the losses a downturn would bring on today's performing loans are not yet in the accounts; that, rather than any opacity in the filings, is what a reader has to judge.",
+      "evidence": [
+        {
+          "doc": "10k-2025",
+          "quote": "MI protects lenders and investors from default-related losses on a portion of the unpaid principal balance of a covered mortgage.",
+          "page": 7
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "The GSEs' charters prohibit them from purchasing or guaranteeing high-LTV loans unless such loans are covered by an authorized form of credit enhancement, including insurance from a GSE-approved MI company",
+          "page": 8
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "Premium payments for primary MI are the contractual responsibility of our insureds; however, depending on how the loan is structured, the premium payments may be paid by either the lender or the borrower, notwithstanding that the borrower is not a beneficiary under the terms of the policy.",
+          "page": 9
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "We generally cannot change premium rates on insured loans after coverage is established.",
+          "page": 9
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "Because our insurance premiums are earned over the life of a policy, higher persistency rates can have a significant impact on our net premiums earned and profitability.",
+          "page": 58
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "Incurred losses and claims may exceed our expectations in the event of general economic weakness or decreases in housing values.",
+          "page": 37
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "Further, consistent with industry practice, our reserving method does not take account of losses that could occur from insured loans that are not in default.",
+          "page": 38
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "Under a quota share reinsurance agreement, the reinsurer receives a premium in exchange for covering an agreed-upon portion of incurred losses.",
+          "page": 58
+        }
+      ]
+    }
+  },
+  "promiseChecks": [
+    {
+      "doc": "results-2021",
+      "quote": "The company also announced today that its Board of Directors has authorized a $125 million share repurchase plan effective through December 31, 2023.",
+      "target": "Buy back up to $125 million of stock by the end of 2023",
+      "outcome": "KEPT",
+      "actual": "NMI spent $56.6 million on buybacks in 2022 and $91.6 million in 2023; the 2023 10-K reports no authority left under the February 2022 program at the end of 2023, with $176.9 million remaining under a second program approved in July 2023.",
+      "actualFacts": [
+        {
+          "concept": "us-gaap:PaymentsForRepurchaseOfCommonStock",
+          "periodEnd": "2022-12-31",
+          "value": 56575000
+        },
+        {
+          "concept": "us-gaap:PaymentsForRepurchaseOfCommonStock",
+          "periodEnd": "2023-12-31",
+          "value": 91613000
+        }
+      ],
+      "actualEvidence": [
+        {
+          "doc": "10k-2023",
+          "quote": "As of December 31, 2023, no repurchase authority remained available under the February 2022 share repurchase program and $176.9 million repurchase authority remained under the July 2023 share repurchase program.",
+          "page": 55
+        }
+      ],
+      "madeIn": "2022",
+      "page": 1
+    },
+    {
+      "doc": "proxy-2022",
+      "quote": "We had a record low expense ratio of 32.0%, down 3.3% compared to the year ended December 31, 2020. We expect to continue to drive efficiency and expense ratio improvement through 2022 (and beyond).",
+      "target": "Keep lowering the expense ratio from 32.0% in 2021",
+      "outcome": "KEPT",
+      "actual": "The expense ratio (underwriting and operating expenses over net premiums earned) fell every year: 24.7% in 2022, 21.7% in 2023, 21.0% in 2024 ($118.4 million on $564.7 million) and 19.9% in 2025 ($119.9 million on $602.2 million).",
+      "actualFacts": [
+        {
+          "concept": "us-gaap:OtherCostAndExpenseOperating",
+          "periodEnd": "2024-12-31",
+          "value": 118397000
+        },
+        {
+          "concept": "us-gaap:PremiumsEarnedNet",
+          "periodEnd": "2024-12-31",
+          "value": 564688000
+        },
+        {
+          "concept": "us-gaap:OtherCostAndExpenseOperating",
+          "periodEnd": "2025-12-31",
+          "value": 119908000
+        },
+        {
+          "concept": "us-gaap:PremiumsEarnedNet",
+          "periodEnd": "2025-12-31",
+          "value": 602212000
+        }
+      ],
+      "actualEvidence": [
+        {
+          "doc": "10k-2023",
+          "quote": "Consolidated statements of operations | For the years ended December 31, 2023 | 2022 | 2021",
+          "page": 74
+        },
+        {
+          "doc": "10k-2023",
+          "quote": "Expense ratio (2) 21.7 | % | 24.7 | % | 32.0 | %",
+          "page": 74
+        }
+      ],
+      "madeIn": "2022",
+      "page": 34
+    },
+    {
+      "doc": "results-2021",
+      "quote": "We are excited to progress along our capital roadmap and provide investors with the ability to directly access value as we continue to perform, grow our earnings and compound book value.",
+      "target": "Keep growing earnings and book value per share",
+      "outcome": "KEPT",
+      "actual": "Net income rose every year, from $231.1 million in 2021 to $388.9 million in 2025, and book value per share from $18.25 to $33.98 while the share count fell from 85.8 million to 76.3 million.",
+      "actualFacts": [
+        {
+          "concept": "us-gaap:NetIncomeLoss",
+          "periodEnd": "2021-12-31",
+          "value": 231130000
+        },
+        {
+          "concept": "us-gaap:NetIncomeLoss",
+          "periodEnd": "2025-12-31",
+          "value": 388926000
+        },
+        {
+          "concept": "keyFigures.bookValuePerShare",
+          "periodEnd": "2021-12-31",
+          "value": 18.25
+        },
+        {
+          "concept": "keyFigures.bookValuePerShare",
+          "periodEnd": "2025-12-31",
+          "value": 33.98
+        },
+        {
+          "concept": "us-gaap:CommonStockSharesOutstanding",
+          "periodEnd": "2025-12-31",
+          "value": 76285242
+        }
+      ],
+      "madeIn": "2022",
+      "page": 1
+    },
+    {
+      "doc": "proxy-2022",
+      "quote": "We believe our success to date and customer and credit risk strategies will allow us to continue to achieve our goals of growing our customer base and delivering strong returns to our shareholders in a manner that is balanced, profitable, and broadly sustainable.",
+      "target": "Grow the customer base and keep returns strong",
+      "outcome": "KEPT",
+      "actual": "Master policies issued rose from 1,732 at the end of 2021 to 2,193 at the end of 2025, and return on equity stayed between 16.2% and 18.4% from 2022 to 2025.",
+      "actualFacts": [
+        {
+          "concept": "keyFigures.returnOnEquityPct",
+          "periodEnd": "2022-12-31",
+          "value": 18.4
+        },
+        {
+          "concept": "keyFigures.returnOnEquityPct",
+          "periodEnd": "2025-12-31",
+          "value": 16.2
+        }
+      ],
+      "actualEvidence": [
+        {
+          "doc": "10k-2021",
+          "quote": "As of December 31, 2021, we had issued master policies with 1,732 customers, including national and regional mortgage banks, money center banks, credit unions, community banks, builder-owned mortgage lenders, internet-sourced lenders and other non-bank lenders.",
+          "page": 5
+        },
+        {
+          "doc": "10k-2025",
+          "quote": "As of December 31, 2025, we had issued master policies with 2,193 customers, including national and regional mortgage banks, money center banks, credit unions, community banks, builder-owned mortgage lenders, internet-sourced lenders and other non-bank lenders.",
+          "page": 7
+        }
+      ],
+      "madeIn": "2022",
+      "page": 7
+    }
+  ],
+  "business": {
+    "howItMakesMoney": [
+      "Mortgage lenders, or the borrowers they pass the cost to, pay NMI premiums to insure low-down-payment home loans against part of the loss if the borrower defaults, cover that Fannie Mae and Freddie Mac require before they will buy such loans.",
+      "Profit comes from earning those premiums for as long as each loan stays insured, plus income on the bond portfolio, less claims, operating costs and the premiums passed to reinsurers.",
+      "The main thing that can go wrong is a housing downturn: rising unemployment and falling home prices turn defaults into claims, and premiums on policies already written cannot be raised to compensate."
+    ],
+    "toUnderstand": [
+      "How mortgage defaults and claim sizes move with unemployment and house prices, and how far the low-loss years of 2021-2025 are from what a recession would bring.",
+      "That loss reserves cover only loans already in default, so a downturn's losses on today's performing loans are not yet in the accounts.",
+      "How quota-share and excess-of-loss reinsurance (ceded premiums, ceding and profit commissions) shape reported premiums, claims and capital.",
+      "The GSEs' capital rules for mortgage insurers (PMIERs) and FHFA housing policy, which decide how much capital NMI must hold and how much lenders need private mortgage insurance.",
+      "How interest rates and refinancing waves change persistency, and so how long each policy keeps paying premiums."
+    ]
+  },
+  "documents": [
+    {
+      "id": "ars-2025",
+      "title": "Annual report to shareholders for fiscal 2025 (ARS)",
+      "form": "ARS",
+      "filed": "2026-03-26",
+      "url": "https://www.sec.gov/Archives/edgar/data/1547903/000154790326000021/a2025annualreport10-kwrap.htm"
+    },
+    {
+      "id": "ars-2022",
+      "title": "Annual report to shareholders for fiscal 2022 (ARS)",
+      "form": "ARS",
+      "filed": "2023-03-31",
+      "url": "https://www.sec.gov/Archives/edgar/data/1547903/000154790323000065/a2022annualreportfiling.pdf"
+    },
+    {
+      "id": "proxy-2026",
+      "title": "Proxy statement filed 2026-03-26 (DEF 14A)",
+      "form": "DEF 14A",
+      "filed": "2026-03-26",
+      "url": "https://www.sec.gov/Archives/edgar/data/1547903/000154790326000019/nmih-20260326.htm"
+    },
+    {
+      "id": "results-2025",
+      "title": "Full-year 2025 results release (8-K exhibit EX-99)",
+      "form": "EX-99",
+      "filed": "2026-02-10",
+      "url": "https://www.sec.gov/Archives/edgar/data/1547903/000154790326000004/exhibit991q42025earnings.htm"
+    },
+    {
+      "id": "10k-2020",
+      "title": "10-K annual report for the year to 2020-12-31",
+      "form": "10-K",
+      "filed": "2021-02-24",
+      "url": "https://www.sec.gov/Archives/edgar/data/1547903/000154790321000055/nmih-20201231.htm"
+    },
+    {
+      "id": "10k-2025",
+      "title": "10-K annual report for the year to 2025-12-31",
+      "form": "10-K",
+      "filed": "2026-02-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/1547903/000154790326000011/nmih-20251231.htm"
+    },
+    {
+      "id": "results-2021",
+      "title": "Full-year 2021 results release (8-K exhibit EX-99.1)",
+      "form": "EX-99.1",
+      "filed": "2022-02-15",
+      "url": "https://www.sec.gov/Archives/edgar/data/1547903/000154790322000050/exhibit991q42021earnings.htm"
+    },
+    {
+      "id": "10k-2023",
+      "title": "10-K annual report for the year to 2023-12-31",
+      "form": "10-K",
+      "filed": "2024-02-15",
+      "url": "https://www.sec.gov/Archives/edgar/data/1547903/000154790324000035/nmih-20231231.htm"
+    },
+    {
+      "id": "proxy-2022",
+      "title": "Proxy statement filed 2022-03-29 (DEF 14A)",
+      "form": "DEF 14A",
+      "filed": "2022-03-29",
+      "url": "https://www.sec.gov/Archives/edgar/data/1547903/000154790322000078/nmih2022proxy.htm"
+    },
+    {
+      "id": "10k-2024",
+      "title": "10-K annual report for the year to 2024-12-31",
+      "form": "10-K",
+      "filed": "2025-02-14",
+      "url": "https://www.sec.gov/Archives/edgar/data/1547903/000154790325000026/nmih-20241231.htm"
+    },
+    {
+      "id": "results-2022",
+      "title": "Full-year 2022 results release (8-K exhibit EX-99.1)",
+      "form": "8-K",
+      "filed": "2023-02-14",
+      "url": "https://www.sec.gov/Archives/edgar/data/1547903/000154790323000031/exhibit991q42022earnings.htm"
+    },
+    {
+      "id": "10k-2021",
+      "title": "10-K annual report for the year to 2021-12-31",
+      "form": "10-K",
+      "filed": "2022-02-16",
+      "url": "https://www.sec.gov/Archives/edgar/data/1547903/000154790322000060/nmih-20211231.htm"
+    }
+  ],
+  "verification": {
+    "checkedAt": "2026-12-21",
+    "packBuiltAt": "2026-12-21T01:03:20.934Z",
+    "quotes": 44,
+    "exact": 43,
+    "approximate": 0,
+    "ocr": 1,
+    "unchecked": 0,
+    "facts": 13
+  }
+}
