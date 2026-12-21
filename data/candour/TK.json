@@ -1,0 +1,496 @@
+{
+  "schemaVersion": 1,
+  "ticker": "TK",
+  "company": "TEEKAY CORP LTD",
+  "coverage": "SEC_FILINGS",
+  "assessedAt": "2026-12-21",
+  "latestAnnualReport": "20f-2025",
+  "headline": "Teekay files a bare 20-F with no shareholder letter, so its candour about results and mistakes cannot be judged; its concrete plans of 2021-23 were carried out and its reporting is consistent, but executive and director bonuses are disclosed only in total, without measures or reasons.",
+  "answers": {
+    "letter": {
+      "verdict": "NOT_ENOUGH_EVIDENCE",
+      "summary": "There is no shareholder letter to judge. Teekay files as a foreign private issuer and its annual report to shareholders is the 20-F itself; the only 'Dear Shareholder' letter on EDGAR, in the 2026 proxy statement furnished on Form 6-K, is a short invitation to the annual meeting. The 20-F does name a sound yardstick, increasing intrinsic value per share, but it never estimates that value or reports progress against it. The nearest substitute, the chief executive's quoted commentary in results releases, ran through fiscal 2024 (when it led with $112 million of adjusted net income) and stopped in 2025, when Teekay switched to short quarterly updates to cut costs.",
+      "evidence": [
+        {
+          "doc": "agm-2026",
+          "quote": "Our 2025 Annual Report on Form 20-F constitutes our annual report to shareholders.",
+          "page": 7
+        },
+        {
+          "doc": "agm-2026",
+          "quote": "On behalf of the Board of Directors, it is my pleasure to extend to you an invitation to attend the 2026 annual general meeting of shareholders of Teekay Corporation Ltd.",
+          "page": 4
+        },
+        {
+          "doc": "20f-2025",
+          "quote": "Our primary financial objective for Teekay Parent is to increase Teekay’s intrinsic value per share, which includes, among other things, increasing the intrinsic value of Teekay Tankers.",
+          "page": 25
+        },
+        {
+          "doc": "results-2024",
+          "quote": "Teekay posted strong financial results for the fourth quarter and full year 2024, generating $112 million in adjusted net income attributable to shareholders in 2024,",
+          "page": 4
+        },
+        {
+          "doc": "q1-2025",
+          "quote": "As Teekay Tankers is now the sole asset owner and operating platform within the Teekay Group, Teekay has decided to simplify its quarterly reporting in order to streamline processes and reduce costs.",
+          "page": 4
+        }
+      ],
+      "missing": "A shareholder letter: none is filed on EDGAR for 2020-2025. Teekay's annual report to shareholders is the bare 20-F, and the chief executive's letter in the 2026 proxy statement (6-K) only invites shareholders to the annual meeting."
+    },
+    "mistakes": {
+      "verdict": "NOT_ENOUGH_EVIDENCE",
+      "summary": "There is no letter to test. The larger setbacks the filings record come before the last three years: impairments of $149.2 million in 2020 and $92.4 million in 2021, and a net loss attributable to shareholders of $82.9 million in 2020 (XBRL); since then profit has fallen rather than turned to losses, net income attributable to shareholders sliding from $150.6 million in 2023 to $98.1 million in 2025 (XBRL). The 20-F explains such declines with figures (lower spot rates cut 2025 operating income by $65.1 million), but that is required disclosure, not management owning a misjudgement. The chief executive's commentary in results releases is no substitute: in the fiscal 2021 release it opened on adjusted results that 'came in better' while the highlights recorded a $17.4 million GAAP loss for the quarter, and the fiscal 2025 update carried no commentary at all.",
+      "evidence": [
+        {
+          "doc": "20f-2022",
+          "quote": "We recognized asset impairment charges of $92.4 million and $149.2 million in 2021 and 2020, respectively, in relation to continuing operations.",
+          "page": 14
+        },
+        {
+          "doc": "20f-2025",
+          "quote": "a decrease of $65.1 million as a result of lower overall average realized spot TCE rates earned by our Suezmax tankers and Aframax / LR2 tankers in 2025 compared to 2024; and",
+          "page": 47
+        },
+        {
+          "doc": "results-2021",
+          "quote": "Our adjusted results in the fourth quarter of 2021 came in better than the previous quarter mainly due to a modest improvement in crude spot tanker rates during the quarter,",
+          "page": 4
+        },
+        {
+          "doc": "results-2021",
+          "quote": "GAAP net loss attributable to shareholders of Teekay of $17.4 million, or $0.17 per share, and adjusted net income attributable to shareholders of Teekay(2) of $8.4 million, or $0.08 per share, in the fourth quarter of 2021",
+          "page": 3
+        }
+      ],
+      "missing": "A shareholder letter or other management narrative to owners for 2023-2025 (or any earlier year): the annual reports on EDGAR are bare 20-Fs, and the fiscal 2025 results update carries no management commentary."
+    },
+    "promises": {
+      "verdict": "YES",
+      "summary": "Teekay set no financial targets (no return, growth or capital goals), which is no failing; its checkable commitments in 2021-2023 were specific acts, and these were carried out. The 2020 20-F said Teekay Parent would not keep its three FPSO units, and it held none by the end of 2022; the February 2023 plan to refinance 19 of Teekay Tankers' sale-leaseback vessels with a $350 million revolver was done in May 2023, as scheduled; and the $30 million buyback authorised in March 2023 was completed, with $50.7 million spent on buybacks in 2023 (XBRL). The broad ambition the 2022 20-F called 'a principal component' of strategy, to invest in the wider shipping sector and potentially in new and adjacent markets, came to little: the parent put money only into more Teekay Tankers shares ($4.8 million in 2023, $50.0 million in 2024), leaving it at the end of 2025 with that stake and $120.2 million of cash, and the 2024 20-F dropped the 'new and adjacent markets' wording without comment.",
+      "evidence": [
+        {
+          "doc": "20f-2020",
+          "quote": "Teekay Parent currently owns three FPSO units; however, Teekay Parent does not intend to retain these assets over the long term.",
+          "page": 28
+        },
+        {
+          "doc": "20f-2022",
+          "quote": "As at December 31, 2022, Teekay Parent had no direct interests in any vessels or FPSO units.",
+          "page": 46
+        },
+        {
+          "doc": "20f-2023",
+          "quote": "In May 2023, Teekay Tankers entered into a new secured revolving credit facility agreement (or the 2023 Revolver) for up to $350.0 million to refinance 19 vessels, which vessels include the nine, six and four vessels Teekay Tankers repurchased in March 2023, May 2023 and September 2023, respectively, that were previously subject to sale-leaseback financing arrangements.",
+          "page": 46
+        },
+        {
+          "doc": "20f-2023",
+          "quote": "As at the date of this Annual Report, we have completed the two $30 million repurchase programs as shown in the table below.",
+          "page": 72
+        },
+        {
+          "doc": "20f-2022",
+          "quote": "A principal component of our business strategy is seeking suitable investment or acquisition opportunities in both the broader shipping sector and, potentially, in new and adjacent markets, particularly following our sale of the Teekay Gas Business.",
+          "page": 11
+        },
+        {
+          "doc": "20f-2024",
+          "quote": "During 2024, Teekay Parent purchased 0.8 million of Teekay Tankers Class A common shares through open market purchases for $50.0 million (2023 - 0.1 million shares for $4.8 million).",
+          "page": 55
+        },
+        {
+          "doc": "20f-2025",
+          "quote": "The assets of Teekay Parent consist of Teekay Parent's controlling interest in publicly-listed Teekay Tankers, and a cash and short-term investments position of $120.2 million as at December 31, 2025.",
+          "page": 42
+        },
+        {
+          "doc": "20f-2024",
+          "quote": "positions us well to pursue investments both in crude oil and product transportation and broader shipping markets where we can leverage our operating franchise and the proven capabilities of the Teekay platform to create long-term shareholder value.",
+          "page": 42
+        }
+      ]
+    },
+    "consistency": {
+      "verdict": "YES",
+      "summary": "Reporting has been steady and each change explained. The segments tracked the disposals: the 2021 20-F moved the sold gas business into discontinued operations for every year shown, the 2023 20-F folded the emptied Offshore Production segment into Marine Services and Other and restated the comparatives, and the 2024 20-F relabelled the two remaining segments as lines of business (Tankers; Marine Services and Other), showing 2023 on the same basis. EBITDA and adjusted EBITDA are defined and reconciled in every 20-F from 2020 to 2025, and net revenues from 2021. Results releases headlined both GAAP and adjusted net income through fiscal 2024, even when the adjusted figure was the lower one ($111.9 million against $133.8 million in 2024); from 2025 Teekay issues short quarterly updates with GAAP figures only, a change it explained as a cost-cutting simplification, and they still footnote the vessel-sale gains inside GAAP earnings.",
+      "evidence": [
+        {
+          "doc": "20f-2021",
+          "quote": "All revenues and expenses of the Teekay Gas Business prior to the sale and for the periods covered by the consolidated statements of (loss) income in these consolidated financial statements have been aggregated and presented separately from the continuing operations of Teekay.",
+          "page": 39
+        },
+        {
+          "doc": "20f-2023",
+          "quote": "Starting in 2023, Teekay Parent elected to combine its Offshore Production segment with the Marine Services and Other segment, and presented the comparative figures accordingly.",
+          "page": 98
+        },
+        {
+          "doc": "20f-2024",
+          "quote": "The Company allocates capital and assesses performance from the perspective of the Company's lines of business. The Company has two primary lines of business: (1) tankers and (2) marine services.",
+          "page": 97
+        },
+        {
+          "doc": "20f-2021",
+          "quote": "EBITDA and Adjusted EBITDA are non-GAAP financial measures. EBITDA represents earnings before interest, taxes, depreciation and amortization.",
+          "page": 66
+        },
+        {
+          "doc": "20f-2025",
+          "quote": "Net revenues, EBITDA and Adjusted EBITDA are non-GAAP financial measures. Definitions and an explanations of the usefulness and purpose of these measures as well as reconciliations to the most directly comparable financial measures calculated and presented in accordance with GAAP are contained in the section “Non-GAAP Financial Measures”",
+          "page": 46
+        },
+        {
+          "doc": "results-2024",
+          "quote": "Fiscal year 2024 GAAP net income attributable to shareholders of Teekay of $133.8 million, or $1.47 per share, and adjusted net income attributable to shareholders of Teekay of $111.9 million, or $1.23 per share",
+          "page": 3
+        },
+        {
+          "doc": "q1-2025",
+          "quote": "As Teekay Tankers is now the sole asset owner and operating platform within the Teekay Group, Teekay has decided to simplify its quarterly reporting in order to streamline processes and reduce costs.",
+          "page": 4
+        },
+        {
+          "doc": "results-2025",
+          "quote": "includes $7.0 million, or $0.08 per share, $8.7 million, or $0.10 per share, and $8.2 million, or $0.09 per share, respectively, related to gains on Teekay Tankers' vessel sales.",
+          "page": 3
+        }
+      ]
+    },
+    "pay": {
+      "verdict": "PARTLY",
+      "summary": "Teekay files no US proxy statement and discloses pay only in outline. For 2025 the 20-F gives a single $5.7 million total for its two executives, who are employees of Teekay Tankers, of which $4.4 million was bonus (including a $2.7 million cash bonus paid directly by Teekay), with no measures, weights or reasons; Teekay granted no equity that year, and its restricted stock units vest in equal parts over three years with no performance condition. The last full account, in the 2022 proxy, measured the corporate part of the bonus by consolidated adjusted net income before non-controlling interests, an adjusted-profit figure that counts the listed subsidiaries' earnings in full. Directors were also paid an unexplained $1.2 million cash bonus in 2025, nearly four times their $310,000 of regular cash fees. Related parties are named with amounts (three directors tied to the largest shareholder; $0.3 million reimbursed to Teekay Tankers for the executives' time), but perquisites appear only inside $0.4 million of 'pension and other benefits'.",
+      "evidence": [
+        {
+          "doc": "20f-2025",
+          "quote": "The aggregate compensation earned in 2025 by Teekay’s executive officers, including Messrs. Hvid and Speers, from Teekay and Teekay Tankers, was $5.7 million. This is comprised of base salary ($0.9 million), annual bonus ($4.4 million), inclusive of the $2.7 million cash bonus paid directly by Teekay, and pension and other benefits ($0.4 million).",
+          "page": 61
+        },
+        {
+          "doc": "20f-2025",
+          "quote": "During 2025, Teekay did not grant stock options or restricted stock units to employees or its executive officers.",
+          "page": 61
+        },
+        {
+          "doc": "20f-2025",
+          "quote": "RSUs granted to employees follow a graded vesting schedule over three years with equal tranches vesting annually, with expenses recognized over three years, or accelerated, if the recipient meets certain retirement eligibility criteria.",
+          "page": 103
+        },
+        {
+          "doc": "agm-2022",
+          "quote": "Teekay’s annual short-term incentive program for executives is linked to company and team performance. Teekay’s financial corporate performance for 2021 was measured using Teekay Corporation’s consolidated adjusted net income (before non-controlling interest). It includes the results of Teekay’s publicly listed subsidiaries during 2021 (Teekay LNG Partners L.P. and Teekay Tankers Ltd.).",
+          "page": 22
+        },
+        {
+          "doc": "20f-2025",
+          "quote": "In addition, an aggregate cash bonus of $1.2 million was paid to certain active directors and directors who previously served on the board in the prior year.",
+          "page": 60
+        },
+        {
+          "doc": "20f-2025",
+          "quote": "The four non-employee directors who served on the Board during 2025 received aggregate cash fees of $310,000 for their Board and Board committee service during 2025.",
+          "page": 60
+        },
+        {
+          "doc": "20f-2025",
+          "quote": "In making this determination, the Board considered the relationships of Rudolph Krediet, Poul Karlshoej and Peter Antturi with our largest shareholder or its affiliates and concluded these relationships do not materially affect their independence as directors.",
+          "page": 61
+        },
+        {
+          "doc": "20f-2025",
+          "quote": "Pursuant to the management services agreements, Teekay reimbursed Teekay Tankers a total of $0.3 million for time spent by Teekay Tankers’ employees Messrs. Hvid and Speers on Teekay management matters during the year ended December 31, 2025.",
+          "page": 61
+        }
+      ]
+    },
+    "business": {
+      "verdict": "YES",
+      "summary": "The 20-F makes the economics plain. Teekay is now a holding company whose assets are a controlling stake in Teekay Tankers (30.7% of the economics and 54.8% of the votes in March 2026) and $120.2 million of cash, so most of the profit it consolidates belongs to others: only $98.1 million of $352.0 million in 2025 was attributable to Teekay's shareholders (XBRL). Teekay Tankers is paid to move crude oil and products, mostly on single spot voyages (30 of its owned ships at the end of 2025), and also runs 11 Australian government ships under long-term contracts, so its profit moves with spot rates, which cut 2025 operating income by $65.1 million, while $100.5 million of gains on selling old ships helped. The filings say plainly that spot rates have at times fallen below the cost of running the ships.",
+      "evidence": [
+        {
+          "doc": "20f-2025",
+          "quote": "At March 1, 2026, we have an economic ownership interest of 30.7% in Teekay Tankers and hold 54.8% of the voting power of Teekay Tankers, through our ownership of Teekay Tankers' Class A and Class B common shares. Teekay Tankers includes all of our conventional crude oil and product tankers.",
+          "page": 25
+        },
+        {
+          "doc": "20f-2025",
+          "quote": "The assets of Teekay Parent consist of Teekay Parent's controlling interest in publicly-listed Teekay Tankers, and a cash and short-term investments position of $120.2 million as at December 31, 2025.",
+          "page": 42
+        },
+        {
+          "doc": "20f-2025",
+          "quote": "Under a typical voyage charter in the spot market, the shipowner is paid on the basis of moving cargo from a loading port to a discharge port. The shipowner is responsible for paying both vessel operating costs and voyage expenses, and the charterer is responsible for any delay at the loading or discharging ports.",
+          "page": 28
+        },
+        {
+          "doc": "20f-2025",
+          "quote": "As of December 31, 2025, a total of 30 of our owned vessels and three time chartered-in vessels operated in the spot market through employment on spot voyage charters.",
+          "page": 28
+        },
+        {
+          "doc": "20f-2025",
+          "quote": "Our marine services business in Australia provides operations, supply, maintenance and engineering support, as well as crewing and training services, primarily under long-term contracts with the Commonwealth of Australia, for 11 Australian government-owned vessels.",
+          "page": 30
+        },
+        {
+          "doc": "20f-2025",
+          "quote": "a decrease of $65.1 million as a result of lower overall average realized spot TCE rates earned by our Suezmax tankers and Aframax / LR2 tankers in 2025 compared to 2024; and",
+          "page": 47
+        },
+        {
+          "doc": "20f-2025",
+          "quote": "During 2025, Teekay Tankers sold eight 2006 to 2009-built Suezmax tankers and three 2006 to 2007-built Aframax / LR2 tankers for a total price of $341.0 million, which resulted in an aggregate gain on sales of $100.5 million during 2025.",
+          "page": 42
+        },
+        {
+          "doc": "20f-2025",
+          "quote": "In the past, there have been periods when spot rates declined below the operating cost of the vessels.",
+          "page": 29
+        }
+      ]
+    }
+  },
+  "promiseChecks": [
+    {
+      "doc": "20f-2020",
+      "quote": "Teekay Parent currently owns three FPSO units; however, Teekay Parent does not intend to retain these assets over the long term.",
+      "target": "Exit the three FPSO (floating oil production) units",
+      "outcome": "KEPT",
+      "actual": "The Petrojarl Banff went for recycling in May 2021, the Sevan Hummingbird was sold in July 2022 and the Petrojarl Foinaven went to an EU-approved yard for green recycling in October 2022, so Teekay Parent held no FPSO units at the end of 2022; the last recycling was completed in mid-2024.",
+      "actualEvidence": [
+        {
+          "doc": "20f-2022",
+          "quote": "As at December 31, 2022, Teekay Parent had no direct interests in any vessels or FPSO units. On October 21, 2022, Teekay Parent delivered the Petrojarl Foinaven FPSO unit to an EU-approved shipyard for green recycling.",
+          "page": 46
+        },
+        {
+          "doc": "20f-2022",
+          "quote": "On July 1, 2022, Teekay Parent completed the sale of the Sevan Hummingbird FPSO unit to a third party. In May 2021 Teekay Parent delivered the Petrojarl Banff FPSO unit to a shipyard for recycling.",
+          "page": 46
+        },
+        {
+          "doc": "20f-2024",
+          "quote": "The green recycling of Teekay Parent's Petrojarl Foinaven FPSO unit was completed mid-2024 in an EU-approved shipyard and, as a result, Teekay Parent has no further interests in FPSOs.",
+          "page": 44
+        }
+      ],
+      "madeIn": "2021",
+      "page": 28
+    },
+    {
+      "doc": "20f-2022",
+      "quote": "In February 2023, Teekay Tankers signed a term sheet for a new secured revolving credit facility for up to $350.0 million to refinance 19 vessels (including the 15 vessels mentioned above and below) currently under sale-leaseback financing arrangements. The facility is expected to be completed during the second quarter of 2023.",
+      "target": "Refinance 19 sale-leaseback vessels with a new $350 million revolver in the second quarter of 2023",
+      "outcome": "KEPT",
+      "actual": "Teekay Tankers signed the $350.0 million revolver in May 2023 to refinance the 19 vessels, and by the end of 2023 it had no long-term debt outstanding, with $321.8 million available under the facility; consolidated long-term debt was nil (XBRL).",
+      "actualFacts": [
+        {
+          "concept": "us-gaap:LongTermDebt",
+          "periodEnd": "2023-12-31",
+          "value": 0
+        }
+      ],
+      "actualEvidence": [
+        {
+          "doc": "20f-2023",
+          "quote": "In May 2023, Teekay Tankers entered into a new secured revolving credit facility agreement (or the 2023 Revolver) for up to $350.0 million to refinance 19 vessels, which vessels include the nine, six and four vessels Teekay Tankers repurchased in March 2023, May 2023 and September 2023, respectively, that were previously subject to sale-leaseback financing arrangements.",
+          "page": 46
+        },
+        {
+          "doc": "20f-2023",
+          "quote": "As of December 31, 2023, Teekay Tankers had no outstanding long-term debt and $321.8 million was available to it under its revolving credit facility.",
+          "page": 14
+        }
+      ],
+      "madeIn": "2023",
+      "page": 43
+    },
+    {
+      "doc": "20f-2022",
+      "quote": "On March 22, 2023, we publicly announced that our Board of Directors had authorized a new share repurchase program for the repurchase of up to $30 million of the our outstanding common shares.",
+      "target": "Buy back up to $30 million of shares under the March 2023 programme",
+      "outcome": "KEPT",
+      "actual": "The 2023 20-F, filed in March 2024, reported both $30 million programmes completed; Teekay spent $50.7 million on buybacks in 2023 and shares outstanding fell to 91.0 million from 98.3 million (XBRL).",
+      "actualFacts": [
+        {
+          "concept": "us-gaap:PaymentsForRepurchaseOfCommonStock",
+          "periodEnd": "2023-12-31",
+          "value": 50713000
+        },
+        {
+          "concept": "us-gaap:CommonStockSharesOutstanding",
+          "periodEnd": "2022-12-31",
+          "value": 98318395
+        },
+        {
+          "concept": "us-gaap:CommonStockSharesOutstanding",
+          "periodEnd": "2023-12-31",
+          "value": 91006182
+        }
+      ],
+      "actualEvidence": [
+        {
+          "doc": "20f-2023",
+          "quote": "As at the date of this Annual Report, we have completed the two $30 million repurchase programs as shown in the table below.",
+          "page": 72
+        }
+      ],
+      "madeIn": "2023",
+      "page": 72
+    },
+    {
+      "doc": "20f-2022",
+      "quote": "A principal component of our business strategy is seeking suitable investment or acquisition opportunities in both the broader shipping sector and, potentially, in new and adjacent markets, particularly following our sale of the Teekay Gas Business.",
+      "target": "Invest the gas-sale proceeds in the wider shipping sector and, potentially, in new and adjacent markets",
+      "outcome": "PARTLY_KEPT",
+      "actual": "Teekay Parent's only new investments were more Teekay Tankers shares ($4.8 million in 2023 and $50.0 million in 2024), and at the end of 2025 its assets were that stake and $120.2 million of cash. Nothing went into new or adjacent markets; cash went instead to buybacks ($66.3 million in 2024) and special dividends ($85.0 million in 2024 and $85.3 million in 2025, XBRL), and the 2024 20-F replaced the 'new and adjacent markets' wording with crude oil, product and broader shipping markets, without comment.",
+      "actualFacts": [
+        {
+          "concept": "us-gaap:PaymentsForRepurchaseOfCommonStock",
+          "periodEnd": "2024-12-31",
+          "value": 66280000
+        },
+        {
+          "concept": "us-gaap:PaymentsOfDividends",
+          "periodEnd": "2024-12-31",
+          "value": 85018000
+        },
+        {
+          "concept": "us-gaap:PaymentsOfDividends",
+          "periodEnd": "2025-12-31",
+          "value": 85269000
+        }
+      ],
+      "actualEvidence": [
+        {
+          "doc": "20f-2024",
+          "quote": "During 2024, Teekay Parent purchased 0.8 million of Teekay Tankers Class A common shares through open market purchases for $50.0 million (2023 - 0.1 million shares for $4.8 million).",
+          "page": 55
+        },
+        {
+          "doc": "20f-2025",
+          "quote": "The assets of Teekay Parent consist of Teekay Parent's controlling interest in publicly-listed Teekay Tankers, and a cash and short-term investments position of $120.2 million as at December 31, 2025.",
+          "page": 42
+        },
+        {
+          "doc": "20f-2024",
+          "quote": "positions us well to pursue investments both in crude oil and product transportation and broader shipping markets where we can leverage our operating franchise and the proven capabilities of the Teekay platform to create long-term shareholder value.",
+          "page": 42
+        }
+      ],
+      "madeIn": "2023",
+      "page": 11
+    }
+  ],
+  "business": {
+    "howItMakesMoney": [
+      "Teekay is a holding company whose assets are a controlling stake in Teekay Tankers (30.7% of the economics and 54.8% of the votes in March 2026) and $120.2 million of cash, and Teekay Tankers is paid to carry crude oil and refined products in its tankers, mostly on single-voyage spot charters, and to run 11 ships for the Australian government.",
+      "Profit is what the ships earn at spot rates less the running and voyage costs the owner pays, plus gains on selling older ships ($100.5 million in 2025), and only part of it reaches Teekay's shareholders ($98.1 million of $352.0 million of consolidated net income in 2025).",
+      "The main thing that can go wrong is a slump in spot tanker rates, which rise and fall with the tanker cycle and have in the past dropped below the cost of running the ships."
+    ],
+    "toUnderstand": [
+      "What moves mid-size tanker spot rates, since nearly all of Teekay Tankers' owned ships trade spot and rates have at times fallen below the cost of running them.",
+      "The holding structure: Teekay consolidates Teekay Tankers but owns about 31% of it, so most consolidated profit belongs to Teekay Tankers' other shareholders ($253.9 million of $352.0 million in 2025, XBRL), and a Teekay share is in effect a slice of that stake plus Teekay Parent's cash.",
+      "How much of recent profit came from selling older ships at a gain ($100.5 million in 2025) rather than from operating them, and what renewing the fleet will cost.",
+      "The governance: three directors are tied to Teekay's largest shareholder, and Teekay's two executives are employed by Teekay Tankers, so dealings between the two companies deserve scrutiny.",
+      "What management will do with Teekay Parent's cash ($120.2 million at the end of 2025), given its stated aim of raising intrinsic value per share; so far surplus cash has gone to buybacks, special dividends and more Teekay Tankers shares."
+    ]
+  },
+  "documents": [
+    {
+      "id": "agm-2026",
+      "title": "Notice of 2026 annual general meeting and proxy statement (6-K)",
+      "form": "6-K",
+      "filed": "2026-05-06",
+      "url": "https://www.sec.gov/Archives/edgar/data/911971/000091197126000019/tkc-2026agmnoticeandproxys.htm"
+    },
+    {
+      "id": "20f-2025",
+      "title": "20-F annual report for the year to 2025-12-31",
+      "form": "20-F",
+      "filed": "2026-03-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/911971/000091197126000015/tk-20251231.htm"
+    },
+    {
+      "id": "results-2024",
+      "title": "Q4 and full-year 2024 results release (6-K)",
+      "form": "6-K",
+      "filed": "2025-02-19",
+      "url": "https://www.sec.gov/Archives/edgar/data/911971/000091197125000003/tkq4-24erdocument.htm"
+    },
+    {
+      "id": "q1-2025",
+      "title": "Q1 2025 results release (6-K)",
+      "form": "6-K",
+      "filed": "2025-05-07",
+      "url": "https://www.sec.gov/Archives/edgar/data/911971/000091197125000010/tkq1-25pressrelease.htm"
+    },
+    {
+      "id": "20f-2022",
+      "title": "20-F annual report for the year to 2022-12-31",
+      "form": "20-F",
+      "filed": "2023-03-31",
+      "url": "https://www.sec.gov/Archives/edgar/data/911971/000162828023010070/tk-20221231.htm"
+    },
+    {
+      "id": "results-2021",
+      "title": "Q4 and full-year 2021 results release (6-K)",
+      "form": "6-K",
+      "filed": "2022-03-08",
+      "url": "https://www.sec.gov/Archives/edgar/data/911971/000162828022005269/tkq4-21erdocument.htm"
+    },
+    {
+      "id": "20f-2020",
+      "title": "20-F annual report for the year to 2020-12-31",
+      "form": "20-F",
+      "filed": "2021-04-01",
+      "url": "https://www.sec.gov/Archives/edgar/data/911971/000162828021006373/tk-20201231.htm"
+    },
+    {
+      "id": "20f-2023",
+      "title": "20-F annual report for the year to 2023-12-31",
+      "form": "20-F",
+      "filed": "2024-03-15",
+      "url": "https://www.sec.gov/Archives/edgar/data/911971/000162828024011405/tk-20231231.htm"
+    },
+    {
+      "id": "20f-2024",
+      "title": "20-F annual report for the year to 2024-12-31",
+      "form": "20-F",
+      "filed": "2025-03-14",
+      "url": "https://www.sec.gov/Archives/edgar/data/911971/000091197125000007/tk-20241231.htm"
+    },
+    {
+      "id": "20f-2021",
+      "title": "20-F annual report for the year to 2021-12-31",
+      "form": "20-F",
+      "filed": "2022-04-06",
+      "url": "https://www.sec.gov/Archives/edgar/data/911971/000162828022008587/tk-20211231.htm"
+    },
+    {
+      "id": "results-2025",
+      "title": "Q4 and full-year 2025 results release (6-K)",
+      "form": "6-K",
+      "filed": "2026-02-18",
+      "url": "https://www.sec.gov/Archives/edgar/data/911971/000091197126000003/tkq4-25pressrelease.htm"
+    },
+    {
+      "id": "agm-2022",
+      "title": "Notice of 2022 annual meeting and proxy statement (6-K)",
+      "form": "6-K",
+      "filed": "2022-05-06",
+      "url": "https://www.sec.gov/Archives/edgar/data/911971/000119312522143737/d325693d6k.htm"
+    }
+  ],
+  "verification": {
+    "checkedAt": "2026-12-21",
+    "packBuiltAt": "2026-12-21T10:25:56.307Z",
+    "quotes": 54,
+    "exact": 54,
+    "approximate": 0,
+    "ocr": 0,
+    "unchecked": 0,
+    "facts": 7
+  }
+}
