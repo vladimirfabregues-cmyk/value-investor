@@ -59,13 +59,14 @@ afterEach(() => {
 describe("runScreenChunk", () => {
   it("screens every company when the source answers", async () => {
     answer({});
-    expect(await run(12, true)).toEqual({ processed: 12, errors: 0, lastTicker: "T11", blocked: false });
+    expect(await run(12, true)).toEqual({ processed: 12, errors: 0, stale: 0, retry: [], lastTicker: "T11", blocked: false });
     expect(db.appendScreenSnapshot).toHaveBeenCalledTimes(12);
   });
 
   it("stops before a wave the source refused entirely, so it can be retried", async () => {
     answer(second(throttled));
-    expect(await run(12, true)).toEqual({ processed: 6, errors: 0, lastTicker: "T5", blocked: true });
+    // The refused wave is not counted: the caller resumes at it, so it is not offered for a retry either.
+    expect(await run(12, true)).toEqual({ processed: 6, errors: 0, stale: 0, retry: [], lastTicker: "T5", blocked: true });
     // Raw library errors (e.g. from the FX lookup) count as the source not answering too.
     answer(second(() => Object.assign(new Error("Too Many Requests"), { name: "HTTPError", code: 429 })));
     expect(await run(12, true)).toMatchObject({ processed: 6, blocked: true });
@@ -73,7 +74,7 @@ describe("runScreenChunk", () => {
 
   it("keeps the old behaviour when not asked to stop", async () => {
     answer(second(throttled));
-    expect(await run(12, false)).toEqual({ processed: 12, errors: 6, lastTicker: "T11", blocked: false });
+    expect(await run(12, false)).toMatchObject({ processed: 12, errors: 6, lastTicker: "T11", blocked: false });
   });
 
   it("does not read unknown tickers or a partly answered wave as a refusal", async () => {
@@ -81,6 +82,20 @@ describe("runScreenChunk", () => {
     expect(await run(12, true)).toMatchObject({ processed: 12, errors: 6, blocked: false });
     answer({ T6: throttled, T7: throttled, T8: throttled, T9: throttled, T10: throttled });
     expect(await run(12, true)).toMatchObject({ processed: 12, errors: 5, blocked: false });
+  });
+
+  it("names the companies the source refused, so they can be screened again later", async () => {
+    // A refusal that starts mid-wave: five of six refused, the sixth answered.
+    answer({ T6: throttled, T7: throttled, T8: throttled, T9: throttled, T10: throttled });
+    expect(await run(12, true)).toMatchObject({ errors: 5, retry: ["T6", "T7", "T8", "T9", "T10"] });
+    // Without stopping, every refused company is named.
+    answer(second(throttled));
+    expect(await run(12, false)).toMatchObject({ retry: ["T6", "T7", "T8", "T9", "T10", "T11"] });
+  });
+
+  it("does not offer unknown tickers for a retry", async () => {
+    answer({ T1: unknownTicker, T2: throttled });
+    expect(await run(6, true)).toMatchObject({ errors: 2, stale: 0, retry: ["T2"] });
   });
 
   it("ignores a short final wave of one or two failures", async () => {
@@ -122,7 +137,8 @@ describe("prices that no longer trade", () => {
   }
 
   it("records a company whose last trade is weeks old as an error, not a rating", async () => {
-    expect(await screenOne("2026-11-06T21:00:00Z")).toMatchObject({ processed: 1, errors: 1, blocked: false });
+    // Counted apart as no longer trading, and not worth a retry: asking again gives the same answer.
+    expect(await screenOne("2026-11-06T21:00:00Z")).toMatchObject({ processed: 1, errors: 1, stale: 1, retry: [], blocked: false });
     expect(db.appendScreenSnapshot).not.toHaveBeenCalled();
     expect(db.upsertScreenResult).toHaveBeenCalledWith(
       expect.objectContaining({ ticker: "ROKU", errorMessage: expect.stringContaining("No trade on Yahoo Finance since 2026-11-06") }),
@@ -130,7 +146,7 @@ describe("prices that no longer trade", () => {
   });
 
   it("rates a company that traded within the last two weeks", async () => {
-    expect(await screenOne("2026-11-24T21:00:00Z")).toMatchObject({ processed: 1, errors: 0 });
+    expect(await screenOne("2026-11-24T21:00:00Z")).toMatchObject({ processed: 1, errors: 0, stale: 0 });
     expect(db.appendScreenSnapshot).toHaveBeenCalledTimes(1);
   });
 

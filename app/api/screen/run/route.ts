@@ -1,4 +1,6 @@
+import { normalizeTickerInput } from "@/lib/finance/normalize";
 import { pruneScreenResults, runScreenChunk } from "@/lib/screener/batch";
+import type { ScreenableCompany } from "@/lib/screener/cac40";
 import { SP500_COMPANIES } from "@/lib/screener/sp500";
 import { SCREEN_UNIVERSES } from "@/lib/screener/universes";
 
@@ -9,6 +11,22 @@ export const maxDuration = 60;
 /** Companies processed per request — a chunk sized to finish comfortably in time. */
 const DEFAULT_LIMIT = 30;
 const MAX_LIMIT = 60;
+
+/**
+ * The index's companies named in `tickers` (comma-separated), in the order
+ * given, each once; names that are not in the list are ignored. At most
+ * MAX_LIMIT, like any chunk.
+ */
+function namedCompanies(companies: ScreenableCompany[], tickers: string): ScreenableCompany[] {
+  const byKey = new Map(companies.map((company) => [normalizeTickerInput(company.ticker), company]));
+  const picked = new Map<string, ScreenableCompany>();
+  for (const name of tickers.split(",")) {
+    const key = normalizeTickerInput(name);
+    const company = byKey.get(key);
+    if (company && !picked.has(key)) picked.set(key, company);
+  }
+  return [...picked.values()].slice(0, MAX_LIMIT);
+}
 
 export async function POST(req: Request): Promise<Response> {
   // Screens are refreshed by the scheduled background job, not by visitors.
@@ -39,13 +57,19 @@ export async function POST(req: Request): Promise<Response> {
   // refuses a whole wave, and the caller waits before resuming at nextOffset.
   const stopWhenBlocked = searchParams.get("stopWhenBlocked") === "1";
 
-  const total = companies.length;
+  // The weekly refresh names the companies the data source refused during its
+  // walk, to screen just those again: only those are screened, from the start.
+  const tickersParam = searchParams.get("tickers");
+  const named = tickersParam === null ? null : namedCompanies(companies, tickersParam);
+  const screened = named ?? companies;
+  const from = named ? 0 : offset;
+  const total = screened.length;
 
   // A walk starts at offset 0: first drop the rows of companies that have left
   // the index's list, so the screener shows current members only. Not being
   // able to tidy up must not stop the screen itself.
   let removed: number | null = null;
-  if (offset === 0 && universe) {
+  if (offset === 0 && universe && !named) {
     try {
       removed = await pruneScreenResults(universe, index);
     } catch (err) {
@@ -54,22 +78,26 @@ export async function POST(req: Request): Promise<Response> {
   }
 
   try {
-    const { processed, errors, lastTicker, blocked } = await runScreenChunk({
-      companies,
-      offset,
-      limit,
+    const { processed, errors, stale, retry, lastTicker, blocked } = await runScreenChunk({
+      companies: screened,
+      offset: from,
+      limit: named ? named.length : limit,
       screenerIndex: index,
       screenerAt,
       stopWhenBlocked,
     });
 
-    const nextOffset = offset + processed;
+    const nextOffset = from + processed;
     return Response.json({
       ok: true,
       index,
       total,
       processed,
       errors,
+      // Of `errors`: companies not rated because they no longer trade.
+      stale,
+      // Companies the data source did not answer for; worth screening again later.
+      retry,
       lastTicker,
       nextOffset,
       blocked,

@@ -22,7 +22,19 @@ import type { NormalizedFinancialDataset } from "@/types/finance";
  */
 export interface ChunkResult {
   processed: number;
+  /** Companies that could not be rated, for any reason (`stale` ones included). */
   errors: number;
+  /**
+   * Of `errors`, companies not rated because they no longer trade: their last
+   * trade is too old to rate them on that price (often a takeover).
+   */
+  stale: number;
+  /**
+   * Companies the data source did not answer for (throttled, down,
+   * unreachable). The same request can work a few minutes later, so the
+   * caller can screen just these again once it has gone through the list.
+   */
+  retry: string[];
   lastTicker: string;
   /**
    * The chunk stopped early because a whole wave failed with the data source
@@ -32,8 +44,22 @@ export interface ChunkResult {
   blocked: boolean;
 }
 
-/** A company's screening result: `transient` failures may succeed if retried later. */
-type ScreenOutcome = { ok: true } | { ok: false; transient: boolean };
+/**
+ * A company's screening result: `transient` failures may succeed if retried
+ * later; `stale` ones are companies that no longer trade.
+ */
+type ScreenOutcome = { ok: true } | { ok: false; transient: boolean; stale: boolean };
+
+/** The company's last trade is too old to rate it on that price. */
+class NoRecentTradeError extends FinanceProviderError {
+  constructor(lastTrade: Date) {
+    super(
+      "UNSUPPORTED_TICKER",
+      `No trade on Yahoo Finance since ${lastTrade.toISOString().slice(0, 10)}: the company may have been taken over, delisted or suspended, so its last price is not rated.`,
+      404,
+    );
+  }
+}
 
 /**
  * Whether a failure came from the data source not answering (throttled, down,
@@ -128,13 +154,7 @@ async function screenCompany(
     const checklistInputs = checklistEnabled() ? loadChecklistInputs(checklistKey).catch(() => null) : null;
     const dataset = await withRetry(() => provider.getCompanySnapshot(ticker));
     const lastTrade = staleTradeDate(dataset, screenerAt);
-    if (lastTrade) {
-      throw new FinanceProviderError(
-        "UNSUPPORTED_TICKER",
-        `No trade on Yahoo Finance since ${lastTrade.toISOString().slice(0, 10)}: the company may have been taken over, delisted or suspended, so its last price is not rated.`,
-        404,
-      );
-    }
+    if (lastTrade) throw new NoRecentTradeError(lastTrade);
     const effectiveSector = dataset.sector ?? sector;
     const metrics = calculateValueMetrics(dataset, undefined, effectiveSector);
     const checklist = checklistInputs
@@ -240,7 +260,7 @@ async function screenCompany(
     }).catch(() => {
       /* a failed error-row write must not abort the chunk */
     });
-    return { ok: false, transient: isTransientFailure(err) };
+    return { ok: false, transient: isTransientFailure(err), stale: err instanceof NoRecentTradeError };
   }
 }
 
@@ -267,6 +287,10 @@ export async function pruneScreenResults(companies: ScreenableCompany[], screene
  * With `stopWhenBlocked`, a wave in which every company failed because the
  * data source did not answer ends the chunk before that wave: pressing on only
  * turns the rest of the chunk into errors while the source keeps refusing.
+ *
+ * A refusal often starts in the middle of a wave, so the wave before a blocked
+ * one is usually answered only in part. Its refused companies, and any other
+ * the source did not answer for, come back in `retry` for a later attempt.
  */
 export async function runScreenChunk(options: {
   companies: ScreenableCompany[];
@@ -281,6 +305,8 @@ export async function runScreenChunk(options: {
 
   let processed = 0;
   let errors = 0;
+  let stale = 0;
+  const retry: string[] = [];
   let lastTicker = "";
 
   for (let i = 0; i < slice.length; i += CONCURRENCY) {
@@ -293,14 +319,18 @@ export async function runScreenChunk(options: {
       outcomes.length >= MIN_BLOCKED_WAVE &&
       outcomes.every((o) => !o.ok) &&
       outcomes.some((o) => !o.ok && o.transient);
-    if (blocked) return { processed, errors, lastTicker, blocked: true };
+    if (blocked) return { processed, errors, stale, retry, lastTicker, blocked: true };
     for (const outcome of outcomes) {
       processed++;
-      if (!outcome.ok) errors++;
+      if (!outcome.ok) {
+        errors++;
+        if (outcome.stale) stale++;
+        if (outcome.transient) retry.push(outcome.ticker);
+      }
       lastTicker = outcome.ticker;
     }
     if (i + CONCURRENCY < slice.length) await sleep(WAVE_STAGGER_MS);
   }
 
-  return { processed, errors, lastTicker, blocked: false };
+  return { processed, errors, stale, retry, lastTicker, blocked: false };
 }

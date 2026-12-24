@@ -18,7 +18,7 @@ beforeAll(() => {
 beforeEach(() => {
   vi.clearAllMocks();
   batch.pruneScreenResults.mockResolvedValue(12);
-  batch.runScreenChunk.mockResolvedValue({ processed: 30, errors: 0, lastTicker: "X", blocked: false });
+  batch.runScreenChunk.mockResolvedValue({ processed: 30, errors: 0, stale: 0, retry: [], lastTicker: "X", blocked: false });
 });
 
 describe("POST /api/screen/run", () => {
@@ -42,6 +42,31 @@ describe("POST /api/screen/run", () => {
     const body = await (await call("index=SP500&offset=0")).json();
     expect(body).toMatchObject({ ok: true, removed: null, processed: 30 });
     expect(batch.runScreenChunk).toHaveBeenCalled();
+  });
+
+  it("passes on the refused companies and those that no longer trade", async () => {
+    batch.runScreenChunk.mockResolvedValue({ processed: 30, errors: 3, stale: 1, retry: ["IMB.L", "BP.L"], lastTicker: "X", blocked: false });
+    expect(await (await call("index=FTSE100&offset=30")).json()).toMatchObject({ errors: 3, stale: 1, retry: ["IMB.L", "BP.L"] });
+  });
+
+  it("screens only the named companies, in the order given, and never removes rows for them", async () => {
+    const [first, second] = SCREEN_UNIVERSES.FTSE100;
+    batch.runScreenChunk.mockResolvedValue({ processed: 2, errors: 0, stale: 0, retry: [], lastTicker: first.ticker, blocked: false });
+    // Lower case and spaces are read as the list writes the ticker; names not in the list are ignored, repeats count once.
+    const named = [` ${second.ticker.toLowerCase()}`, "NOPE.L", first.ticker, second.ticker].join(",");
+    const body = await (await call(`index=FTSE100&offset=0&tickers=${encodeURIComponent(named)}`)).json();
+    expect(batch.runScreenChunk).toHaveBeenCalledWith(
+      expect.objectContaining({ companies: [second, first], offset: 0, limit: 2, screenerIndex: "FTSE100" }),
+    );
+    expect(batch.pruneScreenResults).not.toHaveBeenCalled();
+    expect(body).toMatchObject({ ok: true, total: 2, processed: 2, nextOffset: 2, done: true, removed: null });
+  });
+
+  it("says how far it got through the named companies when the source refuses again", async () => {
+    const names = SCREEN_UNIVERSES.FTSE100.slice(0, 8).map((c) => c.ticker);
+    batch.runScreenChunk.mockResolvedValue({ processed: 6, errors: 0, stale: 0, retry: [], lastTicker: names[5], blocked: true });
+    const body = await (await call(`index=FTSE100&tickers=${names.join(",")}&stopWhenBlocked=1`)).json();
+    expect(body).toMatchObject({ total: 8, processed: 6, nextOffset: 6, blocked: true, done: false });
   });
 
   it("refuses a caller without the run token", async () => {
