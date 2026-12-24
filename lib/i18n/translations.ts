@@ -1211,7 +1211,10 @@ const en: Dict = {
         closed: "At last close",
         prepost: "Extended-hours quote",
         asof: "As reported",
+        dailyClose: "Last traded daily close",
       },
+      dailyCloseNote:
+        "Yahoo Finance's quote has not updated since {date} although the shares kept trading, so the price is the latest daily close with trades.",
       assumptionsLine:
         "{discount}% discount · {terminal}% terminal growth · {cap}% growth cap",
       conservativeFcf: " · conservative FCF basis",
@@ -2981,7 +2984,10 @@ const fr: Dict = {
         closed: "Au dernier cours de clôture",
         prepost: "Cours hors séance",
         asof: "Tel que rapporté",
+        dailyClose: "Dernière clôture avec échanges",
       },
+      dailyCloseNote:
+        "Le cours de Yahoo Finance n'est plus mis à jour depuis le {date} alors que le titre continue de s'échanger : le prix retenu est la dernière clôture quotidienne avec échanges.",
       assumptionsLine:
         "{discount}% d'actualisation · {terminal}% de croissance terminale · {cap}% de plafond de croissance",
       conservativeFcf: " · base FCF prudente",

@@ -227,6 +227,51 @@ async function fetchTimeSeries(
   }
 }
 
+// ─── a quote that stopped updating ──────────────────────────────────────────
+// For some thinly traded London listings Yahoo's quote stops updating while the
+// shares go on trading: the daily history shows volume and new closes for days
+// after the quote's "last trade". A quote older than this is checked against it.
+const FROZEN_QUOTE_AGE_MS = 7 * 86_400_000;
+/** How far back the daily history is read for that check. */
+const DAILY_LOOKBACK_MS = 30 * 86_400_000;
+
+/**
+ * The latest daily close traded (volume above zero) after `since`, from
+ * Yahoo's daily history, in the quote's units; null when there is none. A
+ * refused request is passed on, so the screener can ask again later; any other
+ * failure reads as no later trade, and the quote stands.
+ */
+async function lastDailyTrade(symbol: string, since: Date): Promise<{ close: number; at: Date } | null> {
+  const from = new Date(Math.max(since.getTime(), Date.now() - DAILY_LOOKBACK_MS));
+  let chart: { quotes?: Array<{ date?: Date | string; close?: number | null; volume?: number | null }> } | undefined;
+  try {
+    chart = (await yf.chart(
+      symbol,
+      { period1: from.toISOString().slice(0, 10), interval: "1d" },
+      { validateResult: false },
+    )) as typeof chart;
+  } catch (err) {
+    const { kind, detail } = classifyYahooError(err);
+    if (kind === "unavailable") {
+      throw new FinanceProviderError(
+        "UPSTREAM_UNAVAILABLE",
+        `Yahoo Finance could not provide the daily prices for "${symbol}" right now (${detail}). Try again in a few minutes.`,
+        503,
+      );
+    }
+    return null;
+  }
+  let latest: { close: number; at: Date } | null = null;
+  for (const q of chart?.quotes ?? []) {
+    const at = q.date ? new Date(q.date) : null;
+    const close = safeNum(q.close);
+    // Days with no volume are Yahoo filling the calendar, not trades.
+    if (!at || Number.isNaN(at.getTime()) || close === null || close < 0 || !(q.volume && q.volume > 0)) continue;
+    if (at.getTime() > since.getTime() && (!latest || at.getTime() > latest.at.getTime())) latest = { close, at };
+  }
+  return latest;
+}
+
 // ─── main provider ──────────────────────────────────────────────────────────
 
 export class YahooFinanceProvider implements FinanceProvider {
@@ -302,6 +347,27 @@ export class YahooFinanceProvider implements FinanceProvider {
       );
     }
 
+    // ── A frozen quote ────────────────────────────────────────────────────
+    // When the quote's last trade is over a week old, a later traded day in
+    // the daily history means the quote stopped updating while the shares kept
+    // trading: that day's close is then the price, dated that day.
+    const quotedPrice = price.regularMarketPrice;
+    const quoteTime = toIsoTimestamp(price.regularMarketTime);
+    let rawPrice = quotedPrice;
+    let priceAsOf = quoteTime;
+    let fromDailyClose = false;
+    if (quoteTime && Date.now() - new Date(quoteTime).getTime() > FROZEN_QUOTE_AGE_MS) {
+      const later = await lastDailyTrade(symbol, new Date(quoteTime));
+      // A close far from the quote is more likely a unit slip (pence for
+      // pounds) than a move, so the quote stands then.
+      const ratio = later ? later.close / quotedPrice : 0;
+      if (later && ratio >= 0.5 && ratio <= 2) {
+        rawPrice = later.close;
+        priceAsOf = later.at.toISOString();
+        fromDailyClose = true;
+      }
+    }
+
     // ── Currency normalisation ────────────────────────────────────────────
     // Two distinct problems:
     //  (a) UK prices arrive in GBp (pence) while everything else is GBP → ÷100.
@@ -313,7 +379,7 @@ export class YahooFinanceProvider implements FinanceProvider {
     const rawCurrency = price.currency ?? "USD";
     const isGBp = rawCurrency === "GBp";
     const normalizedCurrency = isGBp ? "GBP" : rawCurrency;
-    const currentPrice = isGBp ? price.regularMarketPrice / 100 : price.regularMarketPrice;
+    const currentPrice = isGBp ? rawPrice / 100 : rawPrice;
 
     const financialCurrency = fd?.financialCurrency;
     const ccyMismatch = !!financialCurrency && financialCurrency !== normalizedCurrency;
@@ -365,8 +431,11 @@ export class YahooFinanceProvider implements FinanceProvider {
     const latestFin = financials[financials.length - 1];
 
     // ── Core market data ──────────────────────────────────────────────────
-    // marketCap from the price module is already in the listing currency.
-    const marketCap = price.marketCap ?? 0;
+    // marketCap from the price module is already in the listing currency. It
+    // is priced at the quote, so it moves with the price when that came from
+    // the daily history.
+    const quotedCap = price.marketCap ?? 0;
+    const marketCap = quotedCap * (rawPrice / quotedPrice);
     const totalDebt = safeNum(latestBs?.totalDebt) ?? cv(fd?.totalDebt) ?? 0;
     const sharesOutstanding = ks?.sharesOutstanding ?? price.sharesOutstanding ?? 0;
 
@@ -380,7 +449,9 @@ export class YahooFinanceProvider implements FinanceProvider {
       enterpriseValue = marketCap + totalDebt - (bsCash ?? 0);
       cash = bsCash;
     } else {
-      enterpriseValue = safeNum(ks?.enterpriseValue) ?? marketCap + totalDebt;
+      // Yahoo's enterpriseValue is priced at the quote too: shift it by the same change in market value.
+      const quotedEv = safeNum(ks?.enterpriseValue);
+      enterpriseValue = quotedEv !== null ? quotedEv + (marketCap - quotedCap) : marketCap + totalDebt;
       const evCash = marketCap + totalDebt - enterpriseValue;
       cash = bsCash ?? (evCash > 0 ? evCash : null);
     }
@@ -590,9 +661,11 @@ export class YahooFinanceProvider implements FinanceProvider {
       as_of_date: new Date().toISOString(),
       source_name: "Yahoo Finance (yahoo-finance2)",
       provenance: {
-        price_as_of: toIsoTimestamp(price.regularMarketTime),
+        price_as_of: priceAsOf,
         price_timezone: price.exchangeTimezoneName ?? price.exchangeTimezoneShortName,
-        market_state: price.marketState,
+        // The quote's market state says nothing about a daily close.
+        market_state: fromDailyClose ? undefined : price.marketState,
+        ...(fromDailyClose ? { price_basis: "daily_close" as const, quote_as_of: quoteTime } : {}),
         income_statement_period: toIsoTimestamp(latestFin?.date)?.slice(0, 10),
         balance_sheet_period: toIsoTimestamp(latestBs?.date)?.slice(0, 10),
         edgar_supplemented: edgarSupplemented,

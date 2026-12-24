@@ -72,8 +72,18 @@ export interface NormalizedFinancialDataset {
    * "not recorded" rather than inventing values.
    */
   provenance?: {
-    /** ISO timestamp of the quote itself (Yahoo regularMarketTime), not fetch time */
+    /**
+     * ISO timestamp of the quote itself (Yahoo regularMarketTime), not fetch
+     * time; with `price_basis` "daily_close", the start of that trading day.
+     */
     price_as_of?: string;
+    /**
+     * "daily_close" when Yahoo's quote had stopped updating while the shares
+     * kept trading, so the price is the last traded daily close instead.
+     */
+    price_basis?: "daily_close";
+    /** With `price_basis` "daily_close": when the frozen quote last updated. */
+    quote_as_of?: string;
     /** IANA zone of the listing exchange, e.g. "America/New_York" */
     price_timezone?: string;
     /** Raw Yahoo market state: REGULAR | CLOSED | PRE | POST | PREPRE | POSTPOST */

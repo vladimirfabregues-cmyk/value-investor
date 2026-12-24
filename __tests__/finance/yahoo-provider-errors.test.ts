@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const yf = vi.hoisted(() => ({ quoteSummary: vi.fn(), fundamentalsTimeSeries: vi.fn(), chart: vi.fn() }));
 vi.mock("yahoo-finance2", () => ({
@@ -113,5 +113,96 @@ describe("YahooFinanceProvider statement currency", () => {
     const err = await failure(provider.getCompanySnapshot("ZZZ.L"));
     expect(err).toMatchObject({ code: "PROVIDER_CONFIGURATION_ERROR" });
     expect((err as Error).message).toContain("XAF→GBP");
+  });
+});
+
+describe("YahooFinanceProvider frozen quotes", () => {
+  const provider = new YahooFinanceProvider();
+  const now = new Date("2026-12-21T15:00:00Z");
+  const day = (iso: string) => new Date(`${iso}T08:00:00Z`);
+  /** CIQ plc on 21 Dec 2026: Yahoo's quote stuck at 4 Dec (18.5p) while the daily history goes on to 18 Dec. */
+  function frozenLondonQuote(bars: Array<{ date: Date; close: number | null; volume: number | null }>) {
+    yf.quoteSummary.mockResolvedValue({
+      price: {
+        regularMarketPrice: 18.5,
+        currency: "GBp",
+        marketCap: 18_500_000,
+        regularMarketTime: new Date("2026-12-04T16:25:00Z"),
+        marketState: "CLOSED",
+        exchangeTimezoneName: "Europe/London",
+      },
+      defaultKeyStatistics: { enterpriseValue: 25_000_000 },
+    });
+    yf.chart.mockResolvedValue({ quotes: bars });
+  }
+
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(now);
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("rates on the latest traded daily close when the quote stopped updating", async () => {
+    frozenLondonQuote([
+      { date: day("2026-12-04"), close: 18.5, volume: 21_337 },
+      { date: day("2026-12-16"), close: 17, volume: 54_190 },
+      { date: day("2026-12-18"), close: 19, volume: 230_485 },
+      { date: day("2026-12-21"), close: null, volume: null },
+    ]);
+    const dataset = await provider.getCompanySnapshot("GFIN.L");
+    expect(dataset.price).toBeCloseTo(0.19, 10);
+    expect(dataset.provenance).toMatchObject({
+      price_as_of: "2026-12-18T08:00:00.000Z",
+      price_basis: "daily_close",
+      quote_as_of: "2026-12-04T16:25:00.000Z",
+      market_state: undefined,
+    });
+    // Market value and enterprise value move with the price: 18.5p → 19p.
+    expect(dataset.market_cap).toBeCloseTo(19_000_000, 0);
+    expect(dataset.enterprise_value).toBeCloseTo(25_500_000, 0);
+    // Only the days after the quote are read, and never more than 30 days back.
+    expect(yf.chart).toHaveBeenCalledWith("GFIN.L", { period1: "2026-12-04", interval: "1d" }, { validateResult: false });
+  });
+
+  it("keeps the quote of a company that stopped trading, so the screener can set it aside", async () => {
+    // Yahoo fills the calendar after a delisting with zero-volume days (here in pounds, not pence).
+    frozenLondonQuote([
+      { date: day("2026-12-04"), close: 18.5, volume: 300_774 },
+      { date: day("2026-12-07"), close: 0.185, volume: 0 },
+      { date: day("2026-12-18"), close: 0.185, volume: 0 },
+    ]);
+    const dataset = await provider.getCompanySnapshot("TRB.L");
+    expect(dataset.price).toBeCloseTo(0.185, 10);
+    expect(dataset.provenance).toMatchObject({ price_as_of: "2026-12-04T16:25:00.000Z", market_state: "CLOSED" });
+    expect(dataset.provenance?.price_basis).toBeUndefined();
+  });
+
+  it("keeps the quote when a later close looks like a unit slip rather than a move", async () => {
+    frozenLondonQuote([{ date: day("2026-12-18"), close: 0.19, volume: 5_000 }]);
+    const dataset = await provider.getCompanySnapshot("GFIN.L");
+    expect(dataset.price).toBeCloseTo(0.185, 10);
+    expect(dataset.provenance?.price_basis).toBeUndefined();
+  });
+
+  it("does not read the daily history for a recent quote", async () => {
+    yf.quoteSummary.mockResolvedValue({ price: { regularMarketPrice: 10, currency: "USD", regularMarketTime: new Date("2026-12-18T21:00:00Z") } });
+    await provider.getCompanySnapshot("AAPL");
+    expect(yf.chart).not.toHaveBeenCalled();
+  });
+
+  it("reports a refused daily-history request as Yahoo not answering, so the screener asks again later", async () => {
+    frozenLondonQuote([]);
+    yf.chart.mockRejectedValue(httpError(429, "Too Many Requests"));
+    const err = await failure(provider.getCompanySnapshot("GFIN.L"));
+    expect(err).toMatchObject({ code: "UPSTREAM_UNAVAILABLE", statusCode: 503 });
+  });
+
+  it("keeps the quote when Yahoo has no daily history for the symbol", async () => {
+    frozenLondonQuote([]);
+    yf.chart.mockRejectedValue(new Error("No data found, symbol may be delisted"));
+    const dataset = await provider.getCompanySnapshot("GFIN.L");
+    expect(dataset.provenance?.price_as_of).toBe("2026-12-04T16:25:00.000Z");
   });
 });

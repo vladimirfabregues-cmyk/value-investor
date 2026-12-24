@@ -54,9 +54,13 @@ export interface DataStatus {
   price_timezone?: string;
   /**
    * How to read the price: delayed (market open, feed is delayed), closed
-   * (last close), prepost (extended hours), or asof (state unknown).
+   * (last close), prepost (extended hours), asof (state unknown), or
+   * daily_close (the quote had stopped updating, so the price is the last
+   * traded daily close and `price_as_of` is that trading day).
    */
-  price_state: "delayed" | "closed" | "prepost" | "asof";
+  price_state: "delayed" | "closed" | "prepost" | "asof" | "daily_close";
+  /** With price_state daily_close: when the frozen quote last updated. */
+  quote_as_of?: string;
   /** ISO date of the latest income statement used */
   income_statement_period?: string;
   /** ISO date of the latest balance sheet used */

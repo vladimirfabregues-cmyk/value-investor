@@ -44,7 +44,8 @@ export const dataStatusSchema = z
   .object({
     price_as_of: z.string().min(1),
     price_timezone: z.string().min(1).optional(),
-    price_state: z.enum(["delayed", "closed", "prepost", "asof"]),
+    price_state: z.enum(["delayed", "closed", "prepost", "asof", "daily_close"]),
+    quote_as_of: z.string().min(1).optional(),
     income_statement_period: z.string().min(1).optional(),
     balance_sheet_period: z.string().min(1).optional(),
     currency: z.string().min(1).max(10),

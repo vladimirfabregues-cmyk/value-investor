@@ -13,6 +13,7 @@ const PRICE_STATE_KEY: Record<DataStatus["price_state"], string> = {
   closed: "analysis.dataStatus.priceState.closed",
   prepost: "analysis.dataStatus.priceState.prepost",
   asof: "analysis.dataStatus.priceState.asof",
+  daily_close: "analysis.dataStatus.priceState.dailyClose",
 };
 
 /**
@@ -20,25 +21,22 @@ const PRICE_STATE_KEY: Record<DataStatus["price_state"], string> = {
  * have a valid IANA zone; otherwise fall back to the viewer's locale and append
  * whatever short code the provider gave. Never throws on an unknown zone.
  */
-function formatQuoteTime(iso: string, timezone?: string): string {
+function formatQuoteTime(iso: string, timezone?: string, dateOnly = false, lang = "en-GB"): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return "Not recorded";
 
-  const base: Intl.DateTimeFormatOptions = {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  };
+  // A daily close is dated by its trading day: a time of day would mislead.
+  const base: Intl.DateTimeFormatOptions = dateOnly
+    ? { day: "numeric", month: "short", year: "numeric" }
+    : { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" };
 
   // A slash marks an IANA zone (e.g. "America/New_York"); short codes ("EDT") are not.
   if (timezone && timezone.includes("/")) {
     try {
-      const formatted = new Intl.DateTimeFormat("en-GB", {
+      const formatted = new Intl.DateTimeFormat(lang, {
         ...base,
         timeZone: timezone,
-        timeZoneName: "short",
+        ...(dateOnly ? {} : { timeZoneName: "short" as const }),
       }).format(date);
       return formatted;
     } catch {
@@ -46,8 +44,8 @@ function formatQuoteTime(iso: string, timezone?: string): string {
     }
   }
 
-  const local = new Intl.DateTimeFormat("en-GB", base).format(date);
-  return timezone ? `${local} ${timezone}` : local;
+  const local = new Intl.DateTimeFormat(lang, base).format(date);
+  return timezone && !dateOnly ? `${local} ${timezone}` : local;
 }
 
 /** One stacked label/value row; long values (timestamps, notes) wrap freely. */
@@ -85,11 +83,18 @@ export function DataStatusCard({ analysis }: { analysis: ValueInvestingAnalysis 
             </span>
             <span className="text-muted-foreground">
               {" · "}
-              {formatQuoteTime(status.price_as_of, status.price_timezone)}
+              {formatQuoteTime(status.price_as_of, status.price_timezone, status.price_state === "daily_close")}
             </span>
             <span className="ml-1.5 rounded border border-white/10 px-1.5 py-0.5 text-[11px] text-muted-foreground">
               {t(PRICE_STATE_KEY[status.price_state])}
             </span>
+            {status.price_state === "daily_close" && status.quote_as_of && (
+              <span className="mt-1 block text-xs text-muted-foreground">
+                {t("analysis.dataStatus.dailyCloseNote", {
+                  date: formatQuoteTime(status.quote_as_of, status.price_timezone, true, locale === "fr" ? "fr-FR" : "en-GB"),
+                })}
+              </span>
+            )}
           </Row>
 
           <Row label={t("analysis.dataStatus.incomeStatement")}>

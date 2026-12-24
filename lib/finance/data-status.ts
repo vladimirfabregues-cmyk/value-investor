@@ -74,7 +74,8 @@ export function buildDataStatus(
     // A quote timestamp is preferred; fetch time is the honest fallback.
     price_as_of: provenance.price_as_of ?? dataset.as_of_date,
     price_timezone: provenance.price_timezone,
-    price_state: priceStateFrom(provenance.market_state),
+    price_state: provenance.price_basis === "daily_close" ? "daily_close" : priceStateFrom(provenance.market_state),
+    ...(provenance.price_basis === "daily_close" && provenance.quote_as_of ? { quote_as_of: provenance.quote_as_of } : {}),
     income_statement_period: provenance.income_statement_period,
     balance_sheet_period: provenance.balance_sheet_period,
     currency: dataset.currency,

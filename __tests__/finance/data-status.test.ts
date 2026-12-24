@@ -85,6 +85,29 @@ describe("buildDataStatus — price timing", () => {
     expect(state(undefined)).toBe("asof");
     expect(state("SOMETHING_NEW")).toBe("asof");
   });
+
+  it("says when the price is the last traded daily close because the quote stopped updating", () => {
+    const status = buildDataStatus(
+      dataset({
+        provenance: {
+          price_as_of: "2026-12-18T08:00:00.000Z",
+          price_basis: "daily_close",
+          quote_as_of: "2026-12-04T16:25:00.000Z",
+          price_timezone: "Europe/London",
+        },
+      }),
+      metrics(),
+      "LSE",
+    );
+    expect(status).toMatchObject({
+      price_as_of: "2026-12-18T08:00:00.000Z",
+      price_state: "daily_close",
+      quote_as_of: "2026-12-04T16:25:00.000Z",
+    });
+    expect(dataStatusSchema.safeParse(status).success).toBe(true);
+    // An ordinary quote carries no frozen-quote date.
+    expect(buildDataStatus(dataset({ provenance: { price_as_of: "2026-07-20T20:00:00.000Z" } }), metrics(), "US")).not.toHaveProperty("quote_as_of");
+  });
 });
 
 describe("buildDataStatus — missing fields", () => {
