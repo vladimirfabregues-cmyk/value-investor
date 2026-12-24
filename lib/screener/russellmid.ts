@@ -8,6 +8,9 @@ import type { ScreenableCompany } from "@/lib/screener/cac40";
 // screening time.
 // Every ticker was checked on Yahoo Finance on 5 December 2026 and kept only if it
 // had traded in the previous two weeks.
+// Removed on 24 December 2026: Bio-Techne (TECH), AES (AES), taken over and delisted
+// (SEC Form 8-K completing the acquisition and Form 25 filed 30 November to 2 December
+// 2026).
 export const RUSSELLMID_COMPANIES: ScreenableCompany[] = [
   // ── Communication Services ──
   { ticker: "CHTR", sector: "Communication Services" }, // Charter Communications, Inc.
@@ -408,7 +411,6 @@ export const RUSSELLMID_COMPANIES: ScreenableCompany[] = [
   { ticker: "SMMT", sector: "Health Care" }, // Summit Therapeutics, Inc.
   { ticker: "SOLV", sector: "Health Care" }, // Solventum Corp.
   { ticker: "STE", sector: "Health Care" }, // STERIS plc
-  { ticker: "TECH", sector: "Health Care" }, // Bio-Techne Corp.
   { ticker: "TEM", sector: "Health Care" }, // Tempus AI, Inc.
   { ticker: "TFX", sector: "Health Care" }, // Teleflex, Inc.
   { ticker: "THC", sector: "Health Care" }, // Tenet Healthcare Corp.
@@ -801,7 +803,6 @@ export const RUSSELLMID_COMPANIES: ScreenableCompany[] = [
   { ticker: "WY", sector: "Real Estate" }, // Weyerhaeuser Co.
   // ── Utilities ──
   { ticker: "AEE", sector: "Utilities" }, // Ameren Corp.
-  { ticker: "AES", sector: "Utilities" }, // AES Corp. (The)
   { ticker: "ATO", sector: "Utilities" }, // Atmos Energy Corp.
   { ticker: "AWK", sector: "Utilities" }, // American Water Works Co., Inc.
   { ticker: "BEPC", sector: "Utilities" }, // Brookfield Renewable Corp.

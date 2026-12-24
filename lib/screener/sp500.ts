@@ -4,6 +4,9 @@ import type { ScreenableCompany } from "@/lib/screener/cac40";
 // with their GICS sectors. Class shares use Yahoo's dash form (BRK-B, BF-B).
 // Every ticker was checked on Yahoo Finance on 5 December 2026 and kept only if it
 // had traded in the previous two weeks.
+// Removed on 24 December 2026: Bio-Techne (TECH), AES (AES), taken over and delisted
+// (SEC Form 8-K completing the acquisition and Form 25 filed 30 November to 2 December
+// 2026).
 export const SP500_COMPANIES: ScreenableCompany[] = [
   // ── Communication Services ──
   { ticker: "APP", sector: "Communication Services" }, // AppLovin
@@ -259,7 +262,6 @@ export const SP500_COMPANIES: ScreenableCompany[] = [
   { ticker: "SOLV", sector: "Health Care" }, // Solventum
   { ticker: "STE", sector: "Health Care" }, // Steris
   { ticker: "SYK", sector: "Health Care" }, // Stryker Corporation
-  { ticker: "TECH", sector: "Health Care" }, // Bio-Techne
   { ticker: "TMO", sector: "Health Care" }, // Thermo Fisher Scientific
   { ticker: "UHS", sector: "Health Care" }, // Universal Health Services
   { ticker: "UNH", sector: "Health Care" }, // UnitedHealth Group
@@ -490,7 +492,6 @@ export const SP500_COMPANIES: ScreenableCompany[] = [
   // ── Utilities ──
   { ticker: "AEE", sector: "Utilities" }, // Ameren
   { ticker: "AEP", sector: "Utilities" }, // American Electric Power
-  { ticker: "AES", sector: "Utilities" }, // AES Corporation
   { ticker: "ATO", sector: "Utilities" }, // Atmos Energy
   { ticker: "AWK", sector: "Utilities" }, // American Water Works
   { ticker: "CEG", sector: "Utilities" }, // Constellation Energy

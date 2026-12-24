@@ -4,6 +4,8 @@ import type { ScreenableCompany } from "@/lib/screener/cac40";
 // 5 December 2026), with their GICS sectors. Class shares use Yahoo's dash form (MOG-A).
 // Every ticker was checked on Yahoo Finance on 5 December 2026 and kept only if it
 // had traded in the previous two weeks.
+// Removed on 24 December 2026: Valaris (VAL), taken over and delisted (SEC Form 8-K
+// completing the acquisition and Form 25 filed 30 November to 2 December 2026).
 export const SP400_COMPANIES: ScreenableCompany[] = [
   // ── Communication Services ──
   { ticker: "NXST", sector: "Communication Services" }, // Nexstar Media Group
@@ -99,7 +101,6 @@ export const SP400_COMPANIES: ScreenableCompany[] = [
   { ticker: "PBF", sector: "Energy" }, // PBF Energy
   { ticker: "PR", sector: "Energy" }, // Permian Resources
   { ticker: "RRC", sector: "Energy" }, // Range Resources
-  { ticker: "VAL", sector: "Energy" }, // Valaris
   { ticker: "VNOM", sector: "Energy" }, // Viper Energy
   { ticker: "WFRD", sector: "Energy" }, // Weatherford International
   // ── Financials ──

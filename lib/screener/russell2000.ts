@@ -8,6 +8,10 @@ import type { ScreenableCompany } from "@/lib/screener/cac40";
 // screening time.
 // Every ticker was checked on Yahoo Finance on 5 December 2026 and kept only if it
 // had traded in the previous two weeks.
+// Removed on 24 December 2026: Valaris (VAL), DoubleVerify (DV), MarineMax (HZO),
+// Bowhead Specialty (BOW), Personalis (PSNL), Distribution Solutions Group (DSGR), taken
+// over and delisted (SEC Form 8-K completing the acquisition and Form 25 filed 30
+// November to 2 December 2026).
 export const RUSSELL2000_COMPANIES: ScreenableCompany[] = [
   // ── Communication Services ──
   { ticker: "ADV", sector: "Communication Services" }, // Advantage Solutions, Inc.
@@ -29,7 +33,6 @@ export const RUSSELL2000_COMPANIES: ScreenableCompany[] = [
   { ticker: "CURI", sector: "Communication Services" }, // CuriosityStream, Inc.
   { ticker: "DIBS", sector: "Communication Services" }, // 1stdibs.com, Inc.
   { ticker: "DJT", sector: "Communication Services" }, // Trump Media & Technology Group Corp.
-  { ticker: "DV", sector: "Communication Services" }, // DoubleVerify Holdings, Inc.
   { ticker: "EVC", sector: "Communication Services" }, // Entravision Communications Corp.
   { ticker: "EVER", sector: "Communication Services" }, // EverQuote, Inc.
   { ticker: "FUBO", sector: "Communication Services" }, // fuboTV, Inc.
@@ -170,7 +173,6 @@ export const RUSSELL2000_COMPANIES: ScreenableCompany[] = [
   { ticker: "HOG", sector: "Consumer Discretionary" }, // Harley-Davidson, Inc.
   { ticker: "HOV", sector: "Consumer Discretionary" }, // Hovnanian Enterprises, Inc.
   { ticker: "HVT", sector: "Consumer Discretionary" }, // Haverty Furniture Cos., Inc.
-  { ticker: "HZO", sector: "Consumer Discretionary" }, // MarineMax, Inc.
   { ticker: "IBP", sector: "Consumer Discretionary" }, // Installed Building Products, Inc.
   { ticker: "INSE", sector: "Consumer Discretionary" }, // Inspired Entertainment, Inc.
   { ticker: "JACK", sector: "Consumer Discretionary" }, // Jack in the Box, Inc.
@@ -436,7 +438,6 @@ export const RUSSELL2000_COMPANIES: ScreenableCompany[] = [
   { ticker: "UEC", sector: "Energy" }, // Uranium Energy Corp.
   { ticker: "URG", sector: "Energy" }, // Ur-Energy, Inc.
   { ticker: "UUUU", sector: "Energy" }, // Energy Fuels, Inc.
-  { ticker: "VAL", sector: "Energy" }, // Valaris Ltd.
   { ticker: "VTOL", sector: "Energy" }, // Bristow Group, Inc.
   { ticker: "VTS", sector: "Energy" }, // Vitesse Energy, Inc.
   { ticker: "VUECF", sector: "Energy" }, // Verdera Energy Corp.
@@ -497,7 +498,6 @@ export const RUSSELL2000_COMPANIES: ScreenableCompany[] = [
   { ticker: "BLX", sector: "Financials" }, // Bladex, Inc.
   { ticker: "BMRC", sector: "Financials" }, // Bank of Marin Bancorp
   { ticker: "BOH", sector: "Financials" }, // Bank of Hawaii Corp.
-  { ticker: "BOW", sector: "Financials" }, // Bowhead Specialty Holdings, Inc.
   { ticker: "BPRN", sector: "Financials" }, // Princeton Bancorp, Inc.
   { ticker: "BRBS", sector: "Financials" }, // Blue Ridge Bankshares, Inc.
   { ticker: "BRSP", sector: "Financials" }, // BrightSpire Capital, Inc.
@@ -1160,7 +1160,6 @@ export const RUSSELL2000_COMPANIES: ScreenableCompany[] = [
   { ticker: "PROK", sector: "Health Care" }, // ProKidney Corp.
   { ticker: "PRTA", sector: "Health Care" }, // Prothena Corp. plc
   { ticker: "PRVA", sector: "Health Care" }, // Privia Health Group, Inc.
-  { ticker: "PSNL", sector: "Health Care" }, // Personalis, Inc.
   { ticker: "PTCT", sector: "Health Care" }, // PTC Therapeutics, Inc.
   { ticker: "PTGX", sector: "Health Care" }, // Protagonist Therapeutics, Inc.
   { ticker: "PVLA", sector: "Health Care" }, // Palvella Therapeutics, Inc.
@@ -1334,7 +1333,6 @@ export const RUSSELL2000_COMPANIES: ScreenableCompany[] = [
   { ticker: "DDD", sector: "Industrials" }, // 3D Systems Corp.
   { ticker: "DLX", sector: "Industrials" }, // Deluxe Corp.
   { ticker: "DNOW", sector: "Industrials" }, // DNOW, Inc.
-  { ticker: "DSGR", sector: "Industrials" }, // Distribution Solutions Group, Inc.
   { ticker: "DXPE", sector: "Industrials" }, // DXP Enterprises, Inc.
   { ticker: "EAF", sector: "Industrials" }, // GrafTech International Ltd.
   { ticker: "EBF", sector: "Industrials" }, // Ennis, Inc.
